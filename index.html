@@ -130,7 +130,12 @@ svg.map{z-index:2}
 .hotspot .pin .pin-arc{fill:none;stroke-linecap:round}
 @keyframes pin-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes pin-shadow-pulse{0%,100%{transform:scaleX(1);opacity:.95}50%{transform:scaleX(.82);opacity:.65}}
-.hotspot .pin-shadow{display:block;width:32px;height:9px;margin-top:-8px;border-radius:50%;background:radial-gradient(ellipse at 50% 32%,rgba(255,255,255,.30),rgba(0,0,0,.88) 46%,rgba(0,0,0,0) 74%);filter:blur(.4px);animation:pin-shadow-pulse 3.2s ease-in-out infinite}
+.hotspot .pin-shadow{position:relative;display:block;width:32px;height:9px;margin-top:-8px;border-radius:50%;background:radial-gradient(ellipse at 50% 32%,rgba(255,255,255,.30),rgba(0,0,0,.88) 46%,rgba(0,0,0,0) 74%);filter:blur(.4px);animation:pin-shadow-pulse 3.2s ease-in-out infinite}
+/* Subtle radar rings radiating from under the pin tip (ipsmena-style, pin colour) */
+.hotspot .pin-shadow:before,.hotspot .pin-shadow:after{content:"";position:absolute;left:50%;top:50%;width:46px;height:14px;border:1.5px solid var(--c,#25e6ff);border-radius:50%;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.35);animation:pin-radar 3.2s ease-out infinite}
+.hotspot .pin-shadow:after{animation-delay:1.6s}
+@keyframes pin-radar{0%{transform:translate(-50%,-50%) scale(.35);opacity:.55}70%{opacity:.18}100%{transform:translate(-50%,-50%) scale(1.55);opacity:0}}
+.hotspot:hover .pin-shadow:before,.hotspot:focus-visible .pin-shadow:before,.hotspot.active .pin-shadow:before{border-width:2px}
 .hotspot .tag{display:block;padding:6px 12px 7px;border-radius:999px;background:rgba(2,12,20,.72);border:1px solid var(--c,#25e6ff);box-shadow:0 4px 18px rgba(0,0,0,.45),inset 0 0 14px rgba(255,255,255,.04);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .hotspot .lbl{display:block;font-weight:800;font-size:clamp(11px,1.5vw,15px);letter-spacing:.08em;line-height:1.25;white-space:nowrap}
 .hotspot .sub{display:block;font-size:11px;line-height:1.35;color:#d7eef7;white-space:nowrap}
@@ -139,7 +144,7 @@ svg.map{z-index:2}
 .hotspot.active .tag{background:rgba(2,12,20,.88)}
 .hotspot:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:16px}
 @media(max-width:880px){.mapwrap{min-height:0}.hotspot{gap:4px;padding:4px 6px}.hotspot .tag{padding:4px 9px 5px}.hotspot .sub{font-size:10px}.hotspot .pin{width:clamp(30px,8vw,40px)}}
-@media(prefers-reduced-motion:reduce){.hotspot .pin,.hotspot .pin-shadow{animation:none}}
+@media(prefers-reduced-motion:reduce){.hotspot .pin,.hotspot .pin-shadow,.hotspot .pin-shadow:before,.hotspot .pin-shadow:after{animation:none}.hotspot .pin-shadow:before{opacity:.35;transform:translate(-50%,-50%) scale(.9)}.hotspot .pin-shadow:after{display:none}}
 
 /* TurboTechnik page */
 .tt-hero{position:relative;border-radius:18px;overflow:hidden;margin:22px 0;border:1px solid #25e6ff44}
