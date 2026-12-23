@@ -5,8 +5,9 @@
 <link rel="canonical" href="https://turbotechnikmt.com/">
 <link rel="stylesheet" href="design-system.css">
 <style>.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.chip{border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-weight:600;background:#fff}label{display:block;margin:14px 0 6px;font-weight:600}input,select,textarea{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);font:inherit}section{scroll-margin-top:90px}
-.mapwrap{position:relative;border-radius:24px;overflow:hidden;border:1px solid #123a55;box-shadow:0 30px 80px #0009;margin-top:36px;background:#02131f}
-.photo-map{display:block;width:100%;height:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:22px;align-items:stretch;margin-top:28px}
+.mapwrap{position:relative;border-radius:24px;overflow:hidden;border:1px solid #123a55;box-shadow:0 30px 80px #0009;background:#02131f;min-height:100%}
+.photo-map{display:block;width:100%;height:100%;object-fit:cover}
 .pinwrap{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;z-index:3;pointer-events:none}
 .tag{background:#02131fe6;border:1px solid #25e6ff66;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;white-space:nowrap;text-align:center;line-height:1.35;margin-bottom:2px}
 .tag small{display:block;color:#9fd8e8;font-size:10px;font-weight:600}
@@ -14,12 +15,24 @@
 .hotspot::before{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px #ffffff2e,0 0 18px var(--c);animation:pinPulse 2.2s ease-out infinite}
 .hotspot::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:2px solid var(--c);opacity:.55;animation:pinPulse 2.2s ease-out infinite}
 @keyframes pinPulse{0%{transform:scale(.65);opacity:.85}70%{transform:scale(1.25);opacity:.12}100%{transform:scale(1.35);opacity:0}}
+.side{background:linear-gradient(160deg,#06283d,#041826);border:1px solid #123a55;border-radius:24px;padding:28px;color:#e8f6fb;display:flex;flex-direction:column;gap:14px}
+.side .kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#25e6ff;font-weight:700;margin:0}
+.side h2{font-size:clamp(26px,3vw,38px);line-height:1.12;margin:0;color:#fff}
+.side p{color:#b7d3de;margin:0}
+.dest{display:block;text-decoration:none;color:#e8f6fb;background:#ffffff0d;border:1px solid #ffffff22;border-left:4px solid var(--c);border-radius:16px;padding:16px 18px;transition:.2s}
+.dest:hover{background:#ffffff1a;transform:translateY(-1px);text-decoration:none}
+.dest .country{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--c);font-weight:800}
+.dest .company{display:block;font-size:21px;font-weight:800;color:#fff;margin:3px 0}
+.dest .meta{display:block;color:#b7d3de;font-size:14px}
+.dest .enter{display:block;margin-top:8px;font-weight:700;color:#fff}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.photo-map{height:auto}}
 @media(max-width:640px){.tag{font-size:10px;padding:3px 8px}.tag small{font-size:9px}.hotspot{width:52px;height:52px;margin:-26px 0 0 -26px}}
 </style>
 </head><body>
 <header class="site"><div class="wrap"><a class="brand" href="#home">Smart Cloud · TurboTechnik · IPS</a><button class="burger" aria-label="Menu" aria-expanded="false">&#9776;</button><nav class="main"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#partners">Partners</a><a href="#careers">Careers</a><a href="#contact">Contact</a></nav></div></header>
 <main class="wrap">
-<section id="home"><p class="eyebrow">Smart Cloud · TurboTechnik · IPS</p><h1>One group, three specialist companies</h1><p class="lead">Smart automation, ELV and AV from Smart Cloud and Innovation Platform Solution (IPS); marine supply from TurboTechnik.</p><p><a class="btn" href="#services">Explore the companies</a> <a class="btn ghost" href="Group_Company_Profile_Final.pdf">Download group profile (PDF)</a></p>
+<section id="home"><p class="eyebrow">Smart Cloud · TurboTechnik · IPS</p><h1>One group, three specialist companies</h1>
+<div class="hero">
 <div class="mapwrap">
 <img class="photo-map" src="earth-hero.webp" alt="Map of the Middle East at night with company location pins">
 <div class="pinwrap" style="left:23%;top:38%"><span class="tag">IPS<small>Cairo · Egypt</small></span><svg width="26" height="34" viewBox="0 0 26 34"><path d="M13 33C13 33 2 20 2 12a11 11 0 1 1 22 0c0 8-11 21-11 21z" fill="#ffcc33" stroke="#fff" stroke-width="1.5"/><circle cx="13" cy="12" r="4.5" fill="#02131f"/></svg></div>
@@ -29,7 +42,15 @@
 <a class="hotspot" href="smartcloud.html" aria-label="Smart Cloud — Riyadh" style="left:47%;top:56%;--c:#25e6ff"></a>
 <a class="hotspot" href="turbotechnik.html" aria-label="TurboTechnik — Dubai" style="left:71%;top:52%;--c:#ff8a3d"></a>
 </div>
-<div class="grid"><div class="card"><h3>Smart Cloud</h3><p>Smart automation, ELV and AV for homes, offices and hotels.</p><p>Riyadh, Saudi Arabia</p><p><a href="smartcloud.html">Visit Smart Cloud</a></p></div><div class="card"><h3>TurboTechnik</h3><p>Marine supply: propulsion, deck, safety, navigation and engine-room equipment.</p><p>Dubai, UAE</p><p><a href="turbotechnik.html">Visit TurboTechnik</a></p></div><div class="card"><h3>Innovation Platform Solution (IPS)</h3><p>Smart automation, ELV, AV and marine supply.</p><p><a href="https://ips-egy.com/">Visit the IPS website</a></p></div></div></section>
+<aside class="side">
+<p class="kicker">Select destination</p>
+<h2>Choose your destination</h2>
+<p>Three companies, one regional network. Choose a country to enter its station.</p>
+<a class="dest" href="https://ips-egy.com/" style="--c:#ffcc33"><span class="country">Egypt</span><span class="company">IPS</span><span class="meta">Cairo · Smart automation &amp; ELV</span><span class="enter">Enter station →</span></a>
+<a class="dest" href="smartcloud.html" style="--c:#25e6ff"><span class="country">Saudi Arabia</span><span class="company">Smart Cloud</span><span class="meta">Riyadh · Smart automation &amp; ELV</span><span class="enter">Enter station →</span></a>
+<a class="dest" href="turbotechnik.html" style="--c:#ff8a3d"><span class="country">UAE</span><span class="company">TurboTechnik</span><span class="meta">Dubai · Marine supply</span><span class="enter">Enter station →</span></a>
+</aside>
+</div></section>
 <section id="about"><p class="eyebrow">About</p><h2>About the group</h2><p>The group brings together three specialist companies: Smart Cloud and Innovation Platform Solution (IPS) for smart automation, ELV and AV, and TurboTechnik for marine supply.</p><p><a href="Group_Company_Profile_Final.pdf">Download the group company profile (PDF)</a></p></section>
 <section id="services"><p class="eyebrow">Services</p><h2>Companies &amp; services</h2>
 <div class="grid"><div class="card"><h3>Smart Cloud</h3><ul><li>KNX / Crestron smart home and building automation</li><li>CCTV, access control and structured cabling</li><li>Home theatre, multi-room audio and boardroom AV</li></ul><p><a href="smartcloud.html">Smart Cloud services</a></p></div><div class="card"><h3>TurboTechnik</h3><ul><li>Propulsion, deck and engine-room equipment</li><li>Safety, navigation and communication</li><li>Technical support and supply-chain coordination</li></ul><p><a href="turbotechnik.html">TurboTechnik services</a> · <a href="TurboTechnik_Company_Profile_Creative_Compressed.pdf">Company profile (PDF)</a></p></div><div class="card"><h3>Innovation Platform Solution (IPS)</h3><ul><li>Smart automation and ELV</li><li>AV systems</li><li>Marine supply</li></ul><p><a href="https://ips-egy.com/">IPS services</a></p></div></div></section>
