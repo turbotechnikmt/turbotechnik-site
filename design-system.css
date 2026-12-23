@@ -1,9 +1,9 @@
 /* Shared design system — Smart Cloud / TurboTechnik / IPS. Dark marine/automation DNA. */
 :root{--bg:#06121f;--bg2:#0a1c30;--surface:#0e2438;--card:#102a42;--text:#eef6fb;--muted:#a9bfd0;--line:rgba(255,255,255,.12);
---accent:#25e6ff;--accent2:#00ffb3;--yellow:#f5c518;--ips:#0096bf;--radius:16px;--max:1180px;--header:68px}
+--accent:#25e6ff;--accent2:#00ffb3;--yellow:#f5c518;--ips:#0096bf;--radius:16px;--max:none;--header:68px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6}
 a{color:var(--accent)}img{max-width:100%}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.wrap{max-width:none;margin:0;padding:0 clamp(20px,3vw,48px)}
 header.site{position:sticky;top:0;z-index:50;height:var(--header);background:rgba(6,18,31,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 header.site .wrap{display:flex;align-items:center;gap:18px;height:100%}
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:800;letter-spacing:.02em}
