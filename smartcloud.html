@@ -1,0 +1,518 @@
+<!--
+  SMART CLOUD — ready-to-integrate section fragment (NOT published)
+  =================================================================
+  Source audit: files/deploy/index.html (#view-saudi) +
+  files/ibrahim-smartcloud-requirements-from-whatsapp.md
+  Positioning (Ibrahim, verbatim): "Smart Automation & ELV Solutions,
+  Serving the Marine Sector" / specialized in smart automation, ELV
+  systems and technical supplies, serving marine, residential and
+  commercial sectors.
+  Rules honoured: no invented clients, projects, statistics or
+  certifications. Certifications and Partners are SEPARATE walls,
+  exactly as listed on the existing site. Clients are not listed.
+  Contact (known): Riyadh · +966 59 485 6028 · info@smartcloud.com
+  Hours carried over from existing site: Sat–Thu 9:00–18:00.
+
+  INTEGRATION / CSS NOTES
+  - Paste the <style> block once in <head> (or merge into site CSS),
+    then paste the <section class="sc">…</section> where the Smart
+    Cloud view content goes. Every selector is scoped under .sc and
+    every class is sc-* prefixed, so it will not collide with the
+    existing .svc/.steps/.partners/.rfq styles.
+  - Palette matches the existing green station: bg #02070d,
+    teal accent #00ffb3, text #e8fbff, muted #93bcca. All tokens are
+    CSS variables on .sc — re-theme by overriding --sc-* only.
+  - Mobile-first: single column, tap targets >=44px, sticky anchor
+    nav scrolls horizontally on small screens; grids expand at
+    640px / 960px. No external images, fonts or JS required.
+  - Anchors: #sc-home #sc-about #sc-services #sc-sectors
+    #sc-process #sc-partners #sc-careers #sc-contact
+    (sc- prefix avoids clashing with group-page ids; rename freely).
+  - Hero heading is <h2> for embedding inside the group page; if this
+    becomes a standalone Smart Cloud page, promote it to <h1>.
+  - Logo: swap the text wordmark in .sc-brand for the existing
+    smartcloud-logo.webp when integrating (alt="Smart Cloud").
+  - Forms: enquiry + careers forms have NO backend wired and the HR
+    mailbox is deliberately NOT shown anywhere (per careers rule).
+    Wire both to the single configured endpoint (CAREERS_ENDPOINT
+    pattern in deploy/CAREERS-ARCHITECTURE.md) before publishing;
+    until then the direct phone/email CTAs are the working route.
+  - i18n: copy is English (Ibrahim's tagline language). For the
+    group site's ar/ru/zh switcher, add these strings to the I18N
+    dictionary; layout uses logical properties (inset-inline,
+    margin-inline) so RTL mirrors correctly.
+  - Motion: subtle pulse/hover only; fully disabled under
+    prefers-reduced-motion. Focus-visible outlines on all links.
+-->
+<style>
+.sc{--sc-bg:#02070d;--sc-panel:#071521;--sc-panel2:#03131d;--sc-line:#00ffb34d;--sc-line-soft:#00ffb326;
+--sc-teal:#00ffb3;--sc-cyan:#25e6ff;--sc-text:#e8fbff;--sc-muted:#a9c9d4;--sc-radius:18px;
+background:radial-gradient(900px 520px at 85% -5%,#063b33,transparent 60%),radial-gradient(700px 460px at 0% 108%,#07304a,transparent 60%),var(--sc-bg);
+color:var(--sc-text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+line-height:1.75;padding:0 clamp(16px,4vw,44px) clamp(28px,5vw,52px);border-radius:22px;overflow:hidden}
+.sc *{box-sizing:border-box}
+.sc a{color:var(--sc-teal)}
+.sc a:focus-visible,.sc button:focus-visible,.sc input:focus-visible,.sc textarea:focus-visible,.sc select:focus-visible{outline:2px solid var(--sc-cyan);outline-offset:2px}
+.sc h2,.sc h3,.sc h4{line-height:1.25;margin:0}
+.sc p{margin:0;color:var(--sc-muted)}
+.sc-wrap{max-width:1240px;margin-inline:auto}
+/* sticky anchor nav */
+.sc-nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:14px 2px;
+background:linear-gradient(180deg,#02070df2,#02070dd9);backdrop-filter:blur(8px);scrollbar-width:none}
+.sc-nav::-webkit-scrollbar{display:none}
+.sc-nav a{flex:0 0 auto;min-height:44px;display:inline-flex;align-items:center;padding:9px 16px;border:1px solid var(--sc-line);
+border-radius:999px;color:var(--sc-text);text-decoration:none;font-size:14px;background:#03131d99}
+.sc-nav a:hover{border-color:var(--sc-teal);color:var(--sc-teal)}
+.sc-nav .sc-brand{border-color:transparent;background:none;font-weight:800;letter-spacing:.14em;color:var(--sc-teal);padding-inline-start:2px}
+/* shared section furniture */
+.sc-sec{padding:clamp(30px,6vw,58px) 0 4px;scroll-margin-top:76px}
+.sc-kicker{color:var(--sc-teal);letter-spacing:.24em;font-size:12px;font-weight:700;text-transform:uppercase;margin-bottom:10px}
+.sc-title{font-size:clamp(26px,4.6vw,42px);max-width:22ch}
+.sc-lead{margin-top:14px;max-width:72ch;font-size:clamp(15px,2vw,17px)}
+.sc-grid{display:grid;gap:14px;margin-top:26px}
+.sc-card{border:1px solid var(--sc-line-soft);border-radius:var(--sc-radius);padding:22px;background:linear-gradient(160deg,#07202b99,var(--sc-panel2))}
+.sc-card:hover{border-color:var(--sc-line)}
+.sc-card h3{font-size:19px;margin-bottom:8px}
+.sc-card p{font-size:14.5px}
+.sc-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;font-size:22px;color:var(--sc-teal);
+border:1px solid var(--sc-line);background:#00ffb30f;box-shadow:inset 0 0 18px #00ffb31a;margin-bottom:14px}
+.sc-list{margin:12px 0 0;padding-inline-start:20px;color:var(--sc-muted);font-size:14px}
+.sc-list li{margin:4px 0}
+.sc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.sc-chip{border:1px solid var(--sc-line-soft);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--sc-text);background:#ffffff08}
+.sc-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 26px;border-radius:999px;
+border:1px solid var(--sc-teal);background:linear-gradient(90deg,#065f4d,#073b4d);color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+.sc-btn:hover{filter:brightness(1.3)}
+.sc-btn.ghost{background:transparent;color:var(--sc-teal)}
+.sc-cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+/* hero */
+.sc-hero{display:grid;gap:22px;padding:clamp(26px,5vw,52px) 0 6px;scroll-margin-top:76px}
+.sc-hero h2{font-size:clamp(32px,6.4vw,58px);max-width:16ch}
+.sc-hero h2 em{font-style:normal;color:var(--sc-teal)}
+.sc-hero .sc-lead{font-size:clamp(16px,2.4vw,19px)}
+.sc-proof{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.sc-proof div{border:1px solid var(--sc-line-soft);border-radius:14px;padding:14px;background:#03131d88}
+.sc-proof b{display:block;color:var(--sc-teal);font-size:16px}
+.sc-proof span{font-size:12.5px;color:var(--sc-muted)}
+/* pure-CSS control dashboard visual (no external imagery) */
+.sc-dash{position:relative;border:1px solid var(--sc-line);border-radius:22px;padding:20px;overflow:hidden;
+background:radial-gradient(520px 300px at 80% 0%,#00ffb32b,transparent 60%),linear-gradient(140deg,#03231c,#010a12)}
+.sc-dash:before{content:"";position:absolute;inset:0;background:linear-gradient(#00ffb312 1px,transparent 1px),linear-gradient(90deg,#00ffb312 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.sc-dash>*{position:relative}
+.sc-dash-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;letter-spacing:.18em;color:var(--sc-muted);margin-bottom:16px}
+.sc-dash-head b{color:var(--sc-teal)}
+.sc-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sc-tile{border:1px solid var(--sc-line-soft);border-radius:14px;padding:14px;background:#02140fb3}
+.sc-tile small{display:block;letter-spacing:.14em;font-size:11px;color:var(--sc-muted);text-transform:uppercase}
+.sc-tile b{font-size:17px}
+.sc-tile .sc-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sc-teal);box-shadow:0 0 12px var(--sc-teal);margin-inline-end:7px;animation:sc-pulse 2.6s ease-in-out infinite}
+@keyframes sc-pulse{50%{opacity:.35}}
+.sc-bar{height:6px;border-radius:99px;background:#ffffff14;margin-top:10px;overflow:hidden}
+.sc-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--sc-teal),var(--sc-cyan))}
+.sc-dash-note{margin-top:16px;font-size:13.5px}
+/* about / differentiator */
+.sc-split{display:grid;gap:14px;margin-top:26px}
+.sc-callout{border:1px solid var(--sc-line);border-radius:var(--sc-radius);padding:24px;
+background:linear-gradient(120deg,#03231c,#02131f)}
+.sc-callout h3{font-size:21px;margin-bottom:8px}
+.sc-values{display:grid;gap:14px;margin-top:14px}
+/* process */
+.sc-steps{display:grid;gap:14px;margin-top:26px;counter-reset:sc-step}
+.sc-step{border:1px dashed var(--sc-line);border-radius:var(--sc-radius);padding:22px;background:#03131d66}
+.sc-step b{display:block;color:var(--sc-teal);font-size:26px;margin-bottom:8px}
+.sc-step h3{font-size:17px;margin-bottom:6px}
+.sc-step p{font-size:14px}
+/* partners vs certifications — kept separate */
+.sc-wall{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sc-wall span{border:1px solid #ffffff22;background:#ffffff0a;border-radius:999px;padding:8px 15px;font-size:13.5px;color:#e8f6fb}
+.sc-wall.certs span{border-color:var(--sc-line);color:var(--sc-teal);font-weight:600}
+.sc-note{font-size:13px;margin-top:12px}
+/* forms */
+.sc-form{display:grid;gap:12px;margin-top:20px;text-align:start}
+.sc-form label{display:grid;gap:6px;font-size:.94rem;color:var(--sc-text)}
+.sc-form input,.sc-form select,.sc-form textarea{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);
+border-radius:12px;color:var(--sc-text);padding:12px 14px;font:inherit;width:100%;min-height:48px}
+.sc-form select option{color:#0b1c26}
+.sc-form button{cursor:pointer;font:inherit}
+.sc-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+/* contact */
+.sc-contact{display:grid;gap:14px;margin-top:26px}
+.sc-contact .sc-card b{display:block;font-size:18px;margin-bottom:4px;word-break:break-word}
+.sc-faq{margin-top:26px;display:grid;gap:10px}
+.sc-faq details{border:1px solid var(--sc-line-soft);border-radius:14px;padding:16px 18px;background:var(--sc-panel2)}
+.sc-faq summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.sc-faq p{margin-top:8px;font-size:14.5px}
+.sc-foot{margin-top:44px;padding-top:20px;border-top:1px solid var(--sc-line-soft);font-size:13px;color:var(--sc-muted);
+display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+@media(min-width:640px){
+  .sc-grid.cols2,.sc-values,.sc-contact{grid-template-columns:1fr 1fr}
+  .sc-steps{grid-template-columns:1fr 1fr}
+  .sc-proof{grid-template-columns:repeat(4,1fr)}
+  .sc-form .sc-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+}
+@media(min-width:960px){
+  .sc-hero{grid-template-columns:1.15fr .85fr;align-items:center}
+  .sc-grid.cols3{grid-template-columns:repeat(3,1fr)}
+  .sc-grid.cols2{grid-template-columns:1fr 1fr}
+  .sc-split{grid-template-columns:1.2fr .8fr}
+  .sc-values{grid-template-columns:repeat(3,1fr)}
+  .sc-steps{grid-template-columns:repeat(3,1fr)}
+  .sc-contact{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.sc *{animation:none!important;transition:none!important}}
+</style>
+
+<section class="sc" aria-label="Smart Cloud — Saudi Arabia">
+<div class="sc-wrap">
+
+  <nav class="sc-nav" aria-label="Smart Cloud sections">
+    <a class="sc-brand" href="#sc-home">SMART CLOUD</a>
+    <a href="#sc-home">Home</a><a href="#sc-about">About</a><a href="#sc-services">Services</a>
+    <a href="#sc-sectors">Sectors</a><a href="#sc-process">Process</a><a href="#sc-partners">Partners</a>
+    <a href="#sc-careers">Careers</a><a href="#sc-contact">Contact</a>
+  </nav>
+
+  <!-- ============ HOME / HERO ============ -->
+  <div class="sc-hero" id="sc-home">
+    <div>
+      <div class="sc-kicker">Smart Automation · ELV · Riyadh, Saudi Arabia</div>
+      <h2>Smarter spaces. <em>One control.</em></h2>
+      <p class="sc-lead"><strong>Smart Automation &amp; ELV Solutions, Serving the Marine Sector.</strong>
+      Smart Cloud is specialized in smart automation, ELV systems and technical supplies, serving
+      <strong>marine, residential and commercial</strong> sectors — design, supply, installation,
+      programming and commissioning of one integrated system, from meeting rooms and home cinema
+      to marine control and operations rooms.</p>
+      <div class="sc-cta-row">
+        <a class="sc-btn" href="#sc-contact">Start a project enquiry</a>
+        <a class="sc-btn ghost" href="#sc-services">Explore services</a>
+      </div>
+      <div class="sc-proof">
+        <div><b>Riyadh</b><span>Based in Saudi Arabia</span></div>
+        <div><b>Marine + Buildings</b><span>One automation discipline, two worlds</span></div>
+        <div><b>Design → Support</b><span>End-to-end project delivery</span></div>
+        <div><b>AV · ELV · Security</b><span>Integrated, not isolated systems</span></div>
+      </div>
+    </div>
+    <div class="sc-dash" aria-hidden="true">
+      <div class="sc-dash-head"><span>SMART CLOUD CONTROL</span><b>● INTEGRATED</b></div>
+      <div class="sc-tiles">
+        <div class="sc-tile"><small><span class="sc-dot"></span>Lighting</small><b>Scenes &amp; dimming</b><div class="sc-bar"><i style="width:72%"></i></div></div>
+        <div class="sc-tile"><small><span class="sc-dot"></span>Climate</small><b>HVAC control</b><div class="sc-bar"><i style="width:58%"></i></div></div>
+        <div class="sc-tile"><small><span class="sc-dot"></span>Audio / Video</small><b>Rooms &amp; cinema</b><div class="sc-bar"><i style="width:84%"></i></div></div>
+        <div class="sc-tile"><small><span class="sc-dot"></span>Security</small><b>CCTV &amp; access</b><div class="sc-bar"><i style="width:66%"></i></div></div>
+        <div class="sc-tile"><small><span class="sc-dot"></span>Network</small><b>Data &amp; Wi-Fi</b><div class="sc-bar"><i style="width:78%"></i></div></div>
+        <div class="sc-tile"><small><span class="sc-dot"></span>Marine</small><b>Onboard control</b><div class="sc-bar"><i style="width:62%"></i></div></div>
+      </div>
+      <p class="sc-dash-note">Audio, video, lighting, climate, security and networks working as one
+      easy-to-use system that scales as the project grows.</p>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <div class="sc-sec" id="sc-about">
+    <div class="sc-kicker">About Smart Cloud</div>
+    <h3 class="sc-title">Automation and ELV, engineered as one system</h3>
+    <p class="sc-lead">Most buildings — and vessels — end up with islands: a lighting system here,
+    cameras there, AV somewhere else, each with its own app, remote and maintenance headache.
+    Smart Cloud designs those systems together from the start, so they share one network, one
+    control interface and one support path.</p>
+    <div class="sc-split">
+      <div class="sc-callout">
+        <h3>The marine crossover</h3>
+        <p>Smart Cloud deliberately bridges two fields: building automation and the marine sector.
+        The same disciplines — control, audio/video distribution, surveillance, networking and
+        reliable low-voltage infrastructure — apply on board and on shore, and marine work connects
+        naturally with TurboTechnik's marine supply through the group. One partner who understands
+        both environments means fewer interfaces to manage.</p>
+        <div class="sc-chips">
+          <span class="sc-chip">Marine automation &amp; ELV</span><span class="sc-chip">Residential</span>
+          <span class="sc-chip">Commercial</span><span class="sc-chip">Technical supplies</span>
+        </div>
+      </div>
+      <div class="sc-card">
+        <h3>What we take responsibility for</h3>
+        <ul class="sc-list">
+          <li>Studying the space, usage and drawings before proposing equipment</li>
+          <li>Designing a system sized to the need and the budget</li>
+          <li>Supplying and coordinating equipment with project stages</li>
+          <li>Installation, cabling, programming and system integration</li>
+          <li>Testing every function before handover, then training users</li>
+          <li>Technical support and future expansion when required</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sc-values">
+      <div class="sc-card"><div class="sc-ico">◎</div><h3>Designed around use</h3>
+        <p>A prayer hall, a boardroom and a vessel's control space are used differently. Scenes,
+        interfaces and equipment follow how people actually use the space — not a catalogue template.</p></div>
+      <div class="sc-card"><div class="sc-ico">⬡</div><h3>Built to expand</h3>
+        <p>Structured cabling, documented panels and open, mainstream platforms, so adding a room,
+        a camera or a control point later does not mean starting again.</p></div>
+      <div class="sc-card"><div class="sc-ico">⌘</div><h3>Simple to operate</h3>
+        <p>One panel or app for the everyday actions, with the complexity engineered underneath —
+        and users trained on it at handover.</p></div>
+    </div>
+  </div>
+
+  <!-- ============ SERVICES ============ -->
+  <div class="sc-sec" id="sc-services">
+    <div class="sc-kicker">Services &amp; Solutions</div>
+    <h3 class="sc-title">What we design, supply and integrate</h3>
+    <p class="sc-lead">Each service can stand alone, but they deliver most value integrated:
+    one design, one network, one control layer.</p>
+    <div class="sc-grid cols3">
+      <div class="sc-card"><div class="sc-ico">◉</div><h3>Audio Systems</h3>
+        <p>Sound for halls, facilities and public spaces: speaker distribution, audio processing
+        and final tuning matched to the nature of the space and its use.</p>
+        <ul class="sc-list"><li>Public address &amp; background music</li><li>Conference microphones &amp; mixing</li><li>Zoned audio distribution</li></ul></div>
+      <div class="sc-card"><div class="sc-ico">▣</div><h3>Video &amp; Display</h3>
+        <p>Screens, video walls, projection and video-conferencing, with managed distribution
+        of picture and sound sources to where they are needed.</p>
+        <ul class="sc-list"><li>LED / display walls &amp; large screens</li><li>Meeting &amp; conference rooms</li><li>Source switching &amp; distribution</li></ul></div>
+      <div class="sc-card"><div class="sc-ico">⌘</div><h3>Automation &amp; Control</h3>
+        <p>Central control of lighting, climate, curtains and AV equipment, with operating
+        scenes run from a single interface.</p>
+        <ul class="sc-list"><li>Lighting &amp; HVAC scenes</li><li>Touch panels &amp; app control</li><li>Scheduled &amp; sensor-based operation</li></ul></div>
+      <div class="sc-card"><div class="sc-ico">⬡</div><h3>ELV / Low-Current Infrastructure</h3>
+        <p>The low-voltage backbone of the project: cabling, pathways and operating points,
+        with systems linked inside an organised design that stays maintainable and expandable.</p>
+        <ul class="sc-list"><li>Structured cabling &amp; containment</li><li>Racks, panels &amp; labelling</li><li>As-built documentation</li></ul></div>
+      <div class="sc-card"><div class="sc-ico">◎</div><h3>Security &amp; Surveillance</h3>
+        <p>CCTV, access control and alarm systems, linked to control rooms or management
+        platforms according to project requirements.</p>
+        <ul class="sc-list"><li>CCTV &amp; recording</li><li>Access control &amp; intercom</li><li>Intrusion alarm integration</li></ul></div>
+      <div class="sc-card"><div class="sc-ico">⌁</div><h3>Networks &amp; Integration</h3>
+        <p>Data networks, Wi-Fi and connection points — and integration of the different systems
+        so they work together instead of as separate islands.</p>
+        <ul class="sc-list"><li>LAN &amp; Wi-Fi coverage</li><li>AV-over-IP ready networking</li><li>Cross-system integration</li></ul></div>
+      <div class="sc-card"><div class="sc-ico">⚓</div><h3>Marine Automation</h3>
+        <p>Automation, control, audio and video integrated into the marine environment,
+        connected with TurboTechnik marine supplies through the group portal.</p>
+        <ul class="sc-list"><li>Onboard AV &amp; control</li><li>Surveillance &amp; communications points</li><li>Marine-grade wiring practices</li></ul></div>
+      <div class="sc-card"><div class="sc-ico">▦</div><h3>Home Cinema &amp; Halls</h3>
+        <p>Home cinema, meeting rooms and conference halls: large-format display, microphones,
+        sound mixing and control from one panel or app.</p>
+        <ul class="sc-list"><li>Dedicated cinema rooms</li><li>Boardrooms &amp; training halls</li><li>One-touch room scenes</li></ul></div>
+      <div class="sc-card"><div class="sc-ico">✦</div><h3>Technical Consultation &amp; Custom Solutions</h3>
+        <p>Not sure what the project needs? Send drawings or a bill of quantities and we will
+        study the requirement and propose a system proportionate to need and budget.</p>
+        <ul class="sc-list"><li>Design review &amp; value engineering</li><li>BOQ-based proposals</li><li>Upgrade &amp; retrofit planning</li></ul></div>
+    </div>
+  </div>
+
+  <!-- ============ SECTORS ============ -->
+  <div class="sc-sec" id="sc-sectors">
+    <div class="sc-kicker">Sectors</div>
+    <h3 class="sc-title">Spaces our solutions are built for</h3>
+    <p class="sc-lead">The system changes with the sector; the approach does not — understand the
+    use, design once, integrate everything.</p>
+    <div class="sc-grid cols3">
+      <div class="sc-card"><div class="sc-ico">⚓</div><h3>Marine</h3>
+        <p>Control, AV, surveillance and networking on board and in marine facilities, where
+        reliability and tidy, serviceable installation matter most.</p></div>
+      <div class="sc-card"><div class="sc-ico">⌂</div><h3>Residential &amp; Home Cinema</h3>
+        <p>Smart-home control of lighting, climate, curtains, security and entertainment —
+        including dedicated home-cinema rooms — from wall panels or one app.</p></div>
+      <div class="sc-card"><div class="sc-ico">▤</div><h3>Commercial &amp; Offices</h3>
+        <p>Meeting and conference rooms, presentation and video-conferencing, access control
+        and networks for offices, retail and corporate facilities.</p></div>
+      <div class="sc-card"><div class="sc-ico">☾</div><h3>Mosques</h3>
+        <p>Clear, evenly distributed sound for prayer halls, with simple controls that
+        attendants can operate confidently every day.</p></div>
+      <div class="sc-card"><div class="sc-ico">✧</div><h3>Hotels &amp; Hospitality</h3>
+        <p>Guest-room control, ballroom and meeting AV, background music, surveillance and
+        networking designed for smooth daily operation.</p></div>
+      <div class="sc-card"><div class="sc-ico">✚</div><h3>Hospitals &amp; Healthcare</h3>
+        <p>Dependable ELV infrastructure: networking, surveillance, access control and AV for
+        administrative, training and public areas.</p></div>
+      <div class="sc-card"><div class="sc-ico">▦</div><h3>Education &amp; Training</h3>
+        <p>Classrooms and training halls with display, sound reinforcement and simple
+        instructor controls.</p></div>
+      <div class="sc-card"><div class="sc-ico">⬢</div><h3>Public &amp; Government Facilities</h3>
+        <p>Operations and control rooms with large-screen display, integrated sources and
+        centralised monitoring.</p></div>
+      <div class="sc-card"><div class="sc-ico">◈</div><h3>Retail &amp; Mixed-Use</h3>
+        <p>Digital signage, zoned audio, people-flow-friendly surveillance and networks
+        across shops and mixed-use developments.</p></div>
+    </div>
+  </div>
+
+  <!-- ============ PROCESS ============ -->
+  <div class="sc-sec" id="sc-process">
+    <div class="sc-kicker">How We Work</div>
+    <h3 class="sc-title">From first drawing to trained users</h3>
+    <div class="sc-steps">
+      <div class="sc-step"><b>01</b><h3>Study &amp; Design</h3>
+        <p>We understand the use, review drawings and spaces, then propose a system
+        proportionate to the requirement and budget.</p></div>
+      <div class="sc-step"><b>02</b><h3>Proposal &amp; BOQ</h3>
+        <p>Equipment, quantities and scope set out clearly, so what is included — and what
+        is not — is agreed before work starts.</p></div>
+      <div class="sc-step"><b>03</b><h3>Supply &amp; Preparation</h3>
+        <p>Equipment supply and the execution schedule coordinated with the project's
+        construction stages.</p></div>
+      <div class="sc-step"><b>04</b><h3>Installation &amp; Integration</h3>
+        <p>Mounting, cabling, programming and linking the systems together, with every
+        function tested before handover.</p></div>
+      <div class="sc-step"><b>05</b><h3>Commissioning &amp; Training</h3>
+        <p>Final tuning of sound, picture and scenes, and training the users who will
+        operate the system daily.</p></div>
+      <div class="sc-step"><b>06</b><h3>Support &amp; Expansion</h3>
+        <p>Technical support after handover, and a design that lets the system grow —
+        more rooms, more points, more control — without rebuilding it.</p></div>
+    </div>
+    <div class="sc-callout" style="margin-top:22px">
+      <h3>To start a study of your project, prepare:</h3>
+      <ul class="sc-list">
+        <li>Project type and city of execution within Saudi Arabia</li>
+        <li>Drawings or bill of quantities, if available</li>
+        <li>Systems required: audio, video, automation, security, networks</li>
+        <li>Target timeline and the project's current stage</li>
+      </ul>
+      <div class="sc-cta-row"><a class="sc-btn" href="#sc-contact">Send these details</a></div>
+    </div>
+  </div>
+
+  <!-- ============ PARTNERS & CERTIFICATIONS (separate) ============ -->
+  <div class="sc-sec" id="sc-partners">
+    <div class="sc-kicker">Certifications &amp; Partners</div>
+    <h3 class="sc-title">Platforms we are certified on, brands we work with</h3>
+    <p class="sc-lead">Certifications and partner brands are listed separately, as they mean
+    different things: certification reflects trained, approved capability on a platform;
+    partners are the manufacturers whose products we supply and integrate.</p>
+
+    <h4 style="margin-top:28px;font-size:19px">Certifications &amp; Approvals</h4>
+    <div class="sc-wall certs">
+      <span>KNX Partner</span><span>Control4</span><span>VIMAR</span><span>theben</span>
+      <span>Schneider Electric</span><span>Crestron</span><span>Extron Certified</span>
+    </div>
+
+    <h4 style="margin-top:28px;font-size:19px">Our Partners</h4>
+    <div class="sc-wall">
+      <span>Arthur Holm</span><span>BenQ</span><span>Dahua Technology</span><span>Cisco</span>
+      <span>Shure</span><span>WyreStorm</span><span>Suprema</span><span>Evoko</span><span>Barco</span>
+      <span>Ubiquiti Networks</span><span>NEC</span><span>Interra Technology</span><span>Thinknx</span>
+      <span>AMX</span><span>Russound</span><span>2N</span><span>NETGEAR AV</span>
+      <span>HPE Aruba Networking</span><span>Avaya IP Office</span><span>Dante</span><span>Yealink</span>
+      <span>Biamp</span><span>QSC</span><span>Televes</span><span>Audio-Technica</span><span>ZKTeco</span>
+      <span>Ajax Systems</span><span>RGBlink</span><span>Lylnav</span><span>Audac</span>
+      <span>Digital Projection</span><span>Symetrix</span>
+    </div>
+    <p class="sc-note">Brand names belong to their respective owners. Listing indicates a supply /
+    integration relationship, not endorsement by the brand owner.</p>
+  </div>
+
+  <!-- ============ CAREERS ============ -->
+  <div class="sc-sec" id="sc-careers">
+    <div class="sc-kicker">Careers · Join Our Team</div>
+    <h3 class="sc-title">Build smarter spaces with us</h3>
+    <p class="sc-lead">Smart Cloud works across automation, AV, ELV, security and networking —
+    on shore and in the marine sector. If your background is in design, installation,
+    programming or project delivery in any of these fields, we would like to hear from you.
+    Send a general application below; if a role matching your profile opens, your details
+    are already with us.</p>
+    <div class="sc-grid cols2">
+      <div class="sc-card">
+        <h3>Profiles we regularly look for</h3>
+        <ul class="sc-list">
+          <li>ELV / low-current engineers and technicians</li>
+          <li>AV and automation programmers &amp; commissioning engineers</li>
+          <li>Network and security-systems technicians</li>
+          <li>Project and site engineers</li>
+          <li>Sales engineers for automation &amp; ELV solutions</li>
+        </ul>
+        <p class="sc-note">This is a general talent pool, not a list of current vacancies.</p>
+      </div>
+      <div class="sc-card">
+        <h3>General application</h3>
+        <!-- Wire action to the configured careers endpoint before publishing.
+             HR mailbox intentionally not shown on the page. -->
+        <form class="sc-form" method="post" action="#" data-sc-endpoint="careers">
+          <input class="sc-hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="source" value="smartcloud">
+          <div class="sc-row">
+            <label>Full name <input name="name" required autocomplete="name"></label>
+            <label>Email <input name="email" type="email" required autocomplete="email"></label>
+          </div>
+          <div class="sc-row">
+            <label>Phone <input name="phone" type="tel" autocomplete="tel"></label>
+            <label>Field of interest
+              <select name="field">
+                <option>ELV / Low-Current</option><option>AV &amp; Automation</option>
+                <option>Security Systems</option><option>Networks</option>
+                <option>Projects / Site</option><option>Sales Engineering</option><option>Other</option>
+              </select></label>
+          </div>
+          <label>Short introduction <textarea name="message" rows="3" placeholder="Experience, certifications, current city…"></textarea></label>
+          <button class="sc-btn" type="submit">Submit application</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CONTACT ============ -->
+  <div class="sc-sec" id="sc-contact">
+    <div class="sc-kicker">Contact Us</div>
+    <h3 class="sc-title">Talk to Smart Cloud — Riyadh</h3>
+    <p class="sc-lead">Tell us about the project — type, city, systems needed and timeline —
+    and we will come back with the right next step: a study, a proposal, or a site visit.</p>
+    <div class="sc-contact">
+      <div class="sc-card"><div class="sc-ico">☎</div><b><a href="tel:+966594856028">+966 59 485 6028</a></b>
+        <p>Call or message us about your project.</p></div>
+      <div class="sc-card"><div class="sc-ico">✉</div><b><a href="mailto:info@smartcloud.com">info@smartcloud.com</a></b>
+        <p>Send drawings or a bill of quantities for study.</p></div>
+      <div class="sc-card"><div class="sc-ico">◷</div><b>Riyadh, Saudi Arabia</b>
+        <p>Saturday to Thursday, 9:00 AM – 6:00 PM.</p></div>
+    </div>
+    <div class="sc-grid cols2">
+      <div class="sc-card">
+        <h3>Project enquiry</h3>
+        <!-- Wire action to the configured enquiry endpoint before publishing. -->
+        <form class="sc-form" method="post" action="#" data-sc-endpoint="enquiry">
+          <input class="sc-hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="source" value="smartcloud">
+          <div class="sc-row">
+            <label>Your name <input name="name" required autocomplete="name"></label>
+            <label>Phone or email <input name="contact" required autocomplete="email"></label>
+          </div>
+          <div class="sc-row">
+            <label>Project type
+              <select name="project_type">
+                <option>Marine</option><option>Residential / Home Cinema</option>
+                <option>Commercial / Office</option><option>Mosque</option><option>Hotel</option>
+                <option>Hospital / Healthcare</option><option>Education</option><option>Other</option>
+              </select></label>
+            <label>City <input name="city" placeholder="e.g. Riyadh"></label>
+          </div>
+          <label>Systems required &amp; timeline
+            <textarea name="message" rows="4" placeholder="Audio, video, automation, security, networks… target date and current project stage"></textarea></label>
+          <button class="sc-btn" type="submit">Send enquiry</button>
+        </form>
+      </div>
+      <div>
+        <div class="sc-faq" style="margin-top:0">
+          <details><summary>Can you work from our drawings or BOQ?</summary>
+            <p>Yes — send the drawings or bill of quantities by email and we will study the
+            requirement and propose a system proportionate to the need and budget.</p></details>
+          <details><summary>Do you handle both marine and building projects?</summary>
+            <p>Yes. Smart Cloud serves marine, residential and commercial sectors, and marine
+            supply connects with TurboTechnik through the group.</p></details>
+          <details><summary>Can an existing system be upgraded instead of replaced?</summary>
+            <p>Often, yes. We review what is installed and propose an upgrade path that reuses
+            serviceable infrastructure where it makes sense.</p></details>
+          <details><summary>What happens after handover?</summary>
+            <p>Users are trained at commissioning, and technical support and future expansion
+            are available as the project grows.</p></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sc-foot">
+    <span>© Smart Cloud — Riyadh, Saudi Arabia</span>
+    <span>Smart Automation &amp; ELV · Marine · Residential · Commercial</span>
+    <span><a href="tel:+966594856028">+966 59 485 6028</a> · <a href="mailto:info@smartcloud.com">info@smartcloud.com</a></span>
+  </div>
+
+</div>
+</section>

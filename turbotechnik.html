@@ -1,0 +1,524 @@
+<!--
+  TurboTechnik — ready-to-integrate website fragment (NOT a standalone page, do not publish as-is)
+  Integration: paste inside the TurboTechnik view/section of the group site.
+  - All classes/ids are namespaced (ttx- / tt-) to avoid collisions with Smart Cloud / IPS-EGY.
+  - Self-contained scoped CSS; no external assets, fonts or scripts required.
+  - Optional: replace the text wordmark in .ttx-brand with the existing
+    turbotechnik-logo.webp (adjust path to the deploy folder) and keep the alt text.
+  - Careers form: wire data-tt-careers-form to the existing careers endpoint before launch;
+    no HR mailbox is shown to visitors, per standing rule.
+  - Content guardrails applied: no named clients, no certifications, no authorisations,
+    no stock/lead-time promises, no personal mobile number.
+  Anchors: #tt-home #tt-about #tt-services #tt-sectors #tt-process #tt-partners #tt-careers #tt-contact
+-->
+<style>
+.ttx{--ttx-bg:#02070d;--ttx-panel:#071521;--ttx-panel2:#03131d;--ttx-line:#25e6ff38;--ttx-cyan:#25e6ff;--ttx-teal:#00ffb3;--ttx-amber:#ffb84d;--ttx-text:#e8fbff;--ttx-muted:#a9c9d6;--ttx-radius:18px;color:var(--ttx-text);background:radial-gradient(900px 520px at 85% -10%,#07304a66,transparent 60%),radial-gradient(700px 480px at 0 110%,#063b3355,transparent 60%),var(--ttx-bg);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;overflow-x:clip}
+.ttx *{box-sizing:border-box}
+.ttx a{color:var(--ttx-cyan)}
+.ttx a:focus-visible,.ttx button:focus-visible,.ttx input:focus-visible,.ttx textarea:focus-visible,.ttx select:focus-visible{outline:2px solid var(--ttx-amber);outline-offset:3px}
+.ttx-wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+.ttx section{scroll-margin-top:84px;padding:clamp(44px,8vw,84px) 0}
+.ttx h1,.ttx h2,.ttx h3{line-height:1.15;margin:0}
+.ttx h2{font-size:clamp(28px,5vw,44px);letter-spacing:-.01em}
+.ttx h3{font-size:19px}
+.ttx p{margin:0;color:var(--ttx-muted)}
+.ttx .ttx-kicker{display:block;color:var(--ttx-cyan);font-size:12px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;margin-bottom:12px}
+.ttx .ttx-lead{font-size:clamp(16px,2.2vw,19px);max-width:72ch;margin-top:16px}
+.ttx .ttx-head{max-width:820px;margin-bottom:34px}
+
+/* Sub-navigation */
+.ttx-nav{position:sticky;top:0;z-index:20;background:#02070df2;backdrop-filter:blur(10px);border-bottom:1px solid var(--ttx-line)}
+.ttx-nav-in{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+.ttx-brand{flex:0 0 auto;text-decoration:none;color:var(--ttx-text);line-height:1.1}
+.ttx-brand b{display:block;font-size:18px;letter-spacing:.06em}
+.ttx-brand b em{font-style:normal;color:var(--ttx-cyan)}
+.ttx-brand span{display:block;font-size:10px;letter-spacing:.22em;color:var(--ttx-muted);text-transform:uppercase;margin-top:3px}
+.ttx-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline-start:auto;padding:4px 0}
+.ttx-links::-webkit-scrollbar{display:none}
+.ttx-links a{flex:0 0 auto;color:var(--ttx-muted);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.ttx-links a:hover{color:var(--ttx-text);border-color:var(--ttx-line)}
+.ttx-links a.ttx-nav-cta{color:#02131d;background:linear-gradient(90deg,var(--ttx-cyan),var(--ttx-teal));font-weight:700}
+
+/* Hero */
+.ttx-hero{position:relative;padding-top:clamp(48px,9vw,96px)}
+.ttx-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(#25e6ff0a 1px,transparent 1px),linear-gradient(90deg,#25e6ff0a 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.ttx-hero-grid{position:relative;display:grid;gap:34px}
+.ttx-hero h1{font-size:clamp(38px,8.5vw,72px);letter-spacing:-.02em;max-width:14ch}
+.ttx-hero h1 em{font-style:normal;color:var(--ttx-cyan)}
+.ttx-slogan{margin-top:18px;font-size:clamp(17px,2.6vw,22px);color:var(--ttx-text);font-weight:600}
+.ttx-slogan span{color:var(--ttx-teal)}
+.ttx-hero .ttx-lead{margin-top:14px}
+.ttx-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ttx-btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15px;padding:14px 24px;border-radius:999px;border:1px solid var(--ttx-cyan);color:#02131d;background:linear-gradient(90deg,var(--ttx-cyan),var(--ttx-teal));transition:filter .2s,transform .2s}
+.ttx-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.ttx-btn.ttx-ghost{background:transparent;color:var(--ttx-text);border-color:var(--ttx-line)}
+.ttx-btn.ttx-ghost:hover{border-color:var(--ttx-cyan)}
+.ttx-hero-card{background:linear-gradient(160deg,#08263acc,#03131dee);border:1px solid var(--ttx-line);border-radius:22px;padding:26px;box-shadow:0 24px 60px #0009,inset 0 0 44px #25e6ff10}
+.ttx-hero-card h2{font-size:20px;margin-bottom:6px}
+.ttx-hero-card ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.ttx-hero-card li{display:flex;gap:11px;color:var(--ttx-muted);font-size:15px}
+.ttx-hero-card li svg{flex:0 0 auto;margin-top:3px;color:var(--ttx-teal)}
+.ttx-hero-card li b{color:var(--ttx-text)}
+.ttx-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.ttx-fact{border:1px solid var(--ttx-line);border-radius:14px;padding:13px 15px;background:#03131d99}
+.ttx-fact b{display:block;color:var(--ttx-teal);font-size:16px}
+.ttx-fact span{font-size:12px;color:var(--ttx-muted)}
+
+/* Generic cards / grids */
+.ttx-grid{display:grid;gap:16px}
+.ttx-card{background:linear-gradient(165deg,#071e30d9,#03131dd9);border:1px solid var(--ttx-line);border-radius:var(--ttx-radius);padding:26px;transition:border-color .2s,transform .2s}
+.ttx-card:hover{border-color:#25e6ff80;transform:translateY(-2px)}
+.ttx-card .ttx-ico{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;color:var(--ttx-cyan);border:1px solid var(--ttx-line);background:#25e6ff12;margin-bottom:18px}
+.ttx-card h3{margin-bottom:9px}
+.ttx-card p{font-size:15px}
+.ttx-card ul{margin:15px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.ttx-card li{position:relative;padding-inline-start:18px;color:var(--ttx-muted);font-size:14px}
+.ttx-card li:before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--ttx-teal)}
+.ttx-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.ttx-tags span{border:1px solid var(--ttx-line);background:#03131d99;border-radius:999px;padding:7px 14px;font-size:13px;color:var(--ttx-text)}
+
+/* About */
+.ttx-about-grid{display:grid;gap:16px}
+.ttx-principles{display:grid;gap:16px}
+.ttx-principle{border-inline-start:3px solid var(--ttx-teal);padding:4px 0 4px 18px}
+[dir=rtl] .ttx-principle{padding:4px 18px 4px 0}
+.ttx-principle h3{margin-bottom:5px}
+.ttx-principle p{font-size:15px}
+
+/* Sectors */
+.ttx-sector{display:flex;gap:16px;align-items:flex-start}
+.ttx-sector .ttx-ico{margin:0;flex:0 0 auto}
+.ttx-sector p{font-size:14.5px;margin-top:6px}
+
+/* Process */
+.ttx-steps{display:grid;gap:16px;counter-reset:ttxstep}
+.ttx-step{position:relative;border:1px dashed #25e6ff55;border-radius:var(--ttx-radius);padding:26px;background:#03131d66}
+.ttx-step b.ttx-num{display:block;color:var(--ttx-cyan);font-size:30px;line-height:1;margin-bottom:14px}
+.ttx-step h3{margin-bottom:8px}
+.ttx-step p{font-size:14.5px}
+.ttx-panel{margin-top:16px;border:1px solid var(--ttx-line);border-radius:22px;padding:clamp(24px,4vw,38px);background:linear-gradient(130deg,#04202f,#031a24 60%,#02131d)}
+.ttx-panel-grid{display:grid;gap:26px}
+.ttx-check{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:11px}
+.ttx-check li{display:flex;gap:11px;color:var(--ttx-muted);font-size:15px}
+.ttx-check svg{flex:0 0 auto;margin-top:3px;color:var(--ttx-teal)}
+.ttx-check b{color:var(--ttx-text)}
+.ttx-note{font-size:13px;color:var(--ttx-muted);margin-top:16px}
+
+/* Partners / brands */
+.ttx-brandwall{display:grid;gap:16px}
+.ttx-brandcat{border:1px solid var(--ttx-line);border-radius:var(--ttx-radius);padding:24px;background:#03131d80}
+.ttx-brandcat h3{font-size:16px;color:var(--ttx-cyan);letter-spacing:.04em;margin-bottom:8px}
+.ttx-brandcat p{font-size:14.5px}
+.ttx-disclaimer{margin-top:18px;border:1px solid #ffb84d44;border-radius:14px;padding:16px 20px;background:#ffb84d0d;color:var(--ttx-muted);font-size:13.5px}
+
+/* Careers + contact forms */
+.ttx-form{display:grid;gap:14px;margin-top:22px}
+.ttx-form label{display:grid;gap:7px;font-size:14px;color:var(--ttx-text);font-weight:600}
+.ttx-form input,.ttx-form select,.ttx-form textarea{width:100%;background:#ffffff0d;border:1px solid #ffffff33;border-radius:12px;color:var(--ttx-text);padding:12px 14px;font:inherit;font-weight:400}
+.ttx-form select option{color:#02131d}
+.ttx-form textarea{min-height:110px;resize:vertical}
+.ttx-form button{justify-self:start;cursor:pointer;font:inherit}
+.ttx-contact-grid{display:grid;gap:16px}
+.ttx-contact-card a.ttx-mail{display:inline-block;margin-top:12px;font-size:clamp(16px,2.4vw,20px);font-weight:700;text-decoration:none;word-break:break-all}
+.ttx-contact-card a.ttx-mail:hover{text-decoration:underline}
+.ttx-footer{border-top:1px solid var(--ttx-line);padding:34px 0 44px;text-align:center}
+.ttx-footer b{letter-spacing:.08em}
+.ttx-footer p{font-size:13px;margin-top:8px}
+
+@media(min-width:640px){
+  .ttx-grid.ttx-2{grid-template-columns:repeat(2,1fr)}
+  .ttx-steps{grid-template-columns:repeat(2,1fr)}
+  .ttx-brandwall{grid-template-columns:repeat(2,1fr)}
+  .ttx-form.ttx-form-2{grid-template-columns:1fr 1fr}
+  .ttx-form .ttx-full{grid-column:1/-1}
+}
+@media(min-width:960px){
+  .ttx-hero-grid{grid-template-columns:1.35fr .9fr;align-items:center}
+  .ttx-grid.ttx-3{grid-template-columns:repeat(3,1fr)}
+  .ttx-grid.ttx-4{grid-template-columns:repeat(4,1fr)}
+  .ttx-about-grid{grid-template-columns:1.15fr .85fr;gap:44px}
+  .ttx-steps{grid-template-columns:repeat(5,1fr)}
+  .ttx-panel-grid{grid-template-columns:1.1fr .9fr;gap:44px}
+  .ttx-brandwall{grid-template-columns:repeat(4,1fr)}
+  .ttx-contact-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  .ttx *{transition:none!important}
+  .ttx .ttx-card:hover,.ttx .ttx-btn:hover{transform:none}
+}
+</style>
+
+<div class="ttx" id="tt-home">
+
+  <!-- ===== Sub-navigation ===== -->
+  <nav class="ttx-nav" aria-label="TurboTechnik">
+    <div class="ttx-wrap ttx-nav-in">
+      <a class="ttx-brand" href="#tt-home" aria-label="TurboTechnik — home">
+        <b>TURBO<em>TECHNIK</em></b>
+        <span>Marine · Offshore · Dubai</span>
+      </a>
+      <div class="ttx-links">
+        <a href="#tt-home">Home</a>
+        <a href="#tt-about">About</a>
+        <a href="#tt-services">Services</a>
+        <a href="#tt-sectors">Sectors</a>
+        <a href="#tt-process">Process</a>
+        <a href="#tt-partners">Partners &amp; Brands</a>
+        <a href="#tt-careers">Careers</a>
+        <a class="ttx-nav-cta" href="#tt-contact">Request a Quotation</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Home / Hero ===== -->
+  <section class="ttx-hero" aria-labelledby="tt-hero-title">
+    <div class="ttx-wrap ttx-hero-grid">
+      <div>
+        <span class="ttx-kicker">Marine · Offshore · Shipbuilding Supply — Dubai, UAE</span>
+        <h1 id="tt-hero-title">Marine &amp; offshore supply, <em>sourced from Dubai.</em></h1>
+        <p class="ttx-slogan">Fueling advancement. <span>Propelling excellence.</span></p>
+        <p class="ttx-lead">TurboTechnik supplies engine spares, pumps, valves and piping, ship stores and shipbuilding &amp; repair materials to commercial vessels, offshore units and shipyards — with regional supply and re-export through the UAE for the Gulf and neighbouring markets.</p>
+        <p class="ttx-lead">Send us a part number, a nameplate photo or a specification, and we will review the requirement technically before we quote — so what is priced is what your equipment actually needs.</p>
+        <div class="ttx-actions">
+          <a class="ttx-btn" href="mailto:sales@turbotechnikmt.com?subject=RFQ%20%E2%80%94%20TurboTechnik&amp;body=Part%20number%20%2F%20specification%3A%0AEquipment%20make%20%26%20model%3A%0AQuantity%3A%0ADelivery%20port%20%2F%20city%3A%0AUrgency%3A%0A">Request a Quotation</a>
+          <a class="ttx-btn ttx-ghost" href="#tt-services">Explore Supply Scope</a>
+        </div>
+      </div>
+      <aside class="ttx-hero-card" aria-label="How TurboTechnik works">
+        <h2>Built around your RFQ</h2>
+        <p>Every enquiry is handled against the equipment data you provide — not guesswork.</p>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Specification first</b> — part numbers, drawings and nameplate data checked before pricing.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Options stated clearly</b> — genuine, OEM or alternative sourcing identified as such in the offer, subject to availability.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Consolidated supply</b> — multi-line orders gathered and dispatched through Dubai to your port or site.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Tender-ready</b> — structured responses for RFQs and tenders, line by line.</span></li>
+        </ul>
+        <div class="ttx-facts">
+          <div class="ttx-fact"><b>Dubai, UAE</b><span>Base &amp; dispatch point</span></div>
+          <div class="ttx-fact"><b>Marine &amp; Offshore</b><span>Supply focus</span></div>
+          <div class="ttx-fact"><b>Regional</b><span>Supply &amp; re-export</span></div>
+          <div class="ttx-fact"><b>RFQ / Tender</b><span>Quotation route</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section id="tt-about" aria-labelledby="tt-about-title">
+    <div class="ttx-wrap">
+      <div class="ttx-head">
+        <span class="ttx-kicker">About TurboTechnik</span>
+        <h2 id="tt-about-title">A Dubai supply house for vessels, yards and offshore operations</h2>
+      </div>
+      <div class="ttx-about-grid">
+        <div>
+          <p class="ttx-lead" style="margin-top:0">TurboTechnik is the marine and offshore supply arm of the group, based in Dubai, United Arab Emirates. We support the people who keep ships running and yards building: shipowners and managers, offshore operators, shipbuilding and repair yards, workshops and industrial plants across the Gulf and the wider region.</p>
+          <p class="ttx-lead">Our scope runs from engine-room spares and fluid-handling equipment to deck and ship stores, coatings and insulation, and the materials that newbuilding, conversion and repair projects consume. Dubai's position as a trading and logistics hub lets us source internationally, consolidate orders and re-export regionally — including urgent, single-line requirements alongside planned, multi-line packages.</p>
+          <p class="ttx-lead">We work the way marine procurement actually works: by part number, by specification, by delivery window. Where an exact item is unavailable, we say so and put forward the closest technically sound alternative for your approval — never a silent substitution.</p>
+          <div class="ttx-tags" aria-label="Supply scope at a glance">
+            <span>Engine Spares</span><span>Pumps &amp; Valves</span><span>Piping &amp; Fittings</span>
+            <span>Ship Stores</span><span>Shipbuilding &amp; Repair</span><span>Paints &amp; Insulation</span>
+            <span>Regional Re-export</span><span>Tenders &amp; RFQs</span>
+          </div>
+        </div>
+        <div class="ttx-principles">
+          <div class="ttx-principle">
+            <h3>Technical review before price</h3>
+            <p>Specifications, equipment data and quantities are checked first, so quotations reflect the correct item — and any deviation is flagged, not buried.</p>
+          </div>
+          <div class="ttx-principle">
+            <h3>Transparent sourcing</h3>
+            <p>Offers state what is being supplied and on what basis. Availability and delivery are confirmed per order, not promised in the abstract.</p>
+          </div>
+          <div class="ttx-principle">
+            <h3>One point of contact</h3>
+            <p>Quotations and orders are handled through our sales desk in Dubai, from first enquiry to dispatch and follow-up.</p>
+          </div>
+          <div class="ttx-principle">
+            <h3>Regional reach, local accountability</h3>
+            <p>Supply and re-export through the UAE for Gulf and neighbouring markets, coordinated against your port call, dry-dock window or project schedule.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Services ===== -->
+  <section id="tt-services" aria-labelledby="tt-services-title">
+    <div class="ttx-wrap">
+      <div class="ttx-head">
+        <span class="ttx-kicker">Services &amp; Supply Scope</span>
+        <h2 id="tt-services-title">What we supply</h2>
+        <p class="ttx-lead">Eight supply lines covering the engine room, the deck, the yard and the project — quoted against your part numbers and specifications.</p>
+      </div>
+      <div class="ttx-grid ttx-2 ttx-4">
+
+        <article class="ttx-card">
+          <div class="ttx-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></div>
+          <h3>Engine Spares</h3>
+          <p>Spare parts for main and auxiliary marine engines and generator sets, identified by part number and engine data.</p>
+          <ul>
+            <li>Combustion, fuel-injection and starting components</li>
+            <li>Cooling, lubrication and filtration parts</li>
+            <li>Seals, gaskets, bearings and overhaul kits</li>
+            <li>Generator-set and auxiliary-engine spares</li>
+          </ul>
+        </article>
+
+        <article class="ttx-card">
+          <div class="ttx-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9a5 5 0 0 1 5-5h11"/><path d="M15 20h5v-5"/><circle cx="9" cy="14" r="3.4"/></svg></div>
+          <h3>Pumps, Valves &amp; Piping</h3>
+          <p>Fluid-handling equipment and line materials for shipboard and plant systems, matched to duty and specification.</p>
+          <ul>
+            <li>Marine and industrial pumps and pump spares</li>
+            <li>Valves across common marine types and ratings</li>
+            <li>Pipe, fittings, flanges and couplings</li>
+            <li>Gaskets, packing and sealing materials</li>
+          </ul>
+        </article>
+
+        <article class="ttx-card">
+          <div class="ttx-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18l-2.2 4H6L3 17Z"/><path d="M6 17v-4h12v4M12 13V6M9 6h6"/></svg></div>
+          <h3>Ship Stores &amp; Offshore Supplies</h3>
+          <p>Deck, engine-room and safety-related stores for commercial vessels, service craft and offshore units.</p>
+          <ul>
+            <li>Deck and mooring equipment and consumables</li>
+            <li>Engine-room tools, materials and consumables</li>
+            <li>Electrical, lighting and auxiliary-system items</li>
+            <li>Consolidated stores orders for port calls</li>
+          </ul>
+        </article>
+
+        <article class="ttx-card">
+          <div class="ttx-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M2.5 21h19"/></svg></div>
+          <h3>Shipbuilding &amp; Repair Support</h3>
+          <p>Materials and components for newbuilding, conversion, dry-docking and repair — coordinated with yard schedules.</p>
+          <ul>
+            <li>Outfitting materials and marine components</li>
+            <li>Repair and maintenance consumables</li>
+            <li>Planned packages for docking and refit scopes</li>
+            <li>Phased deliveries aligned to project milestones</li>
+          </ul>
+        </article>
+
+        <article class="ttx-card">
+          <div class="ttx-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13v5H4zM17 6.5h3V11h-8v3"/><path d="M10 14h4v7h-4z"/></svg></div>
+          <h3>Paints, Coatings &amp; Insulation</h3>
+          <p>Marine paints and protective coatings, insulation and associated materials within our registered supply activities.</p>
+          <ul>
+            <li>Hull, deck and superstructure coating systems</li>
+            <li>Primers, finishes and surface-preparation materials</li>
+            <li>Thermal and acoustic insulation materials</li>
+            <li>Metal and timber products for marine use</li>
+          </ul>
+        </article>
+
+        <article class="ttx-card">
+          <div class="ttx-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z"/></svg></div>
+          <h3>Regional Supply &amp; Re-export</h3>
+          <p>Import, consolidation and re-export through Dubai for customers across the Gulf and neighbouring markets.</p>
+          <ul>
+            <li>Consolidated multi-supplier orders via the UAE</li>
+            <li>Re-export to regional ports and project sites</li>
+            <li>Documentation prepared for onward shipment</li>
+            <li>Urgent single-line and planned package orders</li>
+          </ul>
+        </article>
+
+        <article class="ttx-card">
+          <div class="ttx-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2.5h8L19 7.5V21.5H6z"/><path d="M14 2.5v5h5M9 13h6M9 17h6"/></svg></div>
+          <h3>Tenders &amp; RFQ Response</h3>
+          <p>Structured, line-by-line responses to requests for quotation and supply tenders from operators, yards and authorities.</p>
+          <ul>
+            <li>Itemised pricing against your bill of quantities</li>
+            <li>Deviations and alternatives declared up front</li>
+            <li>Delivery terms stated per line or per package</li>
+            <li>Clarifications handled through one sales contact</li>
+          </ul>
+        </article>
+
+        <article class="ttx-card">
+          <div class="ttx-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3.5V9h-5.5"/></svg></div>
+          <h3>Repeat &amp; Planned Supply</h3>
+          <p>Follow-up supply for recurring maintenance needs, so repeat orders start from your equipment history with us.</p>
+          <ul>
+            <li>Re-ordering against previous part references</li>
+            <li>Planned maintenance and overhaul packages</li>
+            <li>Fleet and multi-vessel consolidated enquiries</li>
+            <li>Post-delivery follow-up on supplied items</li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Sectors ===== -->
+  <section id="tt-sectors" aria-labelledby="tt-sectors-title">
+    <div class="ttx-wrap">
+      <div class="ttx-head">
+        <span class="ttx-kicker">Sectors We Serve</span>
+        <h2 id="tt-sectors-title">Who we supply</h2>
+        <p class="ttx-lead">From a single urgent spare to a yard-wide material package, the requirement is handled the same way: specified, checked, quoted, delivered.</p>
+      </div>
+      <div class="ttx-grid ttx-2 ttx-3">
+        <article class="ttx-card ttx-sector">
+          <div class="ttx-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18l-2.2 4H6L3 17Z"/><path d="M7 17v-5h10v5"/></svg></div>
+          <div><h3>Commercial Shipping</h3><p>Owners, managers and operators sourcing engine spares, stores and consumables against port calls and maintenance plans.</p></div>
+        </article>
+        <article class="ttx-card ttx-sector">
+          <div class="ttx-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v10M7 8h10M5 21l3-8M19 21l-3-8M4 21h16"/></svg></div>
+          <div><h3>Offshore &amp; Service Vessels</h3><p>Offshore units, tugs, crew and supply vessels needing dependable supply of machinery spares and deck equipment.</p></div>
+        </article>
+        <article class="ttx-card ttx-sector">
+          <div class="ttx-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l8-6 8 6v12"/><path d="M2.5 21h19M9 21v-5h6v5"/></svg></div>
+          <div><h3>Shipbuilding &amp; Repair Yards</h3><p>Yards procuring outfitting materials, coatings, insulation and components for newbuilding, conversion and repair scopes.</p></div>
+        </article>
+        <article class="ttx-card ttx-sector">
+          <div class="ttx-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6" r="3"/><path d="M12 9v12M5 14a7 7 0 0 0 14 0M3.5 14H7M17 14h3.5"/></svg></div>
+          <div><h3>Ports &amp; Marine Facilities</h3><p>Port operators and marine facilities maintaining craft, equipment and infrastructure with planned and spot purchases.</p></div>
+        </article>
+        <article class="ttx-card ttx-sector">
+          <div class="ttx-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4.5 4.5 0 0 1 6-4.2l-3.2 3.2 1.4 2.8 3.4-.6a4.5 4.5 0 0 1-5.9 3.8L7 21a2.1 2.1 0 0 1-3-3l9.5-9.2a4.5 4.5 0 0 1 1-2.3Z"/></svg></div>
+          <div><h3>Marine &amp; Industrial Workshops</h3><p>Workshops and service companies sourcing parts and materials for overhaul, fabrication and maintenance work.</p></div>
+        </article>
+        <article class="ttx-card ttx-sector">
+          <div class="ttx-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></div>
+          <div><h3>Power &amp; Generator Operators</h3><p>Plant and generator operators requiring engine spares, pumps, valves and piping for standby and prime-power units.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Process ===== -->
+  <section id="tt-process" aria-labelledby="tt-process-title">
+    <div class="ttx-wrap">
+      <div class="ttx-head">
+        <span class="ttx-kicker">How We Work</span>
+        <h2 id="tt-process-title">From RFQ to delivery</h2>
+        <p class="ttx-lead">A clear, five-step route for every enquiry — whether it is one part number or a full tender schedule.</p>
+      </div>
+      <div class="ttx-steps">
+        <div class="ttx-step"><b class="ttx-num">01</b><h3>Send your RFQ</h3><p>Email the part number or specification, equipment make and model, quantity and delivery port or city.</p></div>
+        <div class="ttx-step"><b class="ttx-num">02</b><h3>Technical review</h3><p>We check the specification against the equipment data and confirm the correct item — or flag the closest alternative for your approval.</p></div>
+        <div class="ttx-step"><b class="ttx-num">03</b><h3>Quotation</h3><p>You receive an itemised offer stating what is supplied, on what sourcing basis, and the delivery terms for that order.</p></div>
+        <div class="ttx-step"><b class="ttx-num">04</b><h3>Order &amp; consolidation</h3><p>On confirmation, items are procured and consolidated in Dubai, with documentation prepared for local delivery or re-export.</p></div>
+        <div class="ttx-step"><b class="ttx-num">05</b><h3>Delivery &amp; follow-up</h3><p>Dispatch to your port, yard or site as agreed, with follow-up after delivery and support for repeat requirements.</p></div>
+      </div>
+
+      <div class="ttx-panel">
+        <div class="ttx-panel-grid">
+          <div>
+            <span class="ttx-kicker">Faster, accurate quotations</span>
+            <h2 style="font-size:clamp(24px,4vw,34px)">What to include in your enquiry</h2>
+            <p class="ttx-lead">The more of the following you send, the fewer clarification rounds stand between your RFQ and a firm offer.</p>
+            <div class="ttx-actions">
+              <a class="ttx-btn" href="mailto:sales@turbotechnikmt.com?subject=RFQ%20%E2%80%94%20TurboTechnik&amp;body=Part%20number%20%2F%20specification%3A%0AEquipment%20make%20%26%20model%3A%0AQuantity%3A%0ADelivery%20port%20%2F%20city%3A%0AUrgency%20%2F%20required%20date%3A%0A">Email sales@turbotechnikmt.com</a>
+            </div>
+          </div>
+          <ul class="ttx-check">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Part number</b> — or a clear photo of the equipment nameplate</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Equipment make &amp; model</b> — engine, pump, valve or system concerned</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Quantity</b> — and whether equivalents are acceptable</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Delivery point</b> — port, yard or city, and required date</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Tender reference</b> — where the enquiry forms part of a tender or framework</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Partners & Brands ===== -->
+  <section id="tt-partners" aria-labelledby="tt-partners-title">
+    <div class="ttx-wrap">
+      <div class="ttx-head">
+        <span class="ttx-kicker">Partners &amp; Brands</span>
+        <h2 id="tt-partners-title">Sourced by specification, across the brands you operate</h2>
+        <p class="ttx-lead">Marine equipment is specified by maker and model, so our sourcing follows your installed base. We procure against part numbers and specifications across the equipment categories below, and each offer states the sourcing basis for the items quoted.</p>
+      </div>
+      <div class="ttx-brandwall">
+        <div class="ttx-brandcat"><h3>Engines &amp; Power</h3><p>Main and auxiliary engines, generator sets and their spare parts, fuel, cooling and lubrication systems.</p></div>
+        <div class="ttx-brandcat"><h3>Pumps &amp; Fluid Handling</h3><p>Marine and industrial pumps, valves, piping, fittings and sealing products for shipboard and plant systems.</p></div>
+        <div class="ttx-brandcat"><h3>Deck &amp; Ship Equipment</h3><p>Deck machinery support items, mooring and safety-related stores, tools and consumables.</p></div>
+        <div class="ttx-brandcat"><h3>Coatings &amp; Materials</h3><p>Marine paints and coating systems, insulation, and metal and timber products for building and repair.</p></div>
+      </div>
+      <p class="ttx-disclaimer"><strong>Please note:</strong> brand and manufacturer names, where referenced in quotations or correspondence, are used solely to identify the equipment concerned and remain the property of their respective owners. Nothing on this page implies dealership, distributorship or authorisation by any manufacturer. Availability, origin and delivery are confirmed in writing for each order.</p>
+      <p class="ttx-note">Suppliers and manufacturers interested in working with TurboTechnik in the UAE and regional market are welcome to introduce their range via <a href="mailto:info@turbotechnikmt.com?subject=Supplier%20introduction%20%E2%80%94%20TurboTechnik">info@turbotechnikmt.com</a>.</p>
+    </div>
+  </section>
+
+  <!-- ===== Careers ===== -->
+  <section id="tt-careers" aria-labelledby="tt-careers-title">
+    <div class="ttx-wrap">
+      <div class="ttx-head">
+        <span class="ttx-kicker">Careers</span>
+        <h2 id="tt-careers-title">Join the TurboTechnik team</h2>
+        <p class="ttx-lead">We welcome applications from people with marine, offshore, shipyard or technical-supply experience — in sales, sourcing, operations and support roles. Submit your details and CV below; applications go directly to our recruitment team.</p>
+      </div>
+      <div class="ttx-panel" style="margin-top:0">
+        <!-- Integration: wire this form to the existing careers endpoint (data-tt-careers-form).
+             Do not display any HR mailbox on the page. -->
+        <form class="ttx-form ttx-form-2" data-tt-careers-form method="post" enctype="multipart/form-data">
+          <label>Full name
+            <input type="text" name="full_name" autocomplete="name" required>
+          </label>
+          <label>Email address
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label>Position applied for
+            <input type="text" name="position" placeholder="e.g. Marine Sales Engineer">
+          </label>
+          <label>CV (PDF or Word, max 5 MB)
+            <input type="file" name="cv" accept=".pdf,.doc,.docx" required>
+          </label>
+          <label class="ttx-full">Short message (optional)
+            <textarea name="message" placeholder="Tell us briefly about your marine / technical-supply experience."></textarea>
+          </label>
+          <button class="ttx-btn" type="submit">Submit Application</button>
+        </form>
+        <p class="ttx-note">Your details are used only to consider your application. If a suitable role is open, our recruitment team will contact you at the email address provided.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section id="tt-contact" aria-labelledby="tt-contact-title">
+    <div class="ttx-wrap">
+      <div class="ttx-head">
+        <span class="ttx-kicker">Contact</span>
+        <h2 id="tt-contact-title">Talk to our Dubai desk</h2>
+        <p class="ttx-lead">Quotations, tenders and order follow-up go to sales; everything else to our general inbox.</p>
+      </div>
+      <div class="ttx-contact-grid">
+        <article class="ttx-card ttx-contact-card">
+          <span class="ttx-kicker" style="margin-bottom:8px">Quotations &amp; Sales</span>
+          <h3>Request a quotation</h3>
+          <p>RFQs, tender responses and order enquiries.</p>
+          <a class="ttx-mail" href="mailto:sales@turbotechnikmt.com?subject=RFQ%20%E2%80%94%20TurboTechnik">sales@turbotechnikmt.com</a>
+        </article>
+        <article class="ttx-card ttx-contact-card">
+          <span class="ttx-kicker" style="margin-bottom:8px">General Enquiries</span>
+          <h3>Company &amp; supplier enquiries</h3>
+          <p>General correspondence and supplier introductions.</p>
+          <a class="ttx-mail" href="mailto:info@turbotechnikmt.com">info@turbotechnikmt.com</a>
+        </article>
+        <article class="ttx-card ttx-contact-card">
+          <span class="ttx-kicker" style="margin-bottom:8px">Location</span>
+          <h3>Dubai, United Arab Emirates</h3>
+          <p>Marine &amp; offshore supply, regional supply and re-export through the UAE.</p>
+          <div class="ttx-tags"><span>Fueling advancement.</span><span>Propelling excellence.</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ttx-footer">
+    <div class="ttx-wrap">
+      <b>TURBOTECHNIK</b>
+      <p>Marine · Offshore · Shipbuilding Supply — Dubai, UAE<br>
+      Fueling advancement. Propelling excellence.</p>
+      <p><a href="mailto:sales@turbotechnikmt.com">sales@turbotechnikmt.com</a> · <a href="mailto:info@turbotechnikmt.com">info@turbotechnikmt.com</a></p>
+    </div>
+  </footer>
+
+</div>
