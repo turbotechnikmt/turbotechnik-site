@@ -1,7 +1,7 @@
 /* Small centred language circles + clean original company logos on hero destination cards. */
 (function () {
   var css =
-    '.lang-circles{position:fixed!important;left:50%!important;right:auto!important;top:15px!important;transform:translateX(-50%)!important;z-index:10000!important;display:flex!important;gap:8px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}' +
+    '.lang-circles{position:fixed!important;left:50%!important;right:auto!important;top:76px!important;transform:translateX(-50%)!important;z-index:10000!important;display:flex!important;gap:8px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}' +
     '.lang-circles button{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;padding:0!important;display:grid!important;place-items:center!important;font:800 11px/1 Inter,system-ui,sans-serif!important;letter-spacing:.02em!important;background:rgba(6,32,48,.72)!important;color:#dff4fb!important;border:1px solid rgba(255,255,255,.3)!important;backdrop-filter:blur(10px);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.28);transition:transform .2s ease,background .2s ease,color .2s ease}' +
     '.lang-circles button:hover{transform:translateY(-2px)}' +
     '.lang-circles button.lc-active{background:#25e6ff!important;color:#04263a!important;border-color:#25e6ff!important}' +
