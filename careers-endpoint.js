@@ -25,28 +25,30 @@ function enhance(form){
  if(!field(form,['email']))addField(form,'email','email','Email');
  if(!field(form,['cv']))addField(form,'file','cv','Attach your CV (PDF, DOC or DOCX, max 8 MB)','.pdf,.doc,.docx');
  var cv=field(form,['cv']);if(cv){cv.required=true;cv.accept='.pdf,.doc,.docx';}
- var status=document.createElement('p');status.setAttribute('role','status');form.appendChild(status);
- form.addEventListener('submit',function(ev){
-  ev.preventDefault();ev.stopImmediatePropagation();
-  var src=sourceFor(form);
-  var data=new FormData(form);
-  var pos=data.get('position')||'';
-  data.set('position','['+src+'] '+pos);
-  data.set('source',src);
-  var extra='Source site: '+src;
-  if(data.get('company'))extra+='\nCompany: '+data.get('company');
-  if(data.get('phone'))extra+='\nPhone: '+data.get('phone');
-  data.set('message',extra+'\n\n'+(data.get('message')||''));
-  var btn=form.querySelector('button[type=submit],button');if(btn)btn.disabled=true;
-  status.textContent='Sending your application...';
-  fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:data}).then(function(){
-   status.textContent='Thank you. Your application and CV have been sent to HR (hr@turbotechnikmt.com).';
-   form.reset();
-  }).catch(function(){
-   status.textContent='Sending failed. Please email your CV to hr@turbotechnikmt.com.';
-  }).finally(function(){if(btn)btn.disabled=false;});
- },true);
+ var status=document.createElement('p');status.setAttribute('role','status');status.className='careers-status';form.appendChild(status);
 }
+document.addEventListener('submit',function(ev){
+ var form=ev.target;
+ if(!form||!form.dataset||!form.dataset.careersEndpoint)return;
+ ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
+ var status=form.querySelector('.careers-status');
+ var src=sourceFor(form);
+ var data=new FormData(form);
+ data.set('position','['+src+'] '+(data.get('position')||''));
+ data.set('source',src);
+ var extra='Source site: '+src;
+ if(data.get('company'))extra+='\nCompany: '+data.get('company');
+ if(data.get('phone'))extra+='\nPhone: '+data.get('phone');
+ data.set('message',extra+'\n\n'+(data.get('message')||''));
+ var btn=form.querySelector('button[type=submit],button');if(btn)btn.disabled=true;
+ if(status)status.textContent='Sending your application...';
+ fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:data}).then(function(){
+  if(status)status.textContent='Thank you. Your application and CV have been sent to HR (hr@turbotechnikmt.com).';
+  form.reset();
+ }).catch(function(){
+  if(status)status.textContent='Sending failed. Please email your CV to hr@turbotechnikmt.com.';
+ }).finally(function(){if(btn)btn.disabled=false;});
+},true);
 function scan(){document.querySelectorAll('form').forEach(enhance);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);else scan();
 new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
