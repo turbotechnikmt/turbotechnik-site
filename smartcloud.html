@@ -519,3 +519,14 @@ display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
 </section>
 <script src="i18n.js"></script>
 <script src="careers-endpoint.js" defer></script>
+<style>
+/* Consistent top-left header logo, like IPS */
+.sc-brand{display:flex;align-items:center;gap:12px}
+.sc-brand-logo{width:44px;height:44px;flex:0 0 44px;display:block}
+.sc-brand-text{display:flex;flex-direction:column;line-height:1.15}
+.sc-brand-text small{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.75;white-space:nowrap}
+@media(max-width:640px){.sc-brand-logo{width:38px;height:38px;flex-basis:38px}.sc-brand-text small{font-size:8.5px;letter-spacing:.08em}}
+</style>
+<script>
+(function(){var b=document.querySelector('.sc-brand');if(!b||b.querySelector('.sc-brand-logo'))return;var name=(b.textContent||'SMART CLOUD').trim();b.innerHTML='<svg class="sc-brand-logo" viewBox="0 0 48 48" role="img" aria-label="Smart Cloud logo"><rect width="48" height="48" rx="10" fill="#062a33"/><path d="M15 35h18a6 6 0 0 0 1-11.9A10 10 0 0 0 15.5 20 7 7 0 0 0 15 35z" fill="none" stroke="#00ffb3" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="29" r="2.2" fill="#ffffff"/><path d="M24 29v-5M24 29h6" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></svg><span class="sc-brand-text"><b></b><small>Smart Automation \u00b7 ELV</small></span>';b.querySelector('b').textContent=name;})();
+</script>
