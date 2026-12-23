@@ -60,8 +60,8 @@
     var tries = 0;
     var timer = setInterval(function () {
       tries++;
-      if (styleLanguages() && tries > 4) clearInterval(timer);
-      if (tries > 40) clearInterval(timer);
+      styleLanguages(); cleanCaptions();
+      if (tries > 240) clearInterval(timer);
     }, 350);
     document.addEventListener('click', function () { setTimeout(styleLanguages, 60); });
   }
