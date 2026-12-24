@@ -1,70 +1,45 @@
-/* Small centred language circles + clean original company logos on hero destination cards. */
+/* Language circles clear of the header + original company logos on hero destination cards. */
 (function () {
   var css =
-    '.lang-circles{position:fixed!important;left:50%!important;right:auto!important;top:76px!important;transform:translateX(-50%)!important;z-index:10000!important;display:flex!important;gap:8px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}' +
-    '.lang-circles button{width:38px!important;height:38px!important;min-width:38px!important;border-radius:50%!important;padding:0!important;display:grid!important;place-items:center!important;font:800 11px/1 Inter,system-ui,sans-serif!important;letter-spacing:.02em!important;background:rgba(6,32,48,.72)!important;color:#dff4fb!important;border:1px solid rgba(255,255,255,.3)!important;backdrop-filter:blur(10px);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.28);transition:transform .2s ease,background .2s ease,color .2s ease}' +
-    '.lang-circles button:hover{transform:translateY(-2px)}' +
-    '.lang-circles button.lc-active{background:#25e6ff!important;color:#04263a!important;border-color:#25e6ff!important}' +
-    '@media(max-width:900px){.lang-circles{top:78px!important}.lang-circles button{width:34px!important;height:34px!important;min-width:34px!important}}' +
-    '.dest-logo{float:left;width:82px;height:60px;margin:1px 16px 10px 0;display:grid;place-items:center;background:rgba(255,255,255,.96);border:1px solid rgba(255,255,255,.65);border-radius:15px;box-shadow:0 10px 24px rgba(0,0,0,.28);overflow:hidden}' +
-    '.dest-logo svg{display:block;max-width:72px;max-height:50px}' +
-    '.dest .enter{clear:both}.logo-clean{font-size:0!important;line-height:0!important}.logo-clean img{margin:0 auto}';
+    '.lang-circles{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:18px!important;transform:translateX(-50%)!important;z-index:9999;display:flex;gap:6px;direction:ltr;max-width:calc(100vw - 24px);justify-content:center}' +
+    '.lang-circles button{width:38px!important;height:38px!important;border-radius:50%!important;padding:0!important;font-size:11px!important;font-weight:800!important;letter-spacing:.02em;display:flex!important;align-items:center!important;justify-content:center!important;box-shadow:0 4px 14px rgba(0,0,0,.35)}' +
+    '.lang-circles button:hover{transform:translateY(-1px)}' +
+    '.lang-circles button.lc-active{background:#25c2a0!important;color:#04263b!important;border-color:#25c2a0!important}' +
+    '@media(max-width:900px){.lang-circles{bottom:14px!important}.lang-circles button{width:36px!important;height:36px!important}}' +
+    '.dest-logo{float:left;width:82px;height:60px;margin:0 14px 6px 0;background:#fff;border:1px solid rgba(255,255,255,.35);border-radius:14px;display:flex;align-items:center;justify-content:center;padding:8px 10px;box-sizing:border-box}' +
+    '.dest-logo svg{display:block;max-width:72px;max-height:44px}' +
+    '.dest-logo img{display:block;width:56px;height:48px;object-fit:contain}' +
+    '.dest-logo-smartcloud{background:#041e33}' +
+    '.sc-brand-logo img{display:block;width:56px;height:54px;object-fit:contain}' +
+    '.dest .enter{clear:both}.logo-clean{font-size:15px!important;line-height:1.35!important;padding:14px 16px!important;text-align:left!important}' +
+    '[dir=rtl] .dest-logo{float:right;margin:0 0 6px 14px}';
   function addCss() {
     if (document.getElementById('polish-css')) return;
     var s = document.createElement('style'); s.id = 'polish-css'; s.textContent = css;
     document.head.appendChild(s);
   }
   var LOGOS = {
-    ips: '<svg viewBox="0 0 58 44" width="74" height="39" aria-hidden="true"><path d="M8 6 L30 22 L8 38 Z" fill="#22d3ee"/><path d="M22 6 L44 22 L22 38 L32 38 L54 22 L32 6 Z" fill="#5b21b6" opacity=".92"/> </svg>',
-    smartcloud: '<svg viewBox="0 0 44 44" width="74" height="39" aria-hidden="true"><rect x="3" y="3" width="38" height="38" rx="10" fill="#4f96cc"/><path d="M14 30h15a6 6 0 0 0 1-11.9A9 9 0 0 0 12.6 20 5.5 5.5 0 0 0 14 30Z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="31" cy="13" r="3" fill="#d6e3f0"/> </svg>',
-    turbotechnik: '<svg viewBox="0 0 44 44" width="74" height="39" aria-hidden="true"><g fill="#f58220"><path d="M22 4l3.2 6.2 6.9-1.6-1 7 6.3 3.1-5 4.9 2.4 6.6-7-.6-3.4 6.1-4.4-5.5-6.8 1.9.4-7L7.4 22l5.4-4.5-2.8-6.4 7 .2z" transform="translate(2 1) scale(.92)"/><circle cx="22" cy="22" r="6.5" fill="#fff"/></g> </svg>'
+    ips: '<svg viewBox="0 0 58 44" width="74" height="56" role="img" aria-label="IPS logo"><circle cx="29" cy="18" r="15" fill="none" stroke="#123c5c" stroke-width="2.4"/><path d="M15 18h28M29 4c-6 5-6 23 0 28M29 4c6 5 6 23 0 28" fill="none" stroke="#1a7f8c" stroke-width="1.7"/><text x="29" y="43" text-anchor="middle" font-size="11" font-weight="800" fill="#123c5c">IPS</text></svg>',
+    smartcloud: '<img src="smartcloud-logo-darkbg-transparent.webp" alt="Smart Cloud logo" loading="lazy">',
+    turbotechnik: '<svg viewBox="0 0 44 44" width="44" height="44" role="img" aria-label="TurboTechnik logo"><circle cx="22" cy="22" r="19" fill="#0a3552"/><path d="M11 15h22M22 15v18" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M13 33c5 3 13 3 18 0" fill="none" stroke="#25c2a0" stroke-width="3" stroke-linecap="round"/></svg>'
   };
   function addLogos() {
     document.querySelectorAll('a.dest').forEach(function (card) {
       if (card.querySelector('.dest-logo')) return;
       var href = card.getAttribute('href') || '';
-      var key = href.indexOf('ips-egy') > -1 ? 'ips' : href.indexOf('smartcloud') > -1 ? 'smartcloud' : href.indexOf('turbotechnik') > -1 ? 'turbotechnik' : null;
+      var key = href.indexOf('ips-egy') > -1 ? 'ips' : href.indexOf('smartcloud') > -1 ? 'smartcloud' : href.indexOf('turbotechnik.html') > -1 ? 'turbotechnik' : '';
       if (!key) return;
       var badge = document.createElement('span');
-      badge.className = 'dest-logo'; badge.setAttribute('aria-hidden', 'true');
+      badge.className = 'dest-logo dest-logo-' + key; badge.setAttribute('aria-hidden', 'true');
       badge.innerHTML = LOGOS[key];
       card.insertBefore(badge, card.firstChild);
     });
-  }
-  function cleanCaptions(){document.querySelectorAll('img[alt*="logo" i]').forEach(function(img){var p=img.parentElement;if(p&&p.textContent.trim())p.classList.add('logo-clean');});} var LABELS = { EN: 'EN', AR: '\u0639', RU: 'RU', ZH: '\u4e2d', '\u4e2d\u6587': '\u4e2d' };
-  function langCode(btn) {
-    var raw = (btn.getAttribute('data-lang') || btn.getAttribute('data-locale') || btn.textContent || '').trim().toUpperCase();
-    if (raw.indexOf('AR') === 0 || raw === '\u0639') return 'AR';
-    if (raw.indexOf('RU') === 0) return 'RU';
-    if (raw.indexOf('ZH') === 0 || raw.indexOf('\u4e2d') === 0) return 'ZH';
-    return 'EN';
-  }
-  function styleLanguages() {
-    var buttons = Array.prototype.slice.call(document.querySelectorAll('button')).filter(function (b) {
-      return /^(EN|AR|RU|ZH|\u0639|\u4e2d|\u4e2d\u6587)$/.test((b.textContent || '').trim().toUpperCase());
+    document.querySelectorAll('.sc-brand-logo').forEach(function (el) {
+      if (el.querySelector('img')) return;
+      el.innerHTML = '<img src="smartcloud-logo-darkbg-transparent.webp" alt="Smart Cloud logo">';
     });
-    if (buttons.length < 3 || !buttons[0].parentElement) return false;
-    var box = buttons[0].parentElement;
-    box.classList.add('lang-circles');
-    var current = (document.documentElement.lang || 'en').slice(0, 2).toUpperCase();
-    buttons.forEach(function (b) {
-      var code = langCode(b);
-      if (LABELS[code]) b.textContent = LABELS[code];
-      b.classList.toggle('lc-active', code === current);
-      b.setAttribute('aria-label', code);
-    });
-    return true;
   }
-  function init() {
-    addCss(); addLogos(); cleanCaptions();
-    var tries = 0;
-    var timer = setInterval(function () {
-      tries++;
-      styleLanguages(); cleanCaptions();
-      if (tries > 240) clearInterval(timer);
-    }, 350);
-    document.addEventListener('click', function () { setTimeout(styleLanguages, 60); });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  function run() { addCss(); addLogos(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  setTimeout(run, 400); setTimeout(run, 1200);
 })();
