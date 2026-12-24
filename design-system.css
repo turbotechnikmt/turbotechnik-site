@@ -68,3 +68,5 @@ nav.main a[href*="contact" i],nav a[href*="#contact" i]{margin-right:28px!import
 body .lang-corner,body .lang-bar,body .lang-circles{top:26px!important;margin-top:16px!important}
 /* Language centered exactly on Contact line */
 body .lang-corner,body .lang-bar,body .lang-circles{top:22px!important;margin-top:0!important;height:24px!important;align-items:center!important}
+/* Language down more, aligned with menu/Contact line */
+body .lang-corner,body .lang-bar,body .lang-circles{top:34px!important}
