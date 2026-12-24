@@ -70,3 +70,5 @@ body .lang-corner,body .lang-bar,body .lang-circles{top:26px!important;margin-to
 body .lang-corner,body .lang-bar,body .lang-circles{top:22px!important;margin-top:0!important;height:24px!important;align-items:center!important}
 /* Language down more, aligned with menu/Contact line */
 body .lang-corner,body .lang-bar,body .lang-circles{top:34px!important}
+/* Language centerline = Contact/header centerline exactly: header 68px, circles 24px, top=(68-24)/2=22px */
+body .lang-corner,body .lang-bar,body .lang-circles{top:calc((var(--header,68px) - 24px)/2)!important;margin-top:0!important;height:24px!important;align-items:center!important}
