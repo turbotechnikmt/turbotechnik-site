@@ -55,3 +55,5 @@ body .lang-circles button{width:30px!important;height:30px!important;min-width:3
 body .dest img{background:transparent!important;mix-blend-mode:multiply;border:0!important;box-shadow:none!important;border-radius:0!important}
 body .lang-circles{top:12px!important;left:auto!important;right:64px!important;transform:none!important}
 body .lang-circles button{width:28px!important;height:28px!important;min-width:28px!important;line-height:28px!important;font-size:9px!important}
+body .lang-bar{position:fixed!important;top:12px!important;right:64px!important;left:auto!important;transform:none!important;display:flex!important;gap:4px!important;z-index:9999!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+body .lang-bar button{width:28px!important;height:28px!important;min-width:28px!important;padding:0!important;border-radius:50%!important;font-size:9px!important;line-height:28px!important}
