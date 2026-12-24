@@ -9,3 +9,5 @@
 [class*="profile"] a:has(>img),[class*="profile-card"],.profile-download,.profiles>*{aspect-ratio:16/10!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:18px!important;box-sizing:border-box!important;text-align:center!important;overflow:hidden!important}
 [class*="profile"] img{width:auto!important;height:auto!important;max-width:84%!important;max-height:72%!important;object-fit:contain!important;object-position:center!important;display:block!important;margin:auto!important}
 a[href$=".pdf"]{border-color:var(--ttx-accent,var(--accent,currentColor))!important}
+.sc-wall span,.pgrid span,.sc-certs span,.brand-logo-btn,.marine-btn{aspect-ratio:16/10!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:14px!important;box-sizing:border-box!important}
+.sc-wall img,.pgrid img,.brand-logo-btn img,.marine-btn img{max-width:84%!important;max-height:76%!important;width:auto!important;height:auto!important;object-fit:contain!important}
