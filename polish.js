@@ -43,3 +43,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
   setTimeout(run, 400); setTimeout(run, 1200);
 })();
+/* Re-apply after i18n rewrites card content. */
+(function(){var n=0;var t=setInterval(function(){n++;document.querySelectorAll('a.dest').forEach(function(card){var href=card.getAttribute('href')||'';if(href.indexOf('smartcloud')<0||card.querySelector('.dest-logo-smartcloud'))return;var b=document.createElement('span');b.className='dest-logo dest-logo-smartcloud';b.setAttribute('aria-hidden','true');b.innerHTML='<img src="smartcloud-logo-darkbg-transparent.webp" alt="Smart Cloud logo" loading="lazy">';card.insertBefore(b,card.firstChild);});document.querySelectorAll('.sc-brand-logo').forEach(function(el){if(!el.querySelector('img'))el.innerHTML='<img src="smartcloud-logo-darkbg-transparent.webp" alt="Smart Cloud logo">';});if(n>20)clearInterval(t);},700);})();
