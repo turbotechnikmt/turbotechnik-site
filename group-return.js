@@ -1,28 +1,68 @@
-/* Exit gate: floating Group return, top right, blue (Smart Cloud, TurboTechnik, IPS). */
+/* Exit gate: floating Group return, top right, blue (Smart Cloud, TurboTechnik, IPS).
+   Label follows the page language dynamically: EN / AR / RU / ZH. */
 (function () {
+  var LABELS = {
+    en: { label: 'Group', title: 'Back to group home' },
+    ar: { label: 'المجموعة', title: 'العودة إلى صفحة المجموعة' },
+    ru: { label: 'Группа', title: 'На главную страницу группы' },
+    zh: { label: '集团', title: '返回集团首页' }
+  };
+  /* Two curved arrows: blue (top) and grey (bottom). */
+  var ICON =
+    '<svg class="gr-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.4" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<path d="M20.4 9.2A8.6 8.6 0 0 0 5.4 5.3" stroke="#2f7fb8"/>' +
+    '<path d="M5.1 2.4v3.1h3.1" stroke="#2f7fb8"/>' +
+    '<path d="M3.6 14.8a8.6 8.6 0 0 0 15 3.9" stroke="#8a94a6"/>' +
+    '<path d="M18.9 21.6v-3.1h-3.1" stroke="#8a94a6"/>' +
+    '</svg>';
+
+  function normalize(lang) {
+    lang = String(lang || '').slice(0, 2).toLowerCase();
+    return LABELS[lang] ? lang : null;
+  }
+  function storedLang() {
+    try { return normalize(window.localStorage.getItem('tt-lang')); } catch (e) { return null; }
+  }
+  function pageLang() { return normalize(document.documentElement.lang); }
+
   function addGroupReturn() {
     if (!document.body || document.querySelector('.group-return')) return;
     var style = document.createElement('style');
     style.textContent =
-      '.group-return{position:fixed;top:88px;right:22px;left:auto;bottom:auto;z-index:9999;display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:linear-gradient(135deg,#0b3d91,#1677ff);color:#fff!important;text-decoration:none;font:700 14px/1.2 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;border:1px solid rgba(56,189,248,.65);box-shadow:0 10px 28px rgba(22,119,255,.38);transition:transform .2s ease,box-shadow .2s ease}' +
-      '.group-return:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(22,119,255,.5)}' +
-      '.group-return:focus-visible{outline:2px solid #38bdf8;outline-offset:3px}' +
-      '.group-return .gr-arrow{font-size:17px;line-height:1;color:#bae6fd;transition:transform .2s ease}' +
-      '.group-return:hover .gr-arrow{transform:translate(2px,-2px)}' +
-      '.group-return .gr-dots{display:inline-flex;gap:5px;align-items:center}' +
-      '.group-return .gr-dots i{width:7px;height:7px;border-radius:50%;display:block}' +
-      '.group-return .gr-dots i:nth-child(1){background:#38bdf8}' +
-      '.group-return .gr-dots i:nth-child(2){background:#60a5fa}' +
-      '.group-return .gr-dots i:nth-child(3){background:#dbeafe}' +
-      '@media(max-width:640px){.group-return{top:78px;right:14px;left:auto;padding:9px 13px;font-size:13px}}' +
-      '@media(prefers-reduced-motion:reduce){.group-return,.group-return .gr-arrow{transition:none}}';
+      '.group-return{position:fixed;top:88px;right:18px;z-index:1200;display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.96);color:#17375e;border:1px solid rgba(47,127,184,.45);box-shadow:0 8px 24px rgba(16,55,94,.18);font:700 15px/1 Arial,Helvetica,sans-serif;text-decoration:none;backdrop-filter:blur(8px);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}' +
+      '.group-return:hover{transform:translateY(-2px);background:#fff;box-shadow:0 12px 30px rgba(16,55,94,.24)}' +
+      '.group-return:focus-visible{outline:2px solid #2f7fb8;outline-offset:3px}' +
+      '.group-return .gr-icon{width:20px;height:20px;flex:0 0 auto;transition:transform .35s ease}' +
+      '.group-return:hover .gr-icon{transform:rotate(-180deg)}' +
+      '@media(max-width:640px){.group-return{top:76px;right:12px;padding:9px 12px;font-size:14px}}' +
+      '@media(prefers-reduced-motion:reduce){.group-return,.group-return .gr-icon{transition:none}.group-return:hover .gr-icon{transform:none}}' +
+      '.tt-dark .group-return{background:rgba(13,27,42,.94);color:#dbeafe;border-color:rgba(96,165,250,.45)}';
     document.head.appendChild(style);
     var a = document.createElement('a');
     a.className = 'group-return';
-    a.href = 'https://turbotechnikmt.com/';
-    a.setAttribute('aria-label', 'Exit to Group');
-    a.innerHTML = '<span class="gr-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>المجموعة</span><span class="gr-arrow" aria-hidden="true">\u2197</span>';
+    a.href = 'https://turbotechnik.com/';
+    a.innerHTML = ICON + '<span class="gr-label"></span>';
     document.body.appendChild(a);
+    var label = a.querySelector('.gr-label');
+    function update(lang) {
+      var text = LABELS[normalize(lang) || 'en'];
+      label.textContent = text.label;
+      a.setAttribute('aria-label', text.title);
+      a.title = text.title;
+    }
+    update(storedLang() || pageLang() || 'en');
+    /* React immediately when the language switcher changes <html lang>. */
+    if (window.MutationObserver) {
+      new MutationObserver(function () { update(pageLang() || storedLang() || 'en'); })
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    }
+    document.addEventListener('click', function () {
+      window.setTimeout(function () { update(pageLang() || storedLang() || 'en'); }, 0);
+    });
+    window.addEventListener('storage', function (e) {
+      if (e.key === 'tt-lang') update(e.newValue);
+    });
   }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', addGroupReturn);
@@ -30,5 +70,3 @@
     addGroupReturn();
   }
 })();
-/* Colors from each logo, not forced blue: Smart cyan, Turbo orange, IPS green-cyan on neutral dark. */
-(function(){function logoColors(){var s=document.createElement('style');s.textContent='.group-return{background:linear-gradient(135deg,#07111f,#101c2c)!important;border-color:rgba(255,255,255,.28)!important;box-shadow:0 10px 28px rgba(0,0,0,.42)!important}.group-return .gr-arrow{color:#fff!important}.group-return .gr-dots i:nth-child(1){background:#35b6ff!important}.group-return .gr-dots i:nth-child(2){background:#ff8a3d!important}.group-return .gr-dots i:nth-child(3){background:#3ddc97!important}';document.head.appendChild(s)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',logoColors);else logoColors()})();
