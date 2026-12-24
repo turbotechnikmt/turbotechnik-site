@@ -1,16 +1,11 @@
-/* Headers, partner logos and profiles: proportional boxes, blue not orange. */
-:root{--ttx-accent:#2f7cff!important;--accent:#2f7cff!important;--orange:#2f7cff!important}
-/* Original header logos, aligned on one baseline/height */
+/* Headers, partner logos and profiles: proportional boxes. Colors come from each brand logo (page accent variables), not a forced blue. */
 .ttx-brand,.sc-brand,.brand{display:inline-flex!important;align-items:center!important;gap:12px!important}
 .header-original-logo{height:52px!important;width:auto!important;max-width:220px!important;object-fit:contain!important;object-position:center!important;display:block!important;flex:0 0 auto!important}
 @media(max-width:640px){.header-original-logo{height:44px!important;max-width:170px!important}}
-/* IPS: logo image already says IPS, remove duplicate text */
 .brand>b{display:none!important}
 .brand img{height:52px!important;width:auto!important;max-width:220px!important;object-fit:contain!important}
-/* Partner / brand logos: every logo in the same proportional box */
 #partners a:has(>img),.partners a:has(>img),[class*="partner"] a:has(>img),.ttx-brandwall a:has(>img),[class*="brandwall"] a:has(>img),[class*="logo-grid"]>*,[class*="logos"]>*{aspect-ratio:16/10!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:14px!important;box-sizing:border-box!important;overflow:hidden!important}
 #partners img,.partners img,[class*="partner"] img,.ttx-brandwall img,[class*="brandwall"] img,[class*="logo-grid"] img,[class*="logos"] img{width:auto!important;height:auto!important;max-width:84%!important;max-height:76%!important;object-fit:contain!important;object-position:center!important;display:block!important;margin:auto!important}
-/* Profiles (company-profile cards/downloads and profile images): same proportional box */
-[class*="profile"] a:has(>img),[class*="profile-card"],[class*="profile"] .card,.profile-download,.profiles>*{aspect-ratio:16/10!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:18px!important;box-sizing:border-box!important;text-align:center!important;overflow:hidden!important}
+[class*="profile"] a:has(>img),[class*="profile-card"],.profile-download,.profiles>*{aspect-ratio:16/10!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:18px!important;box-sizing:border-box!important;text-align:center!important;overflow:hidden!important}
 [class*="profile"] img{width:auto!important;height:auto!important;max-width:84%!important;max-height:72%!important;object-fit:contain!important;object-position:center!important;display:block!important;margin:auto!important}
-a[href$=".pdf"]{border-color:rgba(56,189,248,.45)!important}
+a[href$=".pdf"]{border-color:var(--ttx-accent,var(--accent,currentColor))!important}
