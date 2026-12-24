@@ -30,3 +30,5 @@
     addGroupReturn();
   }
 })();
+/* Colors from each logo, not forced blue: Smart cyan, Turbo orange, IPS green-cyan on neutral dark. */
+(function(){function logoColors(){var s=document.createElement('style');s.textContent='.group-return{background:linear-gradient(135deg,#07111f,#101c2c)!important;border-color:rgba(255,255,255,.28)!important;box-shadow:0 10px 28px rgba(0,0,0,.42)!important}.group-return .gr-arrow{color:#fff!important}.group-return .gr-dots i:nth-child(1){background:#35b6ff!important}.group-return .gr-dots i:nth-child(2){background:#ff8a3d!important}.group-return .gr-dots i:nth-child(3){background:#3ddc97!important}';document.head.appendChild(s)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',logoColors);else logoColors()})();
