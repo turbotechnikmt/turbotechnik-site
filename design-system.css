@@ -44,3 +44,11 @@ footer.site a{color:var(--muted);text-decoration:none;display:block;padding:3px 
 body .chips .brand-logo-btn{width:132px!important;min-width:132px!important;max-width:132px!important;height:94px!important;min-height:94px!important;padding:10px!important;border-radius:18px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important}
 body .chips .brand-logo-btn img{width:104px!important;height:36px!important;max-width:104px!important;max-height:36px!important;object-fit:contain!important;display:block!important}
 @media(max-width:700px){.chips:has(.brand-logo-btn){grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}body .chips .brand-logo-btn{width:100%!important;min-width:0!important;max-width:none!important;height:86px!important;min-height:86px!important}body .chips .brand-logo-btn img{width:84px!important;height:30px!important;max-width:84px!important;max-height:30px!important}}
+/* Original transparent company logos on map cards: no white squares */
+body .dest-logo{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+body .dest-logo img,body .dest-logo svg{background:transparent!important;mix-blend-mode:multiply}
+body .marine-btn img,body .brand-logo-btn img{background:transparent!important;mix-blend-mode:multiply}
+/* Language circles: smaller, in top bar */
+body .lang-circles{position:fixed!important;top:9px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;display:flex!important;gap:4px!important;z-index:9999!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+body .lang-circles button{width:30px!important;height:30px!important;min-width:30px!important;padding:0!important;border-radius:50%!important;font-size:10px!important;line-height:30px!important}
+@media(max-width:700px){body .lang-circles{left:auto!important;right:56px!important;transform:none!important;top:12px!important}body .lang-circles button{width:28px!important;height:28px!important;min-width:28px!important;line-height:28px!important;font-size:9px!important}}
