@@ -568,3 +568,7 @@ body .brand-logo-btn,body .marine-btn{background:#fff!important;background-image
 body .brand-logo-btn img,body .marine-btn img{opacity:1!important;filter:none!important;background:#fff!important}
 body .brand-logo-btn span,body .marine-btn span{color:#102a43!important;opacity:1!important}
 </style>
+<link rel="stylesheet" href="site-polish.css?v=20261224">
+<script>
+(function(){function alignOriginal(){var b=document.querySelector('.ttx-brand');if(!b||b.dataset.originalLogo)return;b.dataset.originalLogo='1';fetch('index.html').then(function(r){return r.text()}).then(function(h){var d=new DOMParser().parseFromString(h,'text/html');var imgs=[].slice.call(d.querySelectorAll('img'));var src='';imgs.forEach(function(i){var s=(i.className||'')+' '+(i.alt||'')+' '+(i.getAttribute('src')||'').slice(0,80);if(/turbo/i.test(s)&&i.getAttribute('src'))src=i.getAttribute('src')});if(!src){var t=d.querySelector('.dest-logo-turbo img,img.dest-logo-turbo,[class*="dest-logo-turbo"]');if(t)src=t.getAttribute('src')||''}if(src){b.innerHTML='<img class="header-original-logo" alt="TurboTechnik" src="'+src+'">'}}).catch(function(){})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',alignOriginal);else alignOriginal()})();
+</script>
