@@ -65,3 +65,5 @@
   var n = 0;
   var timer = setInterval(function () { fix(); if (++n >= 20) clearInterval(timer); }, 300);
 })();
+/* IPS optical size: the compact 3-letter lockup is square (1563x1563) and filled the full 44px badge height, reading larger than the wide TurboTechnik wordmark (900x338, renders ~64x24) and Smart Cloud lockup. Cap IPS at 34px so all three share a consistent optical size; badge and other logos unchanged. */
+(function(){var s=document.createElement('style');s.textContent='html body .dest-logo-ips img{max-height:34px!important;max-width:54px!important}';(document.head||document.documentElement).appendChild(s);})();
