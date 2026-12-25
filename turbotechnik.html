@@ -147,6 +147,19 @@
   .ttx .ttx-card:hover,.ttx .ttx-btn:hover{transform:none}
 }
 .marine-btn>span{display:none}
+
+/* Luxury hero pilot — scoped, no new network dependencies */
+.ttx .ttx-hero{--ttx-cyan:#d8b56a;--ttx-teal:#c5cbd0;--ttx-line:#d8b56a55;--ttx-text:#f4f5f6;--ttx-muted:#c5cbd0;background:radial-gradient(ellipse at 85% 20%,#174764 0%,transparent 55%),linear-gradient(125deg,#041421,#06243e 65%,#071827);isolation:isolate}
+.ttx .ttx-hero:before{background:repeating-linear-gradient(125deg,transparent 0 70px,#d8b56a0b 71px 72px,transparent 73px 145px);mask-image:linear-gradient(90deg,transparent,#000)}
+.ttx .ttx-hero h1{max-width:18ch;letter-spacing:-.035em}
+.ttx .ttx-hero .ttx-kicker{color:#e3c58a;letter-spacing:.16em}
+.ttx .ttx-hero .ttx-btn{background:#d8b56a;color:#071827;border-color:#d8b56a;border-radius:8px}
+.ttx .ttx-hero .ttx-ghost{background:transparent;color:#f4f5f6;border-color:#c5cbd077}
+.ttx .ttx-hero-card{background:linear-gradient(145deg,#102c42,#081b2d);border-color:#d8b56a55;box-shadow:0 16px 36px #0004;border-radius:12px}
+.ttx .ttx-hero-card:before{content:"";display:block;width:64px;height:2px;background:linear-gradient(90deg,#d8b56a,#c5cbd0);margin-bottom:20px}
+.ttx .ttx-hero .ttx-fact{background:#061827;border-radius:8px}
+@media(prefers-reduced-motion:no-preference){.ttx .ttx-hero .ttx-btn{transition:transform .18s ease,filter .18s ease}}
+@media(prefers-reduced-motion:reduce){.ttx .ttx-hero .ttx-btn{transition:none;transform:none}}
 </style>
 
 <div class="ttx" id="tt-home">
@@ -190,7 +203,7 @@
         <ul>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Specification first</b> — part numbers, drawings and nameplate data checked before pricing.</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Options stated clearly</b> — genuine, OEM or alternative sourcing identified as such in the offer, subject to availability.</span></li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Consolidated supply</b> — multi-line orders gathered and dispatched through Dubai to your port or site.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Consolidated supply</b> — multi-line orders coordinated for collection or delivery under agreed terms.</span></li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Tender-ready</b> — structured responses for RFQs and tenders, line by line.</span></li>
         </ul>
         <div class="ttx-facts">
