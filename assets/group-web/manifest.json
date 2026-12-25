@@ -1,0 +1,281 @@
+[
+  {
+    "file": "ips-hero-1440.webp",
+    "bytes": 42128,
+    "dimensions": [
+      1440,
+      720
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "ips-machinery.webp",
+    "bytes": 36404,
+    "dimensions": [
+      528,
+      269
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "ips-components.webp",
+    "bytes": 17444,
+    "dimensions": [
+      422,
+      275
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "smart-access.webp",
+    "bytes": 11706,
+    "dimensions": [
+      480,
+      266
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "turbo-filters.webp",
+    "bytes": 18324,
+    "dimensions": [
+      462,
+      174
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "turbo-support-vessel.webp",
+    "bytes": 17324,
+    "dimensions": [
+      462,
+      202
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "turbo-navigation.webp",
+    "bytes": 13266,
+    "dimensions": [
+      598,
+      174
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "turbo-fleet.webp",
+    "bytes": 49816,
+    "dimensions": [
+      1672,
+      317
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "ips-pumps.webp",
+    "bytes": 22058,
+    "dimensions": [
+      528,
+      269
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "smart-cctv.webp",
+    "bytes": 16294,
+    "dimensions": [
+      449,
+      266
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "ips-electrical.webp",
+    "bytes": 21910,
+    "dimensions": [
+      401,
+      275
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "turbo-propulsion.webp",
+    "bytes": 12714,
+    "dimensions": [
+      462,
+      236
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "ips-hero-768.webp",
+    "bytes": 16996,
+    "dimensions": [
+      768,
+      384
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "smart-av.webp",
+    "bytes": 27346,
+    "dimensions": [
+      578,
+      263
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "smart-building.webp",
+    "bytes": 130056,
+    "dimensions": [
+      1672,
+      394
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "turbo-valves.webp",
+    "bytes": 17294,
+    "dimensions": [
+      604,
+      174
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "turbo-offshore.webp",
+    "bytes": 26810,
+    "dimensions": [
+      604,
+      202
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "smart-lighting.webp",
+    "bytes": 43398,
+    "dimensions": [
+      722,
+      266
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "turbo-engine.webp",
+    "bytes": 37432,
+    "dimensions": [
+      604,
+      236
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "turbo-power.webp",
+    "bytes": 29904,
+    "dimensions": [
+      598,
+      202
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "smart-hero-1440.webp",
+    "bytes": 81622,
+    "dimensions": [
+      1440,
+      720
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "turbo-hero-768.webp",
+    "bytes": 27152,
+    "dimensions": [
+      768,
+      384
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "ips-valves.webp",
+    "bytes": 24348,
+    "dimensions": [
+      601,
+      269
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "smart-automation.webp",
+    "bytes": 28966,
+    "dimensions": [
+      564,
+      263
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "smart-hero-768.webp",
+    "bytes": 31258,
+    "dimensions": [
+      768,
+      384
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "turbo-hero-1440.webp",
+    "bytes": 73808,
+    "dimensions": [
+      1440,
+      720
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "ips-inspection.webp",
+    "bytes": 19210,
+    "dimensions": [
+      421,
+      275
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "smart-network.webp",
+    "bytes": 27064,
+    "dimensions": [
+      512,
+      263
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "turbo-spares.webp",
+    "bytes": 19720,
+    "dimensions": [
+      598,
+      236
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "ips-logistics.webp",
+    "bytes": 117698,
+    "dimensions": [
+      1672,
+      381
+    ],
+    "type": "generated illustrative imagery"
+  },
+  {
+    "file": "ips-procurement.webp",
+    "bytes": 12252,
+    "dimensions": [
+      406,
+      275
+    ],
+    "type": "generated illustrative imagery"
+  }
+]
