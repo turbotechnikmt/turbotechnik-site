@@ -92,7 +92,7 @@
 <style>.lang-corner,.lang-bar,.lang-circles{top:22px!important;margin-top:0!important;height:24px!important;align-items:center!important}</style>
 <style>.dest-logo{background:transparent!important;border:0!important;box-shadow:none!important}.dest-logo rect{fill:transparent!important}</style>
 <script>(function(){fetch('turbotechnik.html').then(function(r){return r.text()}).then(function(h){var d=new DOMParser().parseFromString(h,'text/html');var logo=d.querySelector('.ttx-brand-logo,.brand-logo');if(!logo)return;var card=[].find.call(document.querySelectorAll('.dest'),function(e){return e.textContent.indexOf('TurboTechnik')>-1});if(!card)return;var slot=card.querySelector('.dest-logo,img,svg');var clone=logo.cloneNode(true);clone.querySelectorAll('rect').forEach(function(r){r.setAttribute('fill','transparent')});clone.style.cssText='width:72px;height:72px;background:transparent;border:0;box-shadow:none;mix-blend-mode:normal;opacity:1;filter:none';if(slot)slot.replaceWith(clone);else card.prepend(clone);}).catch(function(){});})();</script>
-<script src="polish.js?v=6"></script>
+<script src="polish.js?v=7"></script>
 <style>/* Clear IPS/Turbo logos like Smart: bright white tiles, full-color logos */
 body .dest-logo-ips,body .dest-logo-turbotechnik,body .brand-logo-btn,body .marine-btn{background:#fff!important;background-image:none!important;opacity:1!important;color:#102a43!important}
 body .dest-logo-ips img,body .dest-logo-turbotechnik img,body .brand-logo-btn img,body .marine-btn img{opacity:1!important;filter:none!important}
