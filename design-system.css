@@ -31,7 +31,7 @@ footer.site{border-top:1px solid var(--line);padding:44px 0 30px;color:var(--mut
 footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
 footer.site a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}footer.site a:hover{color:var(--text)}
 .disclaimer{font-size:.78rem;color:#7d93a6;margin-top:22px}
-[dir=rtl] .portal .arrow{transform:scaleX(-1)}[dir=rtl] header.site .wrap{padding-right:clamp(20px,3vw,48px);padding-left:200px}[dir=rtl] .brand,[dir=rtl] nav.main a,[dir=rtl] .eyebrow{letter-spacing:0}[dir=rtl] nav.main{gap:14px}
+html[dir=rtl]  .portal .arrow{transform:scaleX(-1)}html[dir=rtl]  header.site .wrap{padding-right:clamp(20px,3vw,48px);padding-left:200px}html[dir=rtl]  .brand,html[dir=rtl]  nav.main a,html[dir=rtl]  .eyebrow{letter-spacing:0}html[dir=rtl]  nav.main{gap:14px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 /* All brand logos: semi-transparent grey 3D buttons (group / marine / Smart) */
 .marine-btn,.chip,.sc-chip{background:linear-gradient(145deg,rgba(214,221,229,.62),rgba(148,160,173,.44) 55%,rgba(98,111,126,.52))!important;border:1px solid rgba(255,255,255,.48)!important;color:#0d1d2b!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -3px 6px rgba(28,40,54,.35),0 10px 22px rgba(0,0,0,.38),0 3px 0 rgba(70,82,96,.55)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -59,7 +59,7 @@ body .lang-bar{position:fixed!important;top:12px!important;right:64px!important;
 body .lang-bar button{width:28px!important;height:28px!important;min-width:28px!important;padding:0!important;border-radius:50%!important;font-size:9px!important;line-height:28px!important}
 /* Language circles one size smaller: 24px */
 body .lang-bar button,body .lang-circles button,body .lang-corner button{width:24px!important;height:24px!important;min-width:24px!important;font-size:8px!important;line-height:24px!important}
-[dir=rtl] body .lang-circles,[dir=rtl] body .lang-bar,[dir=rtl] body .lang-corner{left:14px!important;right:auto!important}[dir=rtl] nav.main{gap:6px}[dir=rtl] nav.main a{padding:8px 7px;font-size:.9rem}[dir=rtl] header.site .wrap{padding-left:170px} /* Group partner logos: natural colors, no grayscale */
+html[dir=rtl]  body .lang-circles,html[dir=rtl]  body .lang-bar,html[dir=rtl]  body .lang-corner{left:14px!important;right:auto!important}html[dir=rtl]  nav.main{gap:6px}html[dir=rtl]  nav.main a{padding:8px 7px;font-size:.9rem}html[dir=rtl]  header.site .wrap{padding-left:170px} /* Group partner logos: natural colors, no grayscale */
 body .brand-logo-btn img,body .marine-btn img,body .pgrid img,body .partner img,body .partners img{filter:none!important;-webkit-filter:none!important;opacity:1!important;mix-blend-mode:normal!important}
 /* Language farther from Contact */
 body .lang-corner,body .lang-bar,body .lang-circles{margin-left:40px!important}
