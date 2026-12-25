@@ -3,7 +3,7 @@
   if (window.__ttPolishLoaded) return;
   window.__ttPolishLoaded = true;
   var css =
-    '.lang-circles{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:16px!important;transform:translateX(-50%)!important;z-index:120!important}' +
+    '.lang-circles,.lang-corner,.lang-bar,div[data-no-i18n]{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:16px!important;transform:translateX(-50%)!important;z-index:120!important}' +
     '.lang-circles button{width:38px!important;height:38px!important;font-size:11px!important}' +
     '.lang-circles button:hover{transform:translateY(-1px)}' +
     '.lang-circles button.lc-active{background:#25c2f2!important;color:#041e33!important}' +
@@ -44,7 +44,7 @@
   }
   function fix() {
     addCss(); addLogos(); document.querySelectorAll('.sc-brand-logo').forEach(function(el){if(!el.querySelector('img'))el.innerHTML=LOGOS.smartcloud;});
-    document.querySelectorAll('.lang-circles').forEach(function (el) {
+    document.querySelectorAll('.lang-circles,.lang-corner,.lang-bar,div[data-no-i18n]').forEach(function (el) {
       el.style.setProperty('top', 'auto', 'important');
       el.style.setProperty('bottom', '16px', 'important');
       el.style.setProperty('left', '50%', 'important');
