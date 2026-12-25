@@ -148,3 +148,13 @@ body .dest-logo-ips,body .dest-logo-smartcloud,body .dest-logo-turbo{padding:0!i
 body .ips-crop{mix-blend-mode:screen;width:190px;height:110px;background-size:520% auto}
 </style>
 <script>(function(){var l=document.querySelector('.lang-circles');if(l)document.body.prepend(l);var ips=document.querySelector('img.dest-logo-ips');if(ips){var d=document.createElement('div');d.className='ips-crop';d.setAttribute('role','img');d.setAttribute('aria-label','IPS logo');ips.replaceWith(d);}})();</script>
+<!-- identity-fix-2: lang-circles top, kill white boxes, Furuno case -->
+<style>
+body .lang-circles{position:fixed!important;top:12px!important;right:12px!important;bottom:auto!important;left:auto!important;z-index:9999!important;background:rgba(3,18,32,.85)!important;border:1px solid rgba(125,211,252,.4)!important;border-radius:999px!important;padding:6px!important;backdrop-filter:blur(10px);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+body .lang-circles button{width:40px!important;height:40px!important}
+body .dest-logo,body .dest-logo-ips,body .dest-logo-smartcloud,body .dest-logo-turbo,body .dest-logo-turbotechnik,body .sc-wall span,body .sc-wall a,body .marine-btn{background:transparent!important;border:0!important;box-shadow:none!important}
+body .dest-logo-smartcloud,body .dest-logo-turbo{padding:0!important;filter:drop-shadow(0 16px 15px rgba(0,0,0,.6))!important;transform:perspective(750px) rotateX(5deg)}
+body .ips-crop{mix-blend-mode:screen;width:190px;height:110px;background-size:520% auto}
+</style>
+<script>(function(){var l=document.querySelector('.lang-circles');if(l)document.body.prepend(l);var ips=document.querySelector('img[alt="IPS"],img.dest-logo-ips');if(ips){var d=document.createElement('div');d.className='ips-crop';d.setAttribute('role','img');d.setAttribute('aria-label','IPS logo');ips.replaceWith(d);}document.querySelectorAll('.marine-btn').forEach(function(a){if(/furuno/i.test(a.textContent)&&!a.querySelector('img')){var i=document.createElement('img');i.src='https://upload.wikimedia.org/wikipedia/commons/4/4a/Furuno_company_logo.svg';i.alt='Furuno logo';i.loading='lazy';i.className='partner-light';a.prepend(i);}});})();</script>
+<script>window.addEventListener('load',function(){var l=document.querySelector('.lang-circles,.lang-bar,.lang-corner');if(l){document.body.prepend(l);l.style.setProperty('position','fixed','important');l.style.setProperty('top','12px','important');l.style.setProperty('right','12px','important');l.style.setProperty('bottom','auto','important');l.style.setProperty('left','auto','important');l.style.setProperty('z-index','9999','important');}});</script>
