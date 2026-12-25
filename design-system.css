@@ -59,7 +59,7 @@ body .lang-bar{position:fixed!important;top:12px!important;right:64px!important;
 body .lang-bar button{width:28px!important;height:28px!important;min-width:28px!important;padding:0!important;border-radius:50%!important;font-size:9px!important;line-height:28px!important}
 /* Language circles one size smaller: 24px */
 body .lang-bar button,body .lang-circles button,body .lang-corner button{width:24px!important;height:24px!important;min-width:24px!important;font-size:8px!important;line-height:24px!important}
-/* Group partner logos: natural colors, no grayscale */
+[dir=rtl] body .lang-circles,[dir=rtl] body .lang-bar,[dir=rtl] body .lang-corner{left:14px!important;right:auto!important}[dir=rtl] nav.main{gap:6px}[dir=rtl] nav.main a{padding:8px 7px;font-size:.9rem}[dir=rtl] header.site .wrap{padding-left:170px} /* Group partner logos: natural colors, no grayscale */
 body .brand-logo-btn img,body .marine-btn img,body .pgrid img,body .partner img,body .partners img{filter:none!important;-webkit-filter:none!important;opacity:1!important;mix-blend-mode:normal!important}
 /* Language farther from Contact */
 body .lang-corner,body .lang-bar,body .lang-circles{margin-left:40px!important}
