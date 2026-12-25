@@ -1,0 +1,55 @@
+name: Integrate corrective assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [corrective/issue-8-integrated-review]
+    paths: ['.github/workflows/integrate-assets.yml']
+permissions:
+  contents: write
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: corrective/issue-8-integrated-review
+      - name: Crop logo, integrate 31 WebP, build preview and QA
+        run: |
+          set -eux
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick > /dev/null
+          convert assets/profile-extract/TurboTechnik_Company_Profile_Creative_Compressed/page-01.png -crop 1650x620+500+170 +repage -resize 900x assets/turbotechnik-logo-profile.png
+          python3 - <<'PY'
+          import json,os,re
+          man=json.load(open('assets/group-web/manifest.json'))
+          files=[m['file'] for m in man]
+          assert len(files)==31, len(files)
+          groups={'ips':('index.html','IPS / Group'), 'smart':('smartcloud.html','Smart Cloud'), 'turbo':('turbotechnik.html','TurboTechnik')}
+          css='<style>.approved-assets{max-width:1180px;margin:48px auto;padding:24px}.approved-assets .hero{width:100%;height:auto;border-radius:20px;display:block}.approved-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:16px}.approved-grid figure{margin:0;background:#fff;border-radius:16px;overflow:hidden}.approved-grid img{width:100%;height:180px;object-fit:cover;display:block}.approved-grid figcaption{padding:10px 12px;font:600 13px system-ui;color:#102a43}@media(max-width:700px){.approved-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.approved-grid img{height:120px}}</style>'
+          def section(prefix,title):
+              fs=[f for f in files if f.startswith(prefix+'-')]
+              hero=[f for f in fs if 'hero-1440' in f][0]; mob=[f for f in fs if 'hero-768' in f][0]
+              cards=''.join(f'<figure><img src="assets/group-web/{f}" alt="{f[:-5].replace(chr(45),chr(32))}" loading="lazy"><figcaption>{f}</figcaption></figure>' for f in fs)
+              return f'<!-- approved-assets-{prefix} -->{css}<section class="approved-assets" aria-label="{title} approved visual assets"><h2>{title} — approved visual assets</h2><img class="hero" src="assets/group-web/{hero}" srcset="assets/group-web/{mob} 768w, assets/group-web/{hero} 1440w" sizes="100vw" alt="{title} hero"><div class="approved-grid">{cards}</div></section>'
+          report=['# Corrective QA report (branch preview, not merged)','',f"Manifest WebP: {len(files)}"]
+          for p,(page,title) in groups.items():
+              s=open(page).read(); marker=f'<!-- approved-assets-{p} -->'
+              if marker not in s: open(page,'a').write('\n'+section(p,title)+'\n')
+              s=open(page).read(); refs=[f for f in files if f.startswith(p+'-') and f in s]
+              report.append(f'- {page}: {len(refs)} {p} assets referenced; duplicate initial chips: {s.count(chr(66)+"rands We Work With")}')
+          t=open('turbotechnik.html').read()
+          if 'turbotechnik-logo-profile.png' not in t:
+              t=t.replace('smartcloud-logo-darkbg-transparent.webp','assets/turbotechnik-logo-profile.png')
+              open('turbotechnik.html','w').write(t)
+          cards=''.join(f'<figure><img src="assets/group-web/{f}" alt="{f}"><figcaption>{f}</figcaption></figure>' for f in files)
+          open('preview.html','w').write(f'<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Corrective integrated preview — DO NOT MERGE</title>{css}<main class="approved-assets"><h1>Corrective integrated preview</h1><p>Branch only. Pending Mohamed approval. Approved TurboTechnik logo from company profile:</p><p style="background:#041824;padding:20px;border-radius:16px"><img src="assets/turbotechnik-logo-profile.png" alt="Turbo Technik Marine Trading logo" style="max-width:520px;width:100%"></p><div class="approved-grid">{cards}</div></main>')
+          report += ['- preview.html: all 31 WebP + profile logo','- Logo: assets/turbotechnik-logo-profile.png cropped from TurboTechnik_Company_Profile_Creative_Compressed.pdf cover','- Pending: ChatGPT original logos incl. Furuno; Mohamed approval; no merge']
+          open('QA_REPORT.md','w').write('\n'.join(report)+'\n')
+          print('\n'.join(report))
+          PY
+      - name: Commit integration to branch
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add assets/turbotechnik-logo-profile.png index.html smartcloud.html turbotechnik.html preview.html QA_REPORT.md
+          git diff --cached --quiet || git commit -m 'Integrate 31 WebP assets, profile logo, preview and QA (#8)'
+          git push origin HEAD:corrective/issue-8-integrated-review

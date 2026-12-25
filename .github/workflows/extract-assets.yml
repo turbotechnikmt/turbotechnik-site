@@ -1,0 +1,34 @@
+name: Extract corrective assets
+on:
+  workflow_dispatch:
+  push:
+    branches: [corrective/issue-8-integrated-review]
+    paths: ['.github/workflows/extract-assets.yml']
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: corrective/issue-8-integrated-review
+      - name: Extract ZIP and profile images
+        run: |
+          set -eux
+          mkdir -p assets/group-web assets/profile-extract
+          unzip -o D461F420-B435-4B81-9401-C01495FE94F8-Group_Web_Assets.zip -d assets/group-web
+          find assets/group-web -type f | sort | tee assets/group-web/EXTRACTED_FILES.txt
+          echo '--- manifest candidates ---'
+          find assets/group-web -type f \( -iname '*manifest*' -o -iname '*.md' -o -iname '*.txt' -o -iname '*.json' -o -iname '*.csv' \) -exec sh -c 'echo "== $1"; cat "$1"' _ {} \; | tee assets/group-web/MANIFEST_DUMP.txt || true
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils > /dev/null
+          for pdf in TurboTechnik_Company_Profile_Creative_Compressed.pdf TurboTechnik_Corporate_Profile.pdf Group_Company_Profile_Final.pdf; do base=$(basename "$pdf" .pdf); mkdir -p "assets/profile-extract/$base"; pdfinfo "$pdf" > "assets/profile-extract/$base/pdfinfo.txt" || true; pdftotext -layout "$pdf" "assets/profile-extract/$base/text.txt" || true; pdfimages -png -p "$pdf" "assets/profile-extract/$base/img" || true; pdftoppm -png -r 110 -f 1 -l 3 "$pdf" "assets/profile-extract/$base/page" || true; done
+          find assets -type f | sort > assets/ASSET_INVENTORY.txt
+          wc -l assets/ASSET_INVENTORY.txt; grep -ci '\.webp$' assets/ASSET_INVENTORY.txt || true
+      - name: Commit extracted assets to branch
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add assets
+          git diff --cached --quiet || git commit -m 'Extract 31 WebP assets + profile images for corrective review (#8)'
+          git push origin HEAD:corrective/issue-8-integrated-review
