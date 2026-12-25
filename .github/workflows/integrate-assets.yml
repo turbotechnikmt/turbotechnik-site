@@ -17,7 +17,7 @@ jobs:
         run: |
           set -eux
           sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick > /dev/null
-          convert assets/profile-extract/TurboTechnik_Company_Profile_Creative_Compressed/page-01.png -crop 38%x24%+10%+7% +repage -resize 900x assets/turbotechnik-logo-profile.png
+          convert assets/profile-extract/TurboTechnik_Company_Profile_Creative_Compressed/page-01.png -crop 1650x620+500+170 +repage -resize 900x assets/turbotechnik-logo-profile.png
           python3 - <<'PY'
           import json,os,re
           man=json.load(open('assets/group-web/manifest.json'))
