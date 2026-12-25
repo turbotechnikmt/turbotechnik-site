@@ -9,9 +9,9 @@
     '.lang-circles button.lc-active{background:#25c2f2!important;color:#041e33!important}' +
     '@media(max-width:900px){.lang-circles{bottom:12px!important}.lang-circles button{width:34px!important;height:34px!important}}' +
     '.dest-logo{float:left;width:82px;height:60px;margin:0 10px 6px 0;padding:4px 8px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #d8e2ea;border-radius:10px}' +
-    '.dest-logo img{display:block;width:auto;height:auto;max-width:100%;max-height:44px;object-fit:contain}' +
+    '.dest-logo img{display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:44px!important;object-fit:contain!important}' +
     '.dest-logo-smartcloud{background:#041e33}' +
-    '.dest-logo-ips{background:#041e33}' +
+    '.dest-logo-ips{background:#041e33!important}' +
     '.sc-brand-logo img{display:block;width:auto;height:auto;max-width:100%;max-height:44px;object-fit:contain}' +
     'header a.brand img,header .brand img{width:auto!important;height:auto!important;max-width:100%;max-height:44px;object-fit:contain!important}' +
     '.dest .enter{clear:both}.logo-clean{font-size:15px!important;letter-spacing:.02em!important}' +
