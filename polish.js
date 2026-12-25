@@ -21,7 +21,7 @@
   var LOGOS = {
     ips: '<svg viewBox="0 0 58 44" width="74" height="56" role="img" aria-label="IPS logo"><circle cx="29" cy="18" r="15" fill="none" stroke="#123c5c" stroke-width="2.4"/><path d="M15 18h28M29 4c-6 5-6 23 0 28M29 4c6 5 6 23 0 28" fill="none" stroke="#1a7f8c" stroke-width="1.7"/><text x="29" y="43" text-anchor="middle" font-size="11" font-weight="800" fill="#123c5c">IPS</text></svg>',
     smartcloud: '<img src="smartcloud-logo-darkbg-transparent.webp" alt="Smart Cloud logo" loading="lazy">',
-    turbotechnik: '<svg viewBox="0 0 44 44" width="44" height="44" role="img" aria-label="TurboTechnik logo"><circle cx="22" cy="22" r="19" fill="#0a3552"/><path d="M11 15h22M22 15v18" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M13 33c5 3 13 3 18 0" fill="none" stroke="#25c2a0" stroke-width="3" stroke-linecap="round"/></svg>'
+    turbotechnik: '<img src="assets/turbotechnik-logo-profile.png" alt="TurboTechnik logo" loading="lazy">'
   };
   function addLogos() {
     document.querySelectorAll('a.dest').forEach(function (card) {
