@@ -1,0 +1,28 @@
+name: fix-ips-auto
+on:
+  push:
+    paths: ['.github/workflows/fix-ips-auto.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('index.html'); s=p.read_text()
+          a='<span class="station-logo station-logo-ips" style="display:block!important;height:76px!important;overflow:hidden!important;background:transparent!important"><img src="assets/IPS_Connected_Platform_Dark.svg" alt="IPS Egypt" style="display:block!important;height:76px!important;width:230px!important'
+          b='<span class="station-logo station-logo-ips" style="display:block!important;height:auto!important;overflow:visible!important;background:transparent!important"><img src="assets/IPS_Connected_Platform_Dark.svg" alt="IPS Egypt" style="display:block!important;height:auto!important;width:200px!important'
+          assert a in s
+          s=s.replace(a,b,1)
+          p.write_text(s)
+          PY
+      - run: |
+          git config user.name 'Kai'
+          git config user.email 'kai@turbotechnikmt.com'
+          rm .github/workflows/fix-ips-auto.yml
+          git add index.html .github/workflows/fix-ips-auto.yml
+          git commit -m 'fix(destination): show full IPS Concept B SVG lockup uncropped'
+          git push
