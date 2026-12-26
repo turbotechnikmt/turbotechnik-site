@@ -1,0 +1,26 @@
+name: fix-smart-scale
+on:
+  push:
+    paths: ['.github/workflows/fix-smart-scale.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib,re
+          p=pathlib.Path('index.html'); s=p.read_text()
+          s2=re.sub(r'(smartcloud-logo-darkbg-transparent\.webp.*?transform:)scale\([0-9.]+\)',r'\1scale(1.05)',s,count=1,flags=re.S)
+          assert s2!=s
+          p.write_text(s2)
+          PY
+      - run: |
+          git config user.name 'Kai'
+          git config user.email 'kai@turbotechnikmt.com'
+          rm .github/workflows/fix-smart-scale.yml
+          git add index.html .github/workflows/fix-smart-scale.yml
+          git commit -m 'fix(destination): uncrop Smart Cloud station logo'
+          git push
