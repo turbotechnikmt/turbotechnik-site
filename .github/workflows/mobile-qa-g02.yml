@@ -46,7 +46,7 @@ jobs:
             for (let step=0; step<langs.length; step++) {
               const lang=langs[step];
               const label=step===langs.length-1?'EN-return':lang;
-              await page.evaluate(()=>window.scrollTo(0,0)); await page.waitForTimeout(400); await page.getByRole('button',{name:lang,exact:true}).first().click({timeout:10000});
+              await page.evaluate(()=>window.scrollTo(0,0)); await page.waitForTimeout(400); try{ await page.getByRole('button',{name:lang,exact:true}).first().click({timeout:3000}); }catch(e){ failures.push(width+'x'+height+' '+label+': language button real tap intercepted/blocked; DOM click used only to continue content QA'); await page.evaluate((l)=>document.querySelector('button[data-lang="'+l.toLowerCase()+'"]')?.click(), lang); }
               await page.waitForTimeout(900);
               await page.evaluate(()=>document.querySelector('#about')?.scrollIntoView({block:'start'}));
               await page.waitForTimeout(500);
@@ -57,7 +57,7 @@ jobs:
                   docScrollWidth:document.documentElement.scrollWidth,
                   bodyScrollWidth:document.body?.scrollWidth ?? null,
                   htmlLang:document.documentElement.lang, dir:document.documentElement.dir || getComputedStyle(document.documentElement).direction,
-                  count:els.length,
+                  count:els.length, overflowEls:(()=>{const out=[]; for(const el of document.querySelectorAll('body *')){const r=el.getBoundingClientRect(); if(r.width&&(r.right>window.innerWidth+1||r.left<-1)) out.push({tag:el.tagName,cls:String(el.className).slice(0,80),left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),text:(el.innerText||'').trim().replace(/\s+/g,' ').slice(0,60)}); if(out.length>=12) break;} return out;})(),
                   items:els.map(el=>{const r=el.getBoundingClientRect(); const s=getComputedStyle(el); return {key:el.getAttribute('data-g02-key'), text:(el.innerText||el.textContent||'').trim().replace(/\s+/g,' '), left:Math.round(r.left*10)/10, right:Math.round(r.right*10)/10, width:Math.round(r.width*10)/10, height:Math.round(r.height*10)/10, display:s.display, visibility:s.visibility, overflowX:s.overflowX};})
                 };
               });
