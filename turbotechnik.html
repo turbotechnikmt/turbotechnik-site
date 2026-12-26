@@ -542,13 +542,13 @@
 <style>
 /* Consistent top-left header logo, like IPS */
 .ttx-brand{display:flex;align-items:center;gap:12px}
-.ttx-brand-logo{width:44px;height:44px;flex:0 0 44px;display:block}
+.ttx-brand-logo{width:auto;height:54px;flex:none;display:block;background:transparent}
 .ttx-brand-text{display:flex;flex-direction:column;font-size:inherit;letter-spacing:normal;text-transform:none;color:inherit;white-space:normal}
 .ttx-brand-text span{white-space:nowrap}
-@media(max-width:640px){.ttx-brand-logo{width:38px;height:38px;flex-basis:38px}.ttx-brand-text span{font-size:8.5px;letter-spacing:.08em}}
+@media(max-width:640px){.ttx-brand-logo{width:auto;height:42px;flex-basis:auto}.ttx-brand-text span{font-size:8.5px;letter-spacing:.08em}}
 </style>
 <script>
-(function(){var b=document.querySelector('.ttx-brand');if(!b||b.querySelector('.ttx-brand-logo'))return;var s=b.querySelector('span');if(s)s.textContent='Marine Offshore and Power Products';var t=document.createElement('span');t.className='ttx-brand-text';while(b.firstChild)t.appendChild(b.firstChild);b.appendChild(t);b.insertAdjacentHTML('afterbegin','<svg class="ttx-brand-logo" viewBox="0 0 48 48" role="img" aria-label="TurboTechnik logo"><rect width="48" height="48" rx="10" fill="#0b3b4a"/><g fill="#ff7a1a"><path d="M24 24 24 7a17 17 0 0 1 12 5z"/><path d="M24 24 24 7a17 17 0 0 1 12 5z" transform="rotate(60 24 24)"/><path d="M24 24 24 7a17 17 0 0 1 12 5z" transform="rotate(120 24 24)"/><path d="M24 24 24 7a17 17 0 0 1 12 5z" transform="rotate(180 24 24)"/><path d="M24 24 24 7a17 17 0 0 1 12 5z" transform="rotate(240 24 24)"/><path d="M24 24 24 7a17 17 0 0 1 12 5z" transform="rotate(300 24 24)"/></g><circle cx="24" cy="24" r="4" fill="#ffffff"/></svg>');})();
+(function(){var b=document.querySelector('.ttx-brand');if(!b||b.querySelector('.ttx-brand-logo'))return;var s=b.querySelector('span');if(s)s.textContent='Marine Offshore and Power Products';var t=document.createElement('span');t.className='ttx-brand-text';while(b.firstChild)t.appendChild(b.firstChild);b.appendChild(t);b.insertAdjacentHTML('afterbegin','<img class="ttx-brand-logo" src="assets/TurboTechnik_Luxury_Transparent.png" alt="TurboTechnik Marine Trading" style="background:transparent">');var tx=b.querySelector('.ttx-brand-text');if(tx)tx.remove();})();
 </script>
 <!-- Professional content rewrite: departments (EN/AR/RU/ZH). Supply against specification; no unverified claims. -->
 <section id="rx-departments" style="max-width:1180px;margin:0 auto;padding:56px 20px">
