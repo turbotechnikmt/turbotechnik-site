@@ -1,0 +1,49 @@
+name: fix-destination-logos
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/fix-destination-logos.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Insert station logos into destination cards
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          p=pathlib.Path('index.html'); s=p.read_text()
+          logos=[
+           (r'ips-egy','station-logo station-logo-ips','assets/ips-lockup-dark-compact.png','IPS Egypt'),
+           (r'smart','station-logo station-logo-smart','smartcloud-logo-darkbg-transparent.webp','Smart Cloud Saudi Arabia'),
+           (r'uae|turbotechnik','station-logo station-logo-turbo','assets/TurboTechnik_Luxury_Transparent.png','TurboTechnik UAE'),
+          ]
+          for href,cls,src,alt in logos:
+              pat=re.compile(r'(<a class="dest" href="[^"]*(?:'+href+r')[^"]*"[^>]*>)',re.I)
+              s,n=pat.subn(r'\1<span class="'+cls+'"><img src="'+src+'" alt="'+alt+'"></span>',s,count=1)
+              assert n==1,(href,n)
+          out=[]
+          for ln in s.splitlines(True):
+              if 'function station(' in ln: continue
+              if "station('dest-logo" in ln: continue
+              if '.dest-logo' in ln and 'display:none' in ln: continue
+              out.append(ln)
+          s=''.join(out)
+          assert s.count('station-logo-ips')>=2
+          assert 'ips-lockup-dark-compact' in s
+          assert 'smartcloud-logo-darkbg-transparent' in s
+          assert 'TurboTechnik_Luxury_Transparent' in s
+          p.write_text(s)
+          print('ok')
+          PY
+      - name: Commit fix and remove workflow
+        run: |
+          git config user.name 'Kai'
+          git config user.email 'kai@turbotechnikmt.com'
+          rm .github/workflows/fix-destination-logos.yml
+          git add index.html .github/workflows/fix-destination-logos.yml
+          git diff --cached --stat
+          git commit -m 'fix(destination): add approved station logo elements inside cards, remove legacy injector'
+          git push
