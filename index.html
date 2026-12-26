@@ -136,8 +136,8 @@ body .brand-logo-btn span,body .marine-btn span{color:#102a43!important;opacity:
  function station(cls,src,extra){var box=document.querySelector('.'+cls);if(!box)return;var img=box.tagName==='IMG'?box:box.querySelector('img');if(!img){img=document.createElement('img');box.appendChild(img);}img.src=src;img.alt=cls.replace('dest-logo-','')+' logo';img.className=(img.className+' '+extra).trim();img.removeAttribute('style');}
  var ips=document.querySelector('.dest-logo-ips');if(ips)ips.innerHTML='<div class="ips-crop" role="img" aria-label="IPS logo"></div>';
  station('dest-logo-smartcloud','smartcloud-logo-darkbg-transparent.webp','smart-crop');
- station('dest-logo-turbo','assets/TurboTechnik_Luxury_Transparent.png','');
- station('dest-logo-turbotechnik','assets/TurboTechnik_Luxury_Transparent.png','');
+ station('dest-logo-turbo','assets/TurboTechnik_Luxury_Transparent.svg','');
+ station('dest-logo-turbotechnik','assets/TurboTechnik_Luxury_Transparent.svg','');
  var partners={Voith:'https://upload.wikimedia.org/wikipedia/commons/f/f5/Voith_logo.svg',Furuno:'https://upload.wikimedia.org/wikipedia/commons/4/4a/Furuno_company_logo.svg'};
  document.querySelectorAll('.marine-btn').forEach(function(a){var name=(a.textContent||'').trim();Object.keys(partners).forEach(function(k){if(name.indexOf(k)>-1&&!a.querySelector('img')){var i=document.createElement('img');i.src=partners[k];i.alt=k+' logo';i.loading='lazy';i.className='partner-light';a.prepend(i);}});a.querySelectorAll('img').forEach(function(i){i.addEventListener('error',function(){i.remove();});});});
 })();
