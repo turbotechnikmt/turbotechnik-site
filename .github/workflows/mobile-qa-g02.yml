@@ -26,7 +26,7 @@ jobs:
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/server.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
-          cat > /tmp/qa.mjs <<'JS'
+          cat > ./qa.mjs <<'JS'
           import { chromium } from 'playwright';
           import fs from 'node:fs';
           fs.mkdirSync('qa-evidence', {recursive:true});
@@ -92,7 +92,7 @@ jobs:
           console.log(md.join('\n'));
           if (failures.length) process.exit(1);
           JS
-          node /tmp/qa.mjs
+          node ./qa.mjs
       - name: Upload QA evidence artifact
         if: always()
         uses: actions/upload-artifact@v4
