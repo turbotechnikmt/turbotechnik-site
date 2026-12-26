@@ -1,0 +1,25 @@
+name: Replace Final profile with V32
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace Final slot with uploaded V32 and remove this workflow
+        run: |
+          set -euo pipefail
+          test "$(stat -c%s browser-download-20261226T094309.244137148Z-0-Group_Company_Profile_V32.pdf)" = "8823538"
+          sha256sum browser-download-20261226T094309.244137148Z-0-Group_Company_Profile_V32.pdf
+          mv -f browser-download-20261226T094309.244137148Z-0-Group_Company_Profile_V32.pdf Group_Company_Profile_Final.pdf
+          rm .github/workflows/replace-final-v32.yml
+          sha256sum Group_Company_Profile_Final.pdf
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Replace Group_Company_Profile_Final.pdf with V32"
+          git push
+
