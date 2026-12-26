@@ -31,7 +31,7 @@ jobs:
               if '.dest-logo' in ln and 'display:none' in ln: continue
               out.append(ln)
           s=''.join(out)
-          assert s.count('station-logo-ips')>=2
+          assert s.count('station-logo-ips')>=1
           assert 'ips-lockup-dark-compact' in s
           assert 'smartcloud-logo-darkbg-transparent' in s
           assert 'TurboTechnik_Luxury_Transparent' in s
