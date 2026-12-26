@@ -46,7 +46,7 @@ jobs:
             for (let step=0; step<langs.length; step++) {
               const lang=langs[step];
               const label=step===langs.length-1?'EN-return':lang;
-              await page.getByRole('button',{name:lang,exact:true}).first().click({timeout:10000});
+              await page.evaluate(()=>window.scrollTo(0,0)); await page.waitForTimeout(400); await page.getByRole('button',{name:lang,exact:true}).first().click({timeout:10000});
               await page.waitForTimeout(900);
               await page.evaluate(()=>document.querySelector('#about')?.scrollIntoView({block:'start'}));
               await page.waitForTimeout(500);
