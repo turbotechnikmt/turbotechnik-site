@@ -55,8 +55,8 @@ jobs:
                 const r=btn?.getBoundingClientRect();
                 const cx=r?r.left+r.width/2:0, cy=r?r.top+r.height/2:0;
                 const hit=(r&&cx>=0&&cy>=0)?document.elementFromPoint(cx,cy):null;
-                const overflow=[...document.querySelectorAll('body *')].map(el=>({el,r:el.getBoundingClientRect()})).filter(x=>x.r.width&&(x.r.right>innerWidth+1||x.r.left<-1)).sort((a,b)=>(b.r.right-b.r.left)-(a.r.right-a.r.left)).slice(0,20).map(x=>({...desc(x.el),ancestors:chain(x.el.parentElement)}));
-                return {target,innerWidth,docScrollWidth:document.documentElement.scrollWidth,bodyScrollWidth:document.body?.scrollWidth,scrollX,btn:desc(btn),btnChain:chain(btn),hit:desc(hit),hitChain:chain(hit),langButtons:[...document.querySelectorAll('button[data-lang]')].map(desc),overflow};
+                const overflow=[...document.querySelectorAll('body *')].map(el=>({el,r:el.getBoundingClientRect()})).filter(x=>x.r.width&&(x.r.right>(window.visualViewport?visualViewport.width:innerWidth)+1||x.r.left<-1)).sort((a,b)=>(b.r.right-b.r.left)-(a.r.right-a.r.left)).slice(0,20).map(x=>({...desc(x.el),ancestors:chain(x.el.parentElement)}));
+                return {target,innerWidth,vv:window.visualViewport?{w:visualViewport.width,h:visualViewport.height,scale:visualViewport.scale}:null,docScrollWidth:document.documentElement.scrollWidth,bodyScrollWidth:document.body?.scrollWidth,scrollX,btn:desc(btn),btnChain:chain(btn),hit:desc(hit),hitChain:chain(hit),langButtons:[...document.querySelectorAll('button[data-lang]')].map(desc),overflow};
               },lang);
               console.log('DIAG',width,label,JSON.stringify(diag));
               try{ await page.getByRole('button',{name:lang,exact:true}).first().click({timeout:3000}); }
