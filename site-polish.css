@@ -29,3 +29,17 @@ a[href$=".pdf"]{border-color:var(--ttx-accent,var(--accent,currentColor))!import
 /* Icon-only marks: smaller box so visual weight matches wordmarks */
 .sc-wall>span[data-brand=control4]>img,.sc-wall>span[data-brand=schneiderelectric]>img,.sc-wall>span[data-brand=extron]>img,.sc-certs>span[data-brand=control4]>img,.sc-certs>span[data-brand=schneiderelectric]>img,.sc-certs>span[data-brand=extron]>img,.sc-wall>span[data-brand=shure]>img,.sc-wall>span[data-brand=suprema]>img,.sc-wall>span[data-brand=wyrestorm]>img,.sc-wall>span[data-brand=arthurholm]>img{width:58%!important;max-width:58%!important}
 @media(max-width:700px){.sc-wall,.sc-certs{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}.sc-wall>span,.sc-certs>span{aspect-ratio:1/1!important;padding:8px 6px 6px!important;gap:5px!important}.sc-wall>span>img,.sc-certs>span>img{width:80%!important;height:auto!important;max-width:80%!important;max-height:64%!important}.sc-wall .brand-name,.sc-certs .brand-name{font-size:10.5px!important;min-height:26px!important}}
+
+/* Issue #10 mobile language/layout root-cause fix (draft):
+   1) Long translated hero words (e.g. RU) overflowed the H1 box
+      (scrollWidth 399px in a 335px box at 375px), expanding the mobile
+      layout viewport; the bottom-fixed language switcher then sat below
+      the visual viewport and could not be tapped.
+   2) .lang-corner kept margin-left:40px from design-system.css while
+      polish.js centers it with left:50%/translateX(-50%), shifting it
+      off-center. Reset the margin and pin it inside the visual viewport. */
+@media(max-width:700px){
+  h1,h2,h3{overflow-wrap:break-word!important;word-break:break-word!important;hyphens:auto!important;max-width:100%!important}
+  .hero h1{font-size:clamp(28px,8.5vw,40px)!important;line-height:1.15!important}
+  .lang-corner,.lang-circles{margin-left:0!important;margin-right:0!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:max(12px,env(safe-area-inset-bottom))!important;top:auto!important;max-width:calc(100vw - 24px)!important}
+}
