@@ -120,3 +120,5 @@ window.addEventListener('load',apply);
 (function(){function f(){var el=document.querySelector('.dest-logo-ips');if(!el)return;var imgs=el.querySelectorAll('img');for(var i=imgs.length-1;i>=1;i--)imgs[i].remove();}f();setInterval(f,500);})();
 
 (function(){function f(){var imgs=document.querySelectorAll('img[alt="IPS logo"]');for(var i=imgs.length-1;i>=1;i--)imgs[i].remove();}f();setInterval(f,400);})();
+
+(function(){function f(){var el=document.querySelector('.dest-logo-ips');if(!el)return;el.style.setProperty('position','static','important');el.style.setProperty('float','none','important');var img=el.querySelector('img');if(img){img.style.setProperty('position','static','important');img.style.setProperty('float','none','important');}}f();setInterval(f,400);})();
