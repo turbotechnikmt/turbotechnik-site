@@ -1,0 +1,20 @@
+name: fix-destination-logos6
+on:
+  push:
+    paths: ['.github/workflows/fix-destination-logos6.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -c "import pathlib; p=pathlib.Path('index.html'); s=p.read_text(); s=s.replace('transform:scale(1.45)!important','transform:scale(1.25)!important'); p.write_text(s)"
+      - run: |
+          git config user.name 'Kai'
+          git config user.email 'kai@turbotechnikmt.com'
+          rm .github/workflows/fix-destination-logos6.yml
+          git add index.html .github/workflows/fix-destination-logos6.yml
+          git commit -m 'fix(destination): uncrop Smart Cloud station logo'
+          git push
