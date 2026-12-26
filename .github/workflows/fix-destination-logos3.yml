@@ -1,0 +1,29 @@
+name: fix-destination-logos3
+on:
+  push:
+    paths: ['.github/workflows/fix-destination-logos3.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('index.html'); s=p.read_text()
+          css='<style id="station-logo-override">body .dest .station-logo{display:block!important;height:76px!important;margin:0 0 14px!important;overflow:hidden!important;background:transparent!important}body .dest .station-logo img{display:block!important;height:76px!important;width:auto!important;max-width:250px!important;object-fit:contain!important;object-position:left center!important;filter:none!important;background:transparent!important}body .dest .station-logo-ips img{transform:scale(2.7)!important;transform-origin:left center!important}body .dest .station-logo-smart img{transform:scale(2)!important;transform-origin:left center!important}body .dest .station-logo-turbo img{height:68px!important}@media(max-width:640px){body .dest .station-logo{height:68px!important}body .dest .station-logo img{height:68px!important;max-width:220px!important}}</style>'
+          if 'station-logo-override' not in s:
+              assert '</head>' in s
+              s=s.replace('</head>',css+'</head>',1)
+          assert 'station-logo-override' in s
+          p.write_text(s)
+          PY
+      - run: |
+          git config user.name 'Kai'
+          git config user.email 'kai@turbotechnikmt.com'
+          rm .github/workflows/fix-destination-logos3.yml
+          git add index.html .github/workflows/fix-destination-logos3.yml
+          git commit -m 'fix(destination): override station logo sizing so approved logos are legible on dark cards'
+          git push
