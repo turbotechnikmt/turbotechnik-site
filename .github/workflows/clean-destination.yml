@@ -1,0 +1,37 @@
+name: clean-destination
+on:
+  push:
+    paths: ['.github/workflows/clean-destination.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Clean redo destination section
+        run: |
+          python3 - <<'PY'
+          import re,pathlib,os
+          h=pathlib.Path('index.html');s=h.read_text()
+          s=re.sub(r'<script>(?:(?!</script>).)*(?:dest-logo|ips-crop|IPS logo)(?:(?!</script>).)*</script>','',s,flags=re.S)
+          s=re.sub(r'<span class="station-logo[^>]*>.*?</span>','',s,flags=re.S)
+          css='<style id="station-logo-css">.station-logo{display:block;height:56px;margin:0 0 12px}.station-logo img{display:block;height:100%;width:auto;max-width:240px;object-fit:contain;object-position:left center;background:transparent}.station-logo.ips{height:64px}.side .dest{display:block}</style>'
+          if 'station-logo-css' not in s:
+              s=s.replace('</head>',css+'</head>',1)
+          logos={'ips':'<span class="station-logo ips"><img src="assets/IPS_Connected_Platform_Dark.svg" alt="IPS"></span>','smartcloud':'<span class="station-logo"><img src="smartcloud-logo-darkbg-transparent.webp" alt="Smart Cloud"></span>','turbotechnik':'<span class="station-logo"><img src="assets/TurboTechnik_Luxury_Transparent.png" alt="TurboTechnik Marine Trading"></span>'}
+          for k,v in logos.items():
+              s=re.sub(r'(<a class="dest '+k+r'"[^>]*>)',r'\1'+v,s,count=1)
+          h.write_text(s)
+          p=pathlib.Path('polish.js');t=p.read_text()
+          t=t.split('/*DESTINATION-A-V1')[0]
+          t=t.replace('function addLogos() {','function addLogos() { return; /* clean redo: station logos are in index.html */')
+          p.write_text(t)
+          os.remove('.github/workflows/clean-destination.yml')
+          print('station-logo count',s.count('station-logo'))
+          PY
+          git config user.name turbotechnikmt
+          git config user.email turbotechnikmt@users.noreply.github.com
+          git add -A
+          git commit -m 'fix(destination): clean redo V1 station logos in HTML, remove legacy injectors'
+          git push
