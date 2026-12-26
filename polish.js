@@ -30,7 +30,7 @@
     smartcloud: '<img src="smartcloud-logo-darkbg-transparent.webp" alt="Smart Cloud">',
     turbotechnik: '<img src="assets/TurboTechnik_Luxury_Transparent.png" alt="TurboTechnik Marine Trading">'
   };
-  function addLogos() {
+  function addLogos() { return; /* clean redo: station logos are in index.html */
     document.querySelectorAll('a.dest').forEach(function (card) {
       if (card.querySelector('.dest-logo')) return;
       var href = card.getAttribute('href') || '';
@@ -106,23 +106,3 @@ document.addEventListener('click',function(e){var t=(e.target.textContent||'').t
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.addEventListener('load',apply);
 })();
-/*DESTINATION-A-V1 Mohamed 2026-12-26 restore V1 dark panel, IPS Concept B first*/
-(function(){function fix(){document.querySelectorAll('.dest-logo').forEach(function(el){var ips=el.classList.contains('dest-logo-ips');var row=el.closest('a');if(row){row.style.setProperty('background','rgba(255,255,255,.04)','important');row.style.setProperty('border-left','4px solid '+(ips?'#8b5cf6':el.classList.contains('dest-logo-smartcloud')?'#38bdf8':'#f59e0b'),'important');}el.style.setProperty('float','none','important');el.style.setProperty('width','100%','important');el.style.setProperty('height','64px','important');el.style.setProperty('background','transparent','important');el.style.setProperty('border','0','important');el.style.setProperty('box-shadow','none','important');el.style.setProperty('display','flex','important');el.style.setProperty('align-items','center','important');el.style.setProperty('justify-content','flex-start','important');el.style.setProperty('margin','0 0 8px','important');el.style.setProperty('padding','0','important');var img=el.querySelector('img');if(!img)return;if(ips&&img.src.indexOf('IPS_Connected_Platform_Dark')<0)img.src='assets/IPS_Connected_Platform_Dark.svg?v=20261226';img.style.setProperty('width','auto','important');img.style.setProperty('height','auto','important');img.style.setProperty('object-fit','contain','important');img.style.setProperty('background','transparent','important');img.style.setProperty('max-height',ips?'60px':'52px','important');img.style.setProperty('max-width',ips?'260px':'180px','important');});}fix();document.addEventListener('DOMContentLoaded',fix);[100,500,1500,3000].forEach(function(t){setTimeout(fix,t)});})();
-
-(function(){function f(){document.querySelectorAll('.dest-logo').forEach(function(el){var ips=el.classList.contains('dest-logo-ips');el.style.setProperty('justify-content','flex-start','important');var img=el.querySelector('img');if(!img)return;if(ips)img.src='assets/IPS_Connected_Platform_Dark.svg?v=20261226b';img.style.setProperty('display','block','important');img.style.setProperty('opacity','1','important');img.style.setProperty('visibility','visible','important');img.style.setProperty('margin','0','important');img.style.setProperty('width',ips?'240px':'auto','important');img.style.setProperty('height',ips?'60px':'52px','important');img.style.setProperty('max-width',ips?'240px':'180px','important');img.style.setProperty('max-height',ips?'60px':'52px','important');});}f();document.addEventListener('DOMContentLoaded',f);[100,500,1500,3000].forEach(function(t){setTimeout(f,t)});})();
-
-(function(){function f(){var el=document.querySelector('.dest-logo-ips');if(!el)return;el.style.cssText='display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;height:64px!important;background:transparent!important;border:0!important;box-shadow:none!important;margin:0 0 8px!important;padding:0!important;float:none!important;opacity:1!important;visibility:visible!important';var img=el.querySelector('img');if(!img){img=document.createElement('img');el.appendChild(img);}img.alt='IPS';img.src='assets/IPS_Connected_Platform_Dark.svg?v=20261226e';img.style.cssText='display:block!important;width:240px!important;height:60px!important;max-width:240px!important;max-height:60px!important;object-fit:contain!important;object-position:left center!important;background:transparent!important;opacity:1!important;visibility:visible!important;filter:none!important;transform:none!important;clip-path:none!important;position:static!important;margin:0!important';}f();var n=0;var t=setInterval(function(){f();if(++n>=20)clearInterval(t);},300);})();
-
-(function(){function f(){var el=document.querySelector('.dest-logo-ips');if(!el)return;el.style.setProperty('background-image','url(assets/IPS_Connected_Platform_Dark.svg?v=20261226f)','important');el.style.setProperty('background-repeat','no-repeat','important');el.style.setProperty('background-position','left center','important');el.style.setProperty('background-size','contain','important');el.style.setProperty('height','64px','important');el.style.setProperty('width','240px','important');el.style.setProperty('display','block','important');}f();var n=0;var t=setInterval(function(){f();if(++n>=20)clearInterval(t);},300);})();
-
-(function(){function f(){var el=document.querySelector('.dest-logo-ips');if(!el)return;el.style.setProperty('background-image','none','important');var imgs=el.querySelectorAll('img');imgs.forEach(function(img,i){img.style.setProperty('display',i===0?'block':'none','important');});}f();var n=0;var t=setInterval(function(){f();if(++n>=30)clearInterval(t);},300);})();
-
-(function(){function f(){var el=document.querySelector('.dest-logo-ips');if(!el)return;var imgs=el.querySelectorAll('img');for(var i=imgs.length-1;i>=1;i--)imgs[i].remove();}f();setInterval(f,500);})();
-
-(function(){function f(){var imgs=document.querySelectorAll('img[alt="IPS logo"]');for(var i=imgs.length-1;i>=1;i--)imgs[i].remove();}f();setInterval(f,400);})();
-
-(function(){function f(){var el=document.querySelector('.dest-logo-ips');if(!el)return;el.style.setProperty('position','static','important');el.style.setProperty('float','none','important');var img=el.querySelector('img');if(img){img.style.setProperty('position','static','important');img.style.setProperty('float','none','important');}}f();setInterval(f,400);})();
-
-(function(){function f(){var el=document.querySelector('.dest-logo-ips');if(!el)return;var row=el.closest('a');if(row)row.style.setProperty('padding-top','84px','important');}f();setInterval(f,400);})();
-
-(function(){function f(){document.querySelectorAll('img[alt="IPS logo"]').forEach(function(img){img.remove();});}f();setInterval(f,400);})();
