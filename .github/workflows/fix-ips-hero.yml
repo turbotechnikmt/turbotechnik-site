@@ -1,0 +1,37 @@
+name: fix-ips-hero-logo
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/fix-ips-hero.yml']
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply IPS hero logo fix
+        run: |
+          python3 - <<'PY'
+          import urllib.request, pathlib, os
+          url='https://raw.githubusercontent.com/turbotechnikmt/ips-egy-site/main/assets/IPS_Connected_Platform_Dark.svg'
+          svg=urllib.request.urlopen(url).read().decode('utf-8')
+          assert svg.count('<path')==34, svg.count('<path')
+          old='<g fill="#FFFFFF" aria-label="IPS wordmark">'
+          assert old in svg
+          svg=svg.replace(old,'<g fill="#0A1F44" aria-label="IPS wordmark">')
+          svg=svg.replace('Dark','Light')
+          pathlib.Path('assets/IPS_Connected_Platform_Light.svg').write_text(svg)
+          p=pathlib.Path('polish.js'); s=p.read_text()
+          s=s.replace('assets/ips-logo.svg','assets/IPS_Connected_Platform_Light.svg')
+          if 'IPS-HERO-LOGO-FIX' not in s:
+              s+='''\n/*IPS-HERO-LOGO-FIX Mohamed 2026-12-26: IPS first/prominent, SmartCloud+TurboTechnik two steps smaller*/\n(function(){function fix(){document.querySelectorAll('.dest-logo').forEach(function(el){var ips=el.classList.contains('dest-logo-ips');el.style.setProperty('float','none','important');el.style.setProperty('width','100%','important');el.style.setProperty('height','66px','important');el.style.setProperty('background','transparent','important');el.style.setProperty('border','0','important');el.style.setProperty('box-shadow','none','important');el.style.setProperty('display','flex','important');el.style.setProperty('align-items','center','important');el.style.setProperty('justify-content','flex-start','important');el.style.setProperty('margin','0 0 10px','important');el.style.setProperty('padding','0','important');var img=el.querySelector('img');if(!img)return;if(ips&&img.src.indexOf('IPS_Connected_Platform_Light')<0)img.src='assets/IPS_Connected_Platform_Light.svg?v=20261226';img.style.setProperty('width','auto','important');img.style.setProperty('height','auto','important');img.style.setProperty('object-fit','contain','important');img.style.setProperty('background','transparent','important');img.style.setProperty('max-height',ips?'62px':'42px','important');img.style.setProperty('max-width',ips?'300px':'200px','important');});}fix();document.addEventListener('DOMContentLoaded',fix);[100,500,1500,3000].forEach(function(t){setTimeout(fix,t)});})();\n'''
+          p.write_text(s)
+          os.remove('.github/workflows/fix-ips-hero.yml')
+          print('done')
+          PY
+          git config user.name 'turbotechnikmt'
+          git config user.email 'turbotechnikmt@users.noreply.github.com'
+          git add -A
+          git commit -m 'fix(hero): show approved IPS Concept B logo first/prominently, shrink SmartCloud and TurboTechnik logos'
+          git push
