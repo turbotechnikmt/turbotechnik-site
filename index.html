@@ -66,7 +66,7 @@
 <footer class="site"><div class="wrap"><p>&copy; Smart Cloud · TurboTechnik · IPS</p><p class="small">IPS operates only in Egypt under this name; the group operates in other countries as Smart Cloud and TurboTechnik.</p></div></footer>
 <script src="nav.js"></script>
 <script>document.getElementById('apply').addEventListener('submit',function(e){e.preventDefault();var co=document.getElementById('co').value,nm=document.getElementById('nm').value,role=document.getElementById('role').value,msg=document.getElementById('msg').value;location.href='mailto:'+co+'?subject='+encodeURIComponent('Careers introduction - '+nm)+'&body='+encodeURIComponent('Name: '+nm+'\nArea of interest: '+role+'\n\n'+msg+'\n\nPlease attach your CV.');});</script>
-</body></html>
+<style>body .dest-logo-turbo,body .dest-logo-turbotechnik{background:transparent!important;background-color:transparent!important;box-shadow:none!important}body .dest-logo-turbo img,body .dest-logo-turbotechnik img{mix-blend-mode:normal!important;background:transparent!important}</style></body></html>
 <script src="polish.js?v=24"></script><script src="i18n.js"></script>
 <script src="careers-endpoint.js" defer></script>
 <script src="careers-endpoint.js?v=5"></script>
@@ -136,8 +136,8 @@ body .brand-logo-btn span,body .marine-btn span{color:#102a43!important;opacity:
  function station(cls,src,extra){var box=document.querySelector('.'+cls);if(!box)return;var img=box.tagName==='IMG'?box:box.querySelector('img');if(!img){img=document.createElement('img');box.appendChild(img);}img.src=src;img.alt=cls.replace('dest-logo-','')+' logo';img.className=(img.className+' '+extra).trim();img.removeAttribute('style');}
  var ips=document.querySelector('.dest-logo-ips');if(ips)ips.innerHTML='<div class="ips-crop" role="img" aria-label="IPS logo"></div>';
  station('dest-logo-smartcloud','smartcloud-logo-darkbg-transparent.webp','smart-crop');
- station('dest-logo-turbo','assets/turbotechnik-logo-profile.png','turbo-blend');
- station('dest-logo-turbotechnik','assets/turbotechnik-logo-profile.png','turbo-blend');
+ station('dest-logo-turbo','assets/TurboTechnik_Luxury_Transparent.png','');
+ station('dest-logo-turbotechnik','assets/TurboTechnik_Luxury_Transparent.png','');
  var partners={Voith:'https://upload.wikimedia.org/wikipedia/commons/f/f5/Voith_logo.svg',Furuno:'https://upload.wikimedia.org/wikipedia/commons/4/4a/Furuno_company_logo.svg'};
  document.querySelectorAll('.marine-btn').forEach(function(a){var name=(a.textContent||'').trim();Object.keys(partners).forEach(function(k){if(name.indexOf(k)>-1&&!a.querySelector('img')){var i=document.createElement('img');i.src=partners[k];i.alt=k+' logo';i.loading='lazy';i.className='partner-light';a.prepend(i);}});a.querySelectorAll('img').forEach(function(i){i.addEventListener('error',function(){i.remove();});});});
 })();
