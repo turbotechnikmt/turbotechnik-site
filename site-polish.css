@@ -43,3 +43,11 @@ a[href$=".pdf"]{border-color:var(--ttx-accent,var(--accent,currentColor))!import
   .hero h1{font-size:clamp(28px,8.5vw,40px)!important;line-height:1.15!important}
   .lang-corner,.lang-circles{margin-left:0!important;margin-right:0!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:max(12px,env(safe-area-inset-bottom))!important;top:auto!important;max-width:calc(100vw - 24px)!important}
 }
+/* AR/RTL at 375px: header flex squeezed .brand to width 0 (scrollWidth 241)
+   and .wrap reached 380px. Let the brand shrink inside the viewport. */
+@media(max-width:700px){
+  header.site .wrap{width:100%!important;max-width:100vw!important;box-sizing:border-box!important}
+  header.site .brand{min-width:0!important;flex:1 1 auto!important;overflow:hidden!important}
+  header.site .brand>*{min-width:0!important}
+  header.site .brand img{max-width:100%!important}
+}
