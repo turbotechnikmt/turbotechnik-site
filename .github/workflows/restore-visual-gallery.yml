@@ -1,0 +1,39 @@
+name: Restore visual gallery without internal labels
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          python3 - <<'PY'
+          import subprocess, pathlib, re, html
+          pages={'smartcloud.html':'Smart spaces, beautifully controlled','turbotechnik.html':'Marine supply in focus'}
+          for name,heading in pages.items():
+              old=subprocess.check_output(['git','show',f'HEAD~2:{name}'],text=True)
+              m=re.search(r'<section[^>]*approved-assets[^>]*>(.*?)</section>',old,re.S|re.I)
+              if not m: print(name,'no old section'); continue
+              imgs=re.findall(r'<img[^>]+>',m.group(1))
+              figs=[]
+              for img in imgs:
+                  alt=re.search(r'alt="([^"]*)"',img)
+                  cap=html.escape(alt.group(1)) if alt else ''
+                  figs.append(f'<figure>{img}<figcaption>{cap}</figcaption></figure>')
+              gallery='<section class="visual-gallery" aria-label="'+heading+'"><h2>'+heading+'</h2><div class="visual-gallery-grid">'+''.join(figs)+'</div></section>'
+              css='<style>.visual-gallery{padding:64px 6vw}.visual-gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}.visual-gallery figure{margin:0}.visual-gallery img{width:100%;height:220px;object-fit:cover;border-radius:16px;display:block}.visual-gallery figcaption{padding:10px 4px;font-size:14px;opacity:.85}</style>'
+              p=pathlib.Path(name); s=p.read_text()
+              if 'visual-gallery' not in s:
+                  s=s.replace('</head>',css+'</head>',1)
+                  s=s.replace('<footer',gallery+'<footer',1) if '<footer' in s else s.replace('</body>',gallery+'</body>',1)
+                  p.write_text(s); print(name,'gallery restored',len(figs),'images')
+          PY
+          rm .github/workflows/restore-visual-gallery.yml
+          grep -RIn "Approved visual assets" --include='*.html' . && exit 1 || echo CLEAN
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git status --short && git commit -m "Use visual assets as visitor gallery, no internal labels" && git push
