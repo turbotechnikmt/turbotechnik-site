@@ -3,7 +3,7 @@
   if (window.__ttPolishLoaded) return;
   window.__ttPolishLoaded = true;
   var css =
-    '.lang-circles,.lang-corner,.lang-bar,div[data-no-i18n]{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:16px!important;transform:translateX(-50%)!important;z-index:120!important}' +
+    '.lang-circles{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:16px!important;transform:translateX(-50%)!important;z-index:120!important}' +
     '.lang-circles button{width:38px!important;height:38px!important;font-size:11px!important}' +
     '.lang-circles button:hover{transform:translateY(-1px)}' +
     '.lang-circles button.lc-active{background:#25c2f2!important;color:#041e33!important}' +
@@ -27,7 +27,7 @@
   /* IPS: owner-original PNG from ips-egy-profile PR #7 (dark-compact, white lettering for the dark badge). TurboTechnik: approved transparent original (Luxury, for dark badge, no box) from ips-egy-profile PR #7; Primary transparent also in assets/. Neither is redrawn, stretched or cropped. */
   var LOGOS = {
     ips: '<img src="assets/ips-lockup-dark-compact.png" alt="IPS">',
-    smartcloud: '<img src="smartcloud-logo-darkbg-transparent.webp" alt="Smart Cloud">',
+    smartcloud: '<img src="assets/logos/smart-cloud-owner-dark-pale-wordmark-transparent.svg" alt="Smart Cloud">',
     turbotechnik: '<img src="assets/TurboTechnik_Luxury_Transparent.png" alt="TurboTechnik Marine Trading">'
   };
   function addLogos() { return; /* clean redo: station logos are in index.html */
@@ -73,8 +73,16 @@
         el.style.setProperty('transform', 'translateX(-50%)', 'important');
       }
     }
-    document.querySelectorAll('.lang-circles,.lang-corner,.lang-bar,div[data-no-i18n]').forEach(function (el) { placeLang(el, '16px'); });
-    document.querySelectorAll('.lang-switch,.lang-circles-variants').forEach(function (el) { placeLang(el, '64px'); });
+    /* Target ONLY the actual switcher: the element that directly contains
+       the data-lang buttons created by i18n.js. Never arbitrary
+       div[data-no-i18n] (G02 copy also carries data-no-i18n), and never
+       reparent repeatedly: placeLang moves it only when its previous
+       sibling is not already the header. One switcher row only. */
+    var seen = [];
+    document.querySelectorAll('button[data-lang]').forEach(function (b) {
+      var el = b.parentElement;
+      if (el && seen.indexOf(el) === -1) { seen.push(el); placeLang(el, '16px'); }
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
   else fix();

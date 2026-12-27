@@ -43,7 +43,7 @@ a[href$=".pdf"]{border-color:var(--ttx-accent,var(--accent,currentColor))!import
   .hero h1{font-size:clamp(28px,8.5vw,40px)!important;line-height:1.15!important}
   /* Language controls: reserved in-flow row under the header (polish.js
      moves the element there on mobile). Never fixed over hero/CTA text. */
-  .lang-corner,.lang-circles,.lang-bar,div[data-no-i18n].lang-mobile-row{position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;margin:0!important;max-width:100%!important}
+  .lang-mobile-row{position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;margin:0!important;max-width:100%!important}
 }
 /* AR/RTL at 375px: header flex squeezed .brand to width 0 (scrollWidth 241)
    and .wrap reached 380px. Let the brand shrink inside the viewport. */
