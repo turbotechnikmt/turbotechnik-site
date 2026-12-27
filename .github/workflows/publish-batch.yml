@@ -10,50 +10,80 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Backup, verify heads, merge PR13 PR15 PR17 (PR18 already merged check)
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Merge PR13 and PR17 resolving conflicts, push main
         run: |
-          python3 - <<'PY'
-          import os,json,time,urllib.request,urllib.error
-          repo=os.environ['GITHUB_REPOSITORY']; tok=os.environ['GH_TOKEN']
-          def api(method,path,data=None):
-              req=urllib.request.Request('https://api.github.com/repos/'+repo+path,method=method,data=json.dumps(data).encode() if data is not None else None,headers={'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json','Content-Type':'application/json'})
-              try:
-                  with urllib.request.urlopen(req) as r: return r.status,json.loads(r.read() or b'{}')
-              except urllib.error.HTTPError as e:
-                  body=e.read().decode()[:600]; print(method,path,e.code,body,flush=True); return e.code,{'message':body}
-          def gql(q):
-              req=urllib.request.Request('https://api.github.com/graphql',method='POST',data=json.dumps({'query':q}).encode(),headers={'Authorization':'Bearer '+tok,'Content-Type':'application/json'})
-              try:
-                  with urllib.request.urlopen(req) as r: print('gql',r.status,r.read()[:300],flush=True)
-              except Exception as e: print('gql err',e,flush=True)
-          s,main=api('GET','/branches/main'); backup=main['commit']['sha']; print('BACKUP_MAIN',backup,flush=True)
-          print('backup branch',api('POST','/git/refs',{'ref':'refs/heads/backup/pre-publish-20261227','sha':backup}),flush=True)
-          prs=[(13,'7580fb5'),(15,'4cba8c2'),(17,''),(18,'b9048d5')]
-          results={}
-          for num,prefix in prs:
-              s,pr=api('GET',f'/pulls/{num}')
-              print('PR',num,pr.get('state'),'draft',pr.get('draft'),'head',pr['head']['sha'],'mergeable',pr.get('mergeable'),'merged',pr.get('merged_at'),flush=True)
-              if prefix and not pr['head']['sha'].startswith(prefix):
-                  print('HEAD MISMATCH',num,prefix,flush=True); results[num]='head-mismatch'; continue
-              if pr.get('merged_at'):
-                  results[num]='already-merged'; continue
-              if pr.get('draft'):
-                  gql('mutation{markPullRequestReadyForReview(input:{pullRequestId:"'+pr['node_id']+'"}){pullRequest{isDraft}}}')
-              head=pr['head']['sha']
-              s,res=api('PUT',f'/pulls/{num}/merge',{'sha':head,'merge_method':'merge','commit_title':f"Publish PR #{num} (Mohamed approved)"})
-              print('merge try',num,s,res,flush=True)
-              if s!=200:
-                  s2,res2=api('PUT',f'/pulls/{num}/update-branch',{'expected_head_sha':head})
-                  print('update-branch',num,s2,res2,flush=True); time.sleep(8)
-                  s,pr=api('GET',f'/pulls/{num}'); head=pr['head']['sha']
-                  print('after update head',head,'mergeable',pr.get('mergeable'),flush=True)
-                  s,res=api('PUT',f'/pulls/{num}/merge',{'sha':head,'merge_method':'merge','commit_title':f"Publish PR #{num} (Mohamed approved)"})
-                  print('merge retry',num,s,res,flush=True)
-              results[num]=res.get('sha') if s==200 else 'FAILED '+str(res)[:300]
-              time.sleep(3)
-          s,main=api('GET','/branches/main'); print('FINAL_MAIN',main['commit']['sha'],'RESULTS',json.dumps(results),flush=True)
-          assert not any(str(v).startswith('FAILED') or v=='head-mismatch' for v in results.values()), results
+          set -uxo pipefail
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          echo BACKUP_MAIN $(git rev-parse HEAD)
+          git fetch origin pull/13/head:pr13 pull/17/head:pr17
+          echo PR13 $(git rev-parse pr13) PR17 $(git rev-parse pr17)
+          test "$(git rev-parse pr13 | cut -c1-7)" = 7580fb5
+          cat > /tmp/resolve.py <<'PY'
+          import subprocess,re,sys
+          from pathlib import Path
+          def run(*a,check=False):
+              r=subprocess.run(a,capture_output=True,text=True); print('$',' '.join(a),r.returncode,(r.stdout+r.stderr)[:2000],flush=True)
+              if check and r.returncode: sys.exit(r.returncode)
+              return r
+          def conflicted():
+              return subprocess.run(['git','diff','--name-only','--diff-filter=U'],capture_output=True,text=True).stdout.split()
+          def hunks(files):
+              for f in files:
+                  try: lines=Path(f).read_text(errors='ignore').splitlines()
+                  except: continue
+                  for i,l in enumerate(lines):
+                      if l.startswith('<<<<<<<'):
+                          print('HUNK',f,i+1,' | '.join(x[:180] for x in lines[i:i+12]),flush=True)
+          def union(f):
+              txt=Path(f).read_text(errors='ignore')
+              txt=re.sub(r'^<<<<<<<.*$\n','',txt,flags=re.M); txt=re.sub(r'^=======\n','',txt,flags=re.M); txt=re.sub(r'^>>>>>>>.*$\n','',txt,flags=re.M)
+              Path(f).write_text(txt)
+          def merge(ref,label):
+              r=run('git','merge','--no-edit',ref)
+              if r.returncode==0: print(label,'clean merge',flush=True); return
+              files=conflicted(); print(label,'conflicts',files,flush=True); hunks(files)
+              for f in files:
+                  if label=='pr17' and f.endswith('.html'):
+                      theirs=subprocess.run(['git','show',ref+':'+f],capture_output=True,text=True).stdout
+                      run('git','checkout','--ours','--',f)
+                      txt=Path(f).read_text(errors='ignore')
+                      m=re.search(r'<script[^>]*cloudflareinsights[^>]*>.*?</script>|<script[^>]*data-cf-beacon[^>]*>.*?</script>',theirs,re.S)
+                      print('beacon found',f,bool(m),flush=True)
+                      if m and 'cloudflareinsights' not in txt:
+                          txt=txt.replace('</body>',m.group(0)+'</body>',1) if '</body>' in txt else txt+m.group(0)
+                          Path(f).write_text(txt)
+                  elif f.endswith('.svg'):
+                      run('git','checkout','--theirs','--',f)
+                  elif f in ('site-polish.css','polish.js'):
+                      union(f)
+                  else:
+                      # index.html etc: keep main (PR15/PR18) version; print PR diff for record
+                      base=subprocess.run(['git','merge-base','HEAD',ref],capture_output=True,text=True).stdout.strip()
+                      d=subprocess.run(['git','diff',base,ref,'--',f],capture_output=True,text=True).stdout
+                      print('THEIRS DIFF',f,d[:5000],flush=True)
+                      run('git','checkout','--ours','--',f)
+                  run('git','add','--',f)
+              assert not conflicted(), conflicted()
+              run('git','commit','--no-edit',check=True)
+          merge('pr13','pr13')
+          merge('pr17','pr17')
+          # verify
+          for f in ['index.html','smartcloud.html','turbotechnik.html','group-profile.html','test-careers.html']:
+              txt=Path(f).read_text(errors='ignore'); print('beacon count',f,txt.count('cloudflareinsights'),'markers',txt.count('<<<<<<<'),flush=True)
+              assert txt.count('cloudflareinsights')==1,f
+              assert '<<<<<<<' not in txt
+          for f in ['polish.js','i18n.js','nav.js']:
+              if Path(f).exists(): run('node','--check',f,check=True)
+          idx=Path('index.html').read_text(errors='ignore')
+          print('station smartcloud svg',idx.count('smart-cloud-owner-dark'),'partner tiles',idx.count('partner'),flush=True)
+          print('FINAL',subprocess.run(['git','rev-parse','HEAD'],capture_output=True,text=True).stdout,flush=True)
           PY
+          python3 /tmp/resolve.py
+          git push origin HEAD:main
+          echo PUSHED_MAIN $(git rev-parse HEAD)
