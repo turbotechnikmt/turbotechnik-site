@@ -23,20 +23,20 @@ candidates were NOT used. Axis is first in the group AV row.
 | # | Slot | Current source | Contrast issue | Status |
 |---|------|---------------|----------------|--------|
 |1|Axis|**approved exact `assets/partners/axis.svg` (new, first)**|black/red/yellow, light-bg only per register|INTEGRATED|
-|2|KNX|cdn.simpleicons.org/knx → favicon|icon-only substitute|Awaiting approved; wrong candidate excluded|
-|3|Crestron|cdn.simpleicons.org/crestron → favicon|icon-only substitute|Awaiting approved; wrong candidate excluded|
-|4|Lutron|cdn.simpleicons.org/lutron → favicon|icon-only|Awaiting approved|
-|5|Control4|cdn.simpleicons.org/control4 → favicon|icon-only|Awaiting approved; wrong candidate excluded|
-|6|Hikvision|cdn.simpleicons.org/hikvision → favicon|icon-only|Awaiting approved|
-|7|Dahua|cdn.simpleicons.org/dahua → favicon|icon-only|Awaiting approved|
-|8|Bosch|cdn.simpleicons.org/bosch → favicon|dark mark|Awaiting approved|
-|9|Honeywell|cdn.simpleicons.org/honeywell → favicon|icon-only|Awaiting approved|
-|10|Cisco|cdn.simpleicons.org/cisco → favicon|icon-only|Awaiting approved|
-|11|Aruba|cdn.simpleicons.org/aruba → favicon|icon-only|Awaiting approved|
-|12|Legrand|cdn.simpleicons.org/legrand → favicon|icon-only|Awaiting approved; wrong candidate excluded|
-|13|Schneider Electric|cdn.simpleicons.org/schneiderelectric → favicon|icon-only|Awaiting approved|
-|14|ABB|cdn.simpleicons.org/abb → favicon|icon-only|Awaiting approved|
-|15|Siemens|cdn.simpleicons.org/siemens → favicon|icon-only|Awaiting approved|
+|2|KNX|brand-name-only (converter removed)|Awaiting approved; wrong candidate excluded|
+|3|Crestron|brand-name-only (converter removed)|icon-only substitute|Awaiting approved; wrong candidate excluded|
+|4|Lutron|brand-name-only (converter removed)|icon-only|Awaiting approved|
+|5|Control4|brand-name-only (converter removed)|icon-only|Awaiting approved; wrong candidate excluded|
+|6|Hikvision|brand-name-only (converter removed)|icon-only|Awaiting approved|
+|7|Dahua|brand-name-only (converter removed)|icon-only|Awaiting approved|
+|8|Bosch|brand-name-only (converter removed)|dark mark|Awaiting approved|
+|9|Honeywell|brand-name-only (converter removed)|icon-only|Awaiting approved|
+|10|Cisco|brand-name-only (converter removed)|icon-only|Awaiting approved|
+|11|Aruba|brand-name-only (converter removed)|icon-only|Awaiting approved|
+|12|Legrand|brand-name-only (converter removed)|icon-only|Awaiting approved; wrong candidate excluded|
+|13|Schneider Electric|brand-name-only (converter removed)|icon-only|Awaiting approved|
+|14|ABB|brand-name-only (converter removed)|icon-only|Awaiting approved|
+|15|Siemens|brand-name-only (converter removed)|icon-only|Awaiting approved|
 
 ### Marine (15) — external/synthetic, dark marks were on transparent navy tiles
 | # | Slot | Current source | Contrast issue | Status |
@@ -50,12 +50,12 @@ candidates were NOT used. Axis is first in the group AV row.
 |22|Volvo Penta|Wikimedia|dark blue on navy|Neutral backing; awaiting|
 |23|Perkins|Wikimedia|dark on navy|Neutral backing; awaiting|
 |24|Wärtsilä|Wikimedia|dark on navy|Neutral backing; awaiting|
-|25|Voith|cdn.simpleicons.org/voith/102a43 (+ invert fallback script)|near-invisible dark / inverted|Invert removed, neutral backing; awaiting approved, wrong candidate excluded|
-|26|Furuno|cdn.simpleicons.org/furuno/102a43 (+ invert fallback)|near-invisible dark / inverted|Invert removed, neutral backing; awaiting|
-|27|MAN B&W|synthetic text SVG (JS-injected)|fabricated wordmark|Awaiting approved; do not treat as master|
-|28|Niigata|synthetic text SVG (JS-injected)|fabricated wordmark|Awaiting approved|
+|25|Voith|brand-name-only (converter removed) (+ invert fallback script)|near-invisible dark / inverted|Invert removed, neutral backing; awaiting approved, wrong candidate excluded|
+|26|Furuno|brand-name-only (converter removed) (+ invert fallback)|near-invisible dark / inverted|Invert removed, neutral backing; awaiting|
+|27|MAN B&W|brand-name-only (synthetic removed)|Awaiting approved; do not treat as master|
+|28|Niigata|brand-name-only (synthetic removed)|Awaiting approved|
 |29|Deutz|Wikimedia thumb PNG (JS-injected)|dark on navy|Neutral backing; awaiting|
-|30|John Deere|cdn.simpleicons.org/johndeere (JS-injected)|icon-only|Awaiting approved|
+|30|John Deere|brand-name-only (converter removed) (JS-injected)|icon-only|Awaiting approved|
 
 ## Company pages
 - `smartcloud.html`: existing slots only, no new brand claims. Integrated exact approved
@@ -75,3 +75,24 @@ candidates were NOT used. Axis is first in the group AV row.
 - Screenshots 375/390/430/desktop: NOT captured — no Chromium/Firefox/Playwright in this
   environment. Dot/QA must screenshot the draft preview at those widths before any release.
 - Phased release: only QA-passed batches; this draft is batch 1 (contrast + 9 exact assets).
+
+## Dot blocker fix (expedited preview batch, head 924598c -> this commit)
+- AV/automation converter removed on index + smartcloud: no Simple Icons, no
+  Google favicon fallback masquerading as a logo. The 14 remaining group AV
+  slots (KNX, Crestron, Lutron, Control4, Hikvision, Dahua, Bosch, Honeywell,
+  Cisco, Aruba, Legrand, Schneider Electric, ABB, Siemens) and unapproved
+  Smart Cloud certification/partner slots now show the clean brand name only
+  (`data-logo-pending="approved-master"`) on the neutral tile. Axis approved
+  exact asset and all 8 Smart Cloud approved exact assets unchanged.
+- Synthetic marine wordmarks removed: MAN B&W and Niigata are clean
+  brand-name-only slots; John Deere remote Simple Icon also replaced by
+  brand-name-only. Deutz keeps existing authentic Wikimedia mark; Voith/Furuno
+  keep authentic Wikimedia marks with the `partner-light` invert class/rule
+  removed (filter:none on neutral backing). All 30 group slots, labels, order
+  and mailto links preserved; no new brand claims, no endorsement implied.
+- `.sc-certs>span` added to the neutral-tile selectors so certification
+  name-only slots match partner tiles.
+- Phased live preview: publish only after Dot GO for this batch; screenshots
+  375/390/430/desktop + computed tile/currentSrc/link-count still required
+  from browser QA (generic executor has no live browser). Rollback = prior
+  head 924598c / main a9228f21. No merge/deploy in this commit.
