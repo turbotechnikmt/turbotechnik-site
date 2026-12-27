@@ -1,72 +1,35 @@
-/* Exit gate: floating Group return, top right, blue (Smart Cloud, TurboTechnik, IPS).
-   Label follows the page language dynamically: EN / AR / RU / ZH. */
-(function () {
-  var LABELS = {
-    en: { label: 'Group', title: 'Back to group home' },
-    ar: { label: 'المجموعة', title: 'العودة إلى صفحة المجموعة' },
-    ru: { label: 'Группа', title: 'На главную страницу группы' },
-    zh: { label: '集团', title: '返回集团首页' }
-  };
-  /* Two curved arrows: blue (top) and grey (bottom). */
-  var ICON =
-    '<svg class="gr-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.4" ' +
-    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
-    '<path d="M20.4 9.2A8.6 8.6 0 0 0 5.4 5.3" stroke="#2f7fb8"/>' +
-    '<path d="M5.1 2.4v3.1h3.1" stroke="#2f7fb8"/>' +
-    '<path d="M3.6 14.8a8.6 8.6 0 0 0 15 3.9" stroke="#8a94a6"/>' +
-    '<path d="M18.9 21.6v-3.1h-3.1" stroke="#8a94a6"/>' +
-    '</svg>';
-
-  function normalize(lang) {
-    lang = String(lang || '').slice(0, 2).toLowerCase();
-    return LABELS[lang] ? lang : null;
-  }
-  function storedLang() {
-    try { return normalize(window.localStorage.getItem('tt-lang')); } catch (e) { return null; }
-  }
-  function pageLang() { return normalize(document.documentElement.lang); }
-
-  function addGroupReturn() {
-    if (!document.body || document.querySelector('.group-return')) return;
-    var style = document.createElement('style');
-    style.textContent =
-      '.group-return{position:fixed;top:88px;right:18px;z-index:1200;display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.96);color:#17375e;border:1px solid rgba(47,127,184,.45);box-shadow:0 8px 24px rgba(16,55,94,.18);font:700 15px/1 Arial,Helvetica,sans-serif;text-decoration:none;backdrop-filter:blur(8px);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}' +
-      '.group-return:hover{transform:translateY(-2px);background:#fff;box-shadow:0 12px 30px rgba(16,55,94,.24)}' +
-      '.group-return:focus-visible{outline:2px solid #2f7fb8;outline-offset:3px}' +
-      '.group-return .gr-icon{width:20px;height:20px;flex:0 0 auto;transition:transform .35s ease}' +
-      '.group-return:hover .gr-icon{transform:rotate(-180deg)}' +
-      '@media(max-width:640px){.group-return{top:76px;right:12px;padding:9px 12px;font-size:14px}}' +
-      '@media(prefers-reduced-motion:reduce){.group-return,.group-return .gr-icon{transition:none}.group-return:hover .gr-icon{transform:none}}' +
-      '.tt-dark .group-return{background:rgba(13,27,42,.94);color:#dbeafe;border-color:rgba(96,165,250,.45)}';
-    document.head.appendChild(style);
-    var a = document.createElement('a');
-    a.className = 'group-return';
-    a.href = 'https://turbotechnikmt.com/';
-    a.innerHTML = ICON + '<span class="gr-label"></span>';
-    document.body.appendChild(a);
-    var label = a.querySelector('.gr-label');
-    function update(lang) {
-      var text = LABELS[normalize(lang) || 'en'];
-      label.textContent = text.label;
-      a.setAttribute('aria-label', text.title);
-      a.title = text.title;
-    }
-    update(storedLang() || pageLang() || 'en');
-    /* React immediately when the language switcher changes <html lang>. */
-    if (window.MutationObserver) {
-      new MutationObserver(function () { update(pageLang() || storedLang() || 'en'); })
-        .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    }
-    document.addEventListener('click', function () {
-      window.setTimeout(function () { update(pageLang() || storedLang() || 'en'); }, 0);
-    });
-    window.addEventListener('storage', function (e) {
-      if (e.key === 'tt-lang') update(e.newValue);
-    });
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', addGroupReturn);
-  } else {
-    addGroupReturn();
-  }
+/* Shared header actions v2: prominent reserved language controls + classic exit Group action with 3 pin dots.
+   Canonical pin palette tokens below are the single source for icon dots; index pins read same tokens via CSS vars. */
+(function(){
+ if(window.__groupHeaderV2)return; window.__groupHeaderV2=true;
+ var L={en:{label:'Group',title:'Back to group home'},ar:{label:'المجموعة',title:'العودة إلى صفحة المجموعة'},ru:{label:'Группа',title:'На главную страницу группы'},zh:{label:'集团',title:'返回集团主页'}};
+ var css=':root{--pin-ips:#8b5cff;--pin-smartcloud:#38bdf8;--pin-turbotechnik:#f5c518}'
+ +'.group-header-actions{display:inline-flex;align-items:center;gap:10px;margin-inline-start:12px;flex:0 0 auto}'
+ +'.group-return{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;background:rgba(8,25,45,.92);color:#fff;border:1px solid rgba(125,211,252,.55);font:700 14px/1 Arial,sans-serif;text-decoration:none;white-space:nowrap}'
+ +'.group-return svg{width:22px;height:22px;flex:0 0 auto} html[dir=rtl] .group-return svg{transform:scaleX(-1)}'
+ +'.group-return:focus-visible,.lang-circles button:focus-visible{outline:2px solid #38d5ea;outline-offset:3px}'
+ +'.group-header-actions .lang-circles,.group-header-actions .lang-bar,.group-header-actions .lang-corner{position:static!important;transform:none!important;display:inline-flex!important;gap:6px!important;margin:0!important;padding:5px!important;background:rgba(3,18,32,.88)!important;border:1px solid rgba(125,211,252,.5)!important;border-radius:999px!important;box-shadow:none!important}'
+ +'.group-header-actions .lang-circles button,.group-header-actions .lang-bar button,.group-header-actions .lang-corner button{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;border-radius:50%!important;font-size:12px!important;font-weight:800!important;line-height:44px!important}'
+ +'@media(max-width:900px){.group-header-actions{order:3;flex:1 1 100%;justify-content:flex-end;padding:8px 0}.sc-nav,.ttx-nav-in,.hbar,header.site .wrap{flex-wrap:wrap!important}}';
+ var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+ function lang(){var h=(document.documentElement.lang||'en').slice(0,2);return L[h]?h:'en';}
+ function isGroupHome(){return /(^|\.)turbotechnikmt\.com$/.test(location.hostname)&&/^\/(index\.html)?$/.test(location.pathname);}
+ function place(){
+  var nav=document.querySelector('.sc-nav,.ttx-links,header nav.main,header.site nav.main,nav.main'); if(!nav)return false;
+  var wrap=document.querySelector('.group-header-actions');
+  if(!wrap){wrap=document.createElement('span');wrap.className='group-header-actions';
+   var contact=[].slice.call(nav.querySelectorAll('a')).filter(function(a){return /contact/i.test(a.getAttribute('href')||'')||/contact/i.test(a.textContent);}).pop();
+   if(contact&&contact.parentNode===nav)contact.after(wrap);else nav.appendChild(wrap);}
+  var lc=document.querySelector('.lang-circles,.lang-bar,.lang-corner')||((document.querySelector('button[data-lang]')||{}).parentElement);
+  if(lc&&lc.parentNode!==wrap)wrap.prepend(lc);
+  if(!isGroupHome()&&!wrap.querySelector('.group-return')){
+   document.querySelectorAll('.group-return').forEach(function(e){e.remove();});
+   var a=document.createElement('a');a.className='group-return';a.href='https://turbotechnikmt.com/';
+   a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" aria-hidden="true" focusable="false"><path d="M13 3H4V21H13" stroke="currentColor"/><circle cx="7" cy="7" r="1.6" fill="var(--pin-smartcloud)" stroke="none"/><circle cx="7" cy="12" r="1.6" fill="var(--pin-turbotechnik)" stroke="none"/><circle cx="7" cy="17" r="1.6" fill="var(--pin-ips)" stroke="none"/><path d="M10 12H21M17 8L21 12L17 16" stroke="#38D5EA"/></svg><span></span>';
+   wrap.appendChild(a);}
+  var a2=wrap.querySelector('.group-return'); if(a2){var t=L[lang()];a2.querySelector('span').textContent=t.label;a2.title=t.title;a2.setAttribute('aria-label',t.title);}
+  return true;
+ }
+ var tries=0,timer=setInterval(function(){tries++;if(place()&&tries>4)clearInterval(timer);if(tries>20)clearInterval(timer);},300);
+ new MutationObserver(function(){place();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
 })();
