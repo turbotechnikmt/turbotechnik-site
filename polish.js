@@ -3,11 +3,7 @@
   if (window.__ttPolishLoaded) return;
   window.__ttPolishLoaded = true;
   var css =
-    '.lang-circles{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:16px!important;transform:translateX(-50%)!important;z-index:120!important}' +
-    '.lang-circles button{width:38px!important;height:38px!important;font-size:11px!important}' +
-    '.lang-circles button:hover{transform:translateY(-1px)}' +
     '.lang-circles button.lc-active{background:#25c2f2!important;color:#041e33!important}' +
-    '@media(max-width:900px){.lang-circles{bottom:12px!important}.lang-circles button{width:34px!important;height:34px!important}}' +
     '.dest-logo{float:left;width:82px;height:60px;margin:0 10px 6px 0;padding:4px 8px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #d8e2ea;border-radius:10px}' +
     'html body .dest-logo img{display:block;width:auto!important;height:auto!important;max-width:100%!important;max-height:44px!important;object-fit:contain!important}' +
     '.dest-logo-smartcloud{background:#041e33}' +
@@ -49,39 +45,13 @@
        under the header (styled .lang-mobile-row in site-polish.css); it
        scrolls with the page and cannot obstruct content at any position.
        Desktop behaviour is unchanged (fixed bottom-centre). */
-    var mobile = window.matchMedia('(max-width:700px)').matches;
-    var header = document.querySelector('header.site');
-    function placeLang(el, desktopBottom) {
-      el.classList.add('lang-circles');
-      if (mobile) {
-        el.classList.add('lang-mobile-row');
-        if (header && el.previousElementSibling !== header) header.after(el);
-        el.style.setProperty('position', 'static', 'important');
-        el.style.setProperty('top', 'auto', 'important');
-        el.style.setProperty('bottom', 'auto', 'important');
-        el.style.setProperty('left', 'auto', 'important');
-        el.style.setProperty('right', 'auto', 'important');
-        el.style.setProperty('transform', 'none', 'important');
-        el.style.setProperty('margin', '0', 'important');
-      } else {
-        el.classList.remove('lang-mobile-row');
-        el.style.setProperty('position', 'fixed', 'important');
-        el.style.setProperty('top', 'auto', 'important');
-        el.style.setProperty('bottom', desktopBottom, 'important');
-        el.style.setProperty('left', '50%', 'important');
-        el.style.setProperty('right', 'auto', 'important');
-        el.style.setProperty('transform', 'translateX(-50%)', 'important');
-      }
-    }
-    /* Target ONLY the actual switcher: the element that directly contains
-       the data-lang buttons created by i18n.js. Never arbitrary
-       div[data-no-i18n] (G02 copy also carries data-no-i18n), and never
-       reparent repeatedly: placeLang moves it only when its previous
-       sibling is not already the header. One switcher row only. */
+    /* Issue #14: language control placement is owned solely by
+       group-return.js (reserved subheader row, 44px). polish.js must not
+       reparent or fixed-position it. */
     var seen = [];
     document.querySelectorAll('button[data-lang]').forEach(function (b) {
       var el = b.parentElement;
-      if (el && seen.indexOf(el) === -1) { seen.push(el); placeLang(el, '16px'); }
+      if (el && seen.indexOf(el) === -1) { seen.push(el); el.classList.add('lang-circles'); }
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);

@@ -162,7 +162,7 @@
 @media(prefers-reduced-motion:reduce){.ttx .ttx-hero .ttx-btn{transition:none;transform:none}} /* Luxury palette extension — header, kickers, sub-nav CTA (Mohamed-approved fix) */ .ttx .ttx-nav{background:#041421f2;border-bottom-color:#d8b56a38} .ttx .ttx-brand em{color:#d8b56a} .ttx .ttx-links a:hover{color:#f4f5f6;border-color:#d8b56a55} .ttx .ttx-links a.ttx-nav-cta{background:linear-gradient(90deg,#d8b56a,#e3c58a);color:#071827;border-radius:8px} .ttx .ttx-links a.ttx-nav-cta:hover{color:#071827;filter:brightness(1.06)} .ttx .ttx-nav a:focus-visible{outline-color:#d8b56a} .ttx .ttx-kicker{color:#e3c58a;letter-spacing:.16em} /* RTL: tracking breaks Arabic letter joining — reset; mirror hero gradient */ [dir=rtl] .ttx .ttx-hero h1,[dir=rtl] .ttx .ttx-kicker,[dir=rtl] .ttx h2,[dir=rtl] .ttx .ttx-brand b,[dir=rtl] .ttx .ttx-brand span{letter-spacing:0} [dir=rtl] .ttx .ttx-hero{background:radial-gradient(900px 480px at 15% -10%,#d8b56a26,transparent 60%),linear-gradient(235deg,#071827,#0b2740 55%,#061827)} [dir=rtl] .ttx .ttx-hero:before{-webkit-mask-image:linear-gradient(270deg,#000 55%,transparent);mask-image:linear-gradient(270deg,#000 55%,transparent)} /* Mobile sub-nav: brand + CTA row, links scroll row below; reclaim 160px padding */ @media(max-width:760px){ .ttx .ttx-nav-in{flex-wrap:wrap;padding:12px 16px;gap:8px 12px} .ttx .ttx-brand{flex:1 1 auto} .ttx .ttx-brand b{font-size:16px} .ttx .ttx-brand span{font-size:8px;letter-spacing:.14em} [dir=rtl] .ttx .ttx-brand span{letter-spacing:0} .ttx .ttx-links{order:3;flex:1 1 100%;margin-inline-start:0;padding-bottom:2px} .ttx .ttx-links a{padding:7px 10px;font-size:13px} .ttx .ttx-links a.ttx-nav-cta{position:sticky;inset-inline-end:0;padding:8px 14px;font-size:12.5px;box-shadow:-12px 0 16px #041421} .ttx .ttx-hero .ttx-kicker{letter-spacing:.1em;line-height:1.7} [dir=rtl] .ttx .ttx-hero .ttx-kicker{letter-spacing:0} }
 </style>
 
-<div class="ttx" id="tt-home">
+<div class="ttx" id="tt-home" data-route="turbotechnik">
 
   <!-- ===== Sub-navigation ===== -->
   <nav class="ttx-nav" aria-label="TurboTechnik">
@@ -537,7 +537,7 @@
   </footer>
 
 </div>
-<script src="group-return.js?v=2"></script><script src="polish.js?v=7"></script><script src="i18n.js"></script>
+<script src="group-return.js?v=3"></script><script src="polish.js?v=25"></script><script src="i18n.js"></script>
 <script src="careers-endpoint.js" defer></script>
 <style>
 /* Consistent top-left header logo, like IPS */
@@ -569,10 +569,6 @@
 </div></section>
 <script>(function(){var s=document.getElementById('rx-departments');if(!s)return;var f=document.getElementById('tt-contact')||document.querySelector('.ttx-footer,footer');if(f&&f.parentNode)f.parentNode.insertBefore(s,f);s.querySelectorAll('.rx').forEach(function(e){e.dataset.en=e.textContent});function a(){var l=(document.documentElement.lang||'en').slice(0,2);s.querySelectorAll('.rx').forEach(function(e){var v=e.dataset[l]||e.dataset.en;if(e.textContent!==v)e.textContent=v});s.dir=l==='ar'?'rtl':'ltr'}a();new MutationObserver(a).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});setInterval(a,1000)})();</script>
 <style>.marine-btn,.chip,.sc-chip{background:linear-gradient(145deg,rgba(214,221,229,.62),rgba(148,160,173,.44) 55%,rgba(98,111,126,.52))!important;border:1px solid rgba(255,255,255,.48)!important;color:#0d1d2b!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -3px 6px rgba(28,40,54,.35),0 10px 22px rgba(0,0,0,.38),0 3px 0 rgba(70,82,96,.55)!important;backdrop-filter:blur(6px)}.marine-btn img{filter:none;opacity:1}</style>
-<style>.lang-bar,.lang-circles{position:fixed!important;top:10px!important;right:12px!important;left:auto!important;transform:none!important;display:flex!important;gap:4px!important;z-index:9999!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}.lang-bar button,.lang-circles button{width:28px!important;height:28px!important;min-width:28px!important;padding:0!important;border-radius:50%!important;font-size:9px!important;line-height:28px!important}</style>
-<style>.lang-corner{position:fixed!important;top:10px!important;right:12px!important;left:auto!important;transform:none!important;display:flex!important;gap:4px!important;z-index:9999!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}.lang-corner button{width:28px!important;height:28px!important;min-width:28px!important;padding:0!important;border-radius:50%!important;font-size:9px!important;line-height:28px!important}</style>
-<script>(function(){function p(){var en=[].find.call(document.querySelectorAll('button'),function(b){return b.textContent.trim()==='EN'});if(en&&en.parentElement)en.parentElement.classList.add('lang-corner');}p();setTimeout(p,300);setTimeout(p,1000);})();</script>
-<style>.lang-corner button,.lang-bar button,.lang-circles button{width:24px!important;height:24px!important;min-width:24px!important;font-size:8px!important;line-height:24px!important}</style>
 <style>.ttx-brand-logo,.brand-logo{background:transparent!important;border:0!important;box-shadow:none!important}.ttx-brand-logo rect,.brand-logo rect{fill:transparent!important}</style>
 
 

@@ -48,27 +48,8 @@ body .chips .brand-logo-btn img{width:104px!important;height:36px!important;max-
 body .dest-logo{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
 body .dest-logo img,body .dest-logo svg{background:transparent!important;mix-blend-mode:multiply}
 body .marine-btn img,body .brand-logo-btn img{background:transparent!important;mix-blend-mode:multiply}
-/* Language circles: smaller, in top bar */
-body .lang-circles{position:fixed!important;top:9px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;display:flex!important;gap:4px!important;z-index:9999!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
-body .lang-circles button{width:30px!important;height:30px!important;min-width:30px!important;padding:0!important;border-radius:50%!important;font-size:10px!important;line-height:30px!important}
-@media(max-width:700px){body .lang-circles{left:auto!important;right:56px!important;transform:none!important;top:12px!important}body .lang-circles button{width:28px!important;height:28px!important;min-width:28px!important;line-height:28px!important;font-size:9px!important}}
+/* Language control: reserved subheader row via group-return.js (issue #14); no fixed positioning here. */
 body .dest img{background:transparent!important;mix-blend-mode:multiply;border:0!important;box-shadow:none!important;border-radius:0!important}
-body .lang-circles{top:12px!important;left:auto!important;right:64px!important;transform:none!important}
-body .lang-circles button{width:28px!important;height:28px!important;min-width:28px!important;line-height:28px!important;font-size:9px!important}
-body .lang-bar{position:fixed!important;top:12px!important;right:64px!important;left:auto!important;transform:none!important;display:flex!important;gap:4px!important;z-index:9999!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
-body .lang-bar button{width:28px!important;height:28px!important;min-width:28px!important;padding:0!important;border-radius:50%!important;font-size:9px!important;line-height:28px!important}
-/* Language circles one size smaller: 24px */
-body .lang-bar button,body .lang-circles button,body .lang-corner button{width:24px!important;height:24px!important;min-width:24px!important;font-size:8px!important;line-height:24px!important}
-html[dir=rtl]  body .lang-circles,html[dir=rtl]  body .lang-bar,html[dir=rtl]  body .lang-corner{left:14px!important;right:auto!important}html[dir=rtl]  nav.main{gap:6px}html[dir=rtl]  nav.main a{padding:8px 7px;font-size:.9rem}html[dir=rtl]  header.site .wrap{padding-left:360px} /* Group partner logos: natural colors, no grayscale */
+html[dir=rtl] nav.main{gap:6px}html[dir=rtl] nav.main a{padding:8px 7px;font-size:.9rem}
 body .brand-logo-btn img,body .marine-btn img,body .pgrid img,body .partner img,body .partners img{filter:none!important;-webkit-filter:none!important;opacity:1!important;mix-blend-mode:normal!important}
-/* Language farther from Contact */
-body .lang-corner,body .lang-bar,body .lang-circles{margin-left:40px!important}
 nav.main a[href*="contact" i],nav a[href*="#contact" i]{margin-right:28px!important}
-/* Language down two steps */
-body .lang-corner,body .lang-bar,body .lang-circles{top:26px!important;margin-top:16px!important}
-/* Language centered exactly on Contact line */
-body .lang-corner,body .lang-bar,body .lang-circles{top:22px!important;margin-top:0!important;height:24px!important;align-items:center!important}
-/* Language down more, aligned with menu/Contact line */
-body .lang-corner,body .lang-bar,body .lang-circles{top:34px!important}
-/* Language centerline = Contact/header centerline exactly: header 68px, circles 24px, top=(68-24)/2=22px */
-body .lang-corner,body .lang-bar,body .lang-circles{top:calc((var(--header,68px) - 24px)/2)!important;margin-top:0!important;height:24px!important;align-items:center!important}
