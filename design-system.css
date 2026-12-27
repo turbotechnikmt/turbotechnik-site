@@ -48,7 +48,7 @@ body .chips .brand-logo-btn img{width:104px!important;height:36px!important;max-
 body .dest-logo{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
 body .dest-logo img,body .dest-logo svg{background:transparent!important;mix-blend-mode:multiply}
 body .marine-btn img,body .brand-logo-btn img{background:transparent!important;mix-blend-mode:multiply}
-/* Language control: reserved subheader row via group-return.js (issue #14); no fixed positioning here. */
+/* Language control: compact header dropdown via group-return.js (issue #14); no fixed positioning here. */
 body .dest img{background:transparent!important;mix-blend-mode:multiply;border:0!important;box-shadow:none!important;border-radius:0!important}
 html[dir=rtl] nav.main{gap:6px}html[dir=rtl] nav.main a{padding:8px 7px;font-size:.9rem}
 body .brand-logo-btn img,body .marine-btn img,body .pgrid img,body .partner img,body .partners img{filter:none!important;-webkit-filter:none!important;opacity:1!important;mix-blend-mode:normal!important}

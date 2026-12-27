@@ -1,4 +1,4 @@
-/* Single polish script: language circles clear of the header, original company logos at natural aspect (no crop), and an RTL-safe header. */
+/* Single polish script: original company logos at natural aspect (no crop) and an RTL-safe header. Language dropdown is owned by group-return.js. */
 (function () {
   if (window.__ttPolishLoaded) return;
   window.__ttPolishLoaded = true;
@@ -45,14 +45,9 @@
        under the header (styled .lang-mobile-row in site-polish.css); it
        scrolls with the page and cannot obstruct content at any position.
        Desktop behaviour is unchanged (fixed bottom-centre). */
-    /* Issue #14: language control placement is owned solely by
-       group-return.js (reserved subheader row, 44px). polish.js must not
-       reparent or fixed-position it. */
-    var seen = [];
-    document.querySelectorAll('button[data-lang]').forEach(function (b) {
-      var el = b.parentElement;
-      if (el && seen.indexOf(el) === -1) { seen.push(el); el.classList.add('lang-circles'); }
-    });
+    /* Issue #14: compact language dropdown is owned solely by
+       group-return.js (visible header, 44px). polish.js must not reparent,
+       fixed-position, or restyle it as legacy language circles. */
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
   else fix();
