@@ -3,7 +3,7 @@
   if (window.__ttPolishLoaded) return;
   window.__ttPolishLoaded = true;
   var css =
-    '.lang-circles,.lang-corner,.lang-bar,div[data-no-i18n]{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:16px!important;transform:translateX(-50%)!important;z-index:120!important}' +
+    '.lang-circles{position:fixed!important;left:50%!important;right:auto!important;top:auto!important;bottom:16px!important;transform:translateX(-50%)!important;z-index:120!important}' +
     '.lang-circles button{width:38px!important;height:38px!important;font-size:11px!important}' +
     '.lang-circles button:hover{transform:translateY(-1px)}' +
     '.lang-circles button.lc-active{background:#25c2f2!important;color:#041e33!important}' +
@@ -27,7 +27,7 @@
   /* IPS: owner-original PNG from ips-egy-profile PR #7 (dark-compact, white lettering for the dark badge). TurboTechnik: approved transparent original (Luxury, for dark badge, no box) from ips-egy-profile PR #7; Primary transparent also in assets/. Neither is redrawn, stretched or cropped. */
   var LOGOS = {
     ips: '<img src="assets/ips-lockup-dark-compact.png" alt="IPS">',
-    smartcloud: '<img src="smartcloud-logo-darkbg-transparent.webp" alt="Smart Cloud">',
+    smartcloud: '<img src="assets/logos/smart-cloud-owner-dark-pale-wordmark-transparent.svg" alt="Smart Cloud">',
     turbotechnik: '<img src="assets/TurboTechnik_Luxury_Transparent.png" alt="TurboTechnik Marine Trading">'
   };
   function addLogos() { return; /* clean redo: station logos are in index.html */
@@ -44,19 +44,44 @@
   }
   function fix() {
     addCss(); addLogos(); document.querySelectorAll('.sc-brand-logo').forEach(function(el){if(!el.querySelector('img'))el.innerHTML=LOGOS.smartcloud;});
-    document.querySelectorAll('.lang-circles,.lang-corner,.lang-bar,div[data-no-i18n]').forEach(function (el) {
-      el.style.setProperty('top', 'auto', 'important');
-      el.style.setProperty('bottom', '16px', 'important');
-      el.style.setProperty('left', '50%', 'important');
-      el.style.setProperty('right', 'auto', 'important');
-      el.style.setProperty('transform', 'translateX(-50%)', 'important');
-    });
-    document.querySelectorAll('.lang-switch,.lang-circles-variants').forEach(function (el) {
-      el.style.setProperty('top', 'auto', 'important');
-      el.style.setProperty('bottom', '64px', 'important');
-      el.style.setProperty('left', '50%', 'important');
-      el.style.setProperty('right', 'auto', 'important');
-      el.style.setProperty('transform', 'translateX(-50%)', 'important');
+    /* Issue #14: on mobile the fixed bottom-centre switcher overlayed hero
+       text and crowded CTAs. Move it into a reserved in-flow row directly
+       under the header (styled .lang-mobile-row in site-polish.css); it
+       scrolls with the page and cannot obstruct content at any position.
+       Desktop behaviour is unchanged (fixed bottom-centre). */
+    var mobile = window.matchMedia('(max-width:700px)').matches;
+    var header = document.querySelector('header.site');
+    function placeLang(el, desktopBottom) {
+      el.classList.add('lang-circles');
+      if (mobile) {
+        el.classList.add('lang-mobile-row');
+        if (header && el.previousElementSibling !== header) header.after(el);
+        el.style.setProperty('position', 'static', 'important');
+        el.style.setProperty('top', 'auto', 'important');
+        el.style.setProperty('bottom', 'auto', 'important');
+        el.style.setProperty('left', 'auto', 'important');
+        el.style.setProperty('right', 'auto', 'important');
+        el.style.setProperty('transform', 'none', 'important');
+        el.style.setProperty('margin', '0', 'important');
+      } else {
+        el.classList.remove('lang-mobile-row');
+        el.style.setProperty('position', 'fixed', 'important');
+        el.style.setProperty('top', 'auto', 'important');
+        el.style.setProperty('bottom', desktopBottom, 'important');
+        el.style.setProperty('left', '50%', 'important');
+        el.style.setProperty('right', 'auto', 'important');
+        el.style.setProperty('transform', 'translateX(-50%)', 'important');
+      }
+    }
+    /* Target ONLY the actual switcher: the element that directly contains
+       the data-lang buttons created by i18n.js. Never arbitrary
+       div[data-no-i18n] (G02 copy also carries data-no-i18n), and never
+       reparent repeatedly: placeLang moves it only when its previous
+       sibling is not already the header. One switcher row only. */
+    var seen = [];
+    document.querySelectorAll('button[data-lang]').forEach(function (b) {
+      var el = b.parentElement;
+      if (el && seen.indexOf(el) === -1) { seen.push(el); placeLang(el, '16px'); }
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix);
@@ -64,6 +89,12 @@
   /* Cards/switchers can be re-rendered by page scripts; re-apply briefly, then stop. */
   var n = 0;
   var timer = setInterval(function () { fix(); if (++n >= 20) clearInterval(timer); }, 300);
+  window.addEventListener('load', function () { fix(); setTimeout(fix, 350); });
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(max-width:700px)');
+    if (mq.addEventListener) mq.addEventListener('change', fix);
+    else if (mq.addListener) mq.addListener(fix);
+  }
 })();
 /* IPS optical size: the compact 3-letter lockup is square (1563x1563) and filled the full 44px badge height, reading larger than the wide TurboTechnik wordmark (900x338, renders ~64x24) and Smart Cloud lockup. Cap IPS at 34px so all three share a consistent optical size; badge and other logos unchanged. */
 (function(){var s=document.createElement('style');s.textContent='html body .dest-logo-ips img{max-height:34px!important;max-width:54px!important}';(document.head||document.documentElement).appendChild(s);})();
