@@ -375,20 +375,20 @@ display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
 
     <h4 style="margin-top:28px;font-size:19px">Certifications &amp; Approvals</h4>
     <div class="sc-wall certs">
-      <span>KNX Partner</span><span>Control4</span><span>VIMAR</span><span>theben</span>
+      <span>KNX Partner</span><span>Control4</span><span>VIMAR</span><span title="theben"><img src="assets/partners/theben.svg" alt="theben logo" loading="lazy" decoding="async"></span>
       <span>Schneider Electric</span><span>Crestron</span><span>Extron Certified</span>
     </div>
 
     <h4 style="margin-top:28px;font-size:19px">Our Partners</h4>
     <div class="sc-wall">
-      <span>Arthur Holm</span><span>BenQ</span><span>Dahua Technology</span><span>Cisco</span>
-      <span>Shure</span><span>WyreStorm</span><span>Suprema</span><span>Evoko</span><span>Barco</span>
-      <span>Ubiquiti Networks</span><span>NEC</span><span>Interra Technology</span><span>Thinknx</span>
+      <span title="Arthur Holm"><img src="assets/partners/arthur-holm.svg" alt="Arthur Holm logo" loading="lazy" decoding="async"></span><span>BenQ</span><span>Dahua Technology</span><span>Cisco</span>
+      <span>Shure</span><span>WyreStorm</span><span title="Suprema"><img src="assets/partners/suprema.svg" alt="Suprema logo" loading="lazy" decoding="async"></span><span>Evoko</span><span>Barco</span>
+      <span>Ubiquiti Networks</span><span>NEC</span><span title="Interra Technology"><img src="assets/partners/interra-technology.svg" alt="Interra Technology logo" loading="lazy" decoding="async"></span><span>Thinknx</span>
       <span>AMX</span><span>Russound</span><span>2N</span><span>NETGEAR AV</span>
-      <span>HPE Aruba Networking</span><span>Avaya IP Office</span><span>Dante</span><span>Yealink</span>
-      <span>Biamp</span><span>QSC</span><span>Televes</span><span>Audio-Technica</span><span>ZKTeco</span>
-      <span>Ajax Systems</span><span>RGBlink</span><span>Lylnav</span><span>Audac</span>
-      <span>Digital Projection</span><span>Symetrix</span>
+      <span>HPE Aruba Networking</span><span>Avaya IP Office</span><span title="Dante"><img src="assets/partners/dante.svg" alt="Dante logo" loading="lazy" decoding="async"></span><span>Yealink</span>
+      <span>Biamp</span><span>QSC</span><span>Televes</span><span title="Audio-Technica"><img src="assets/partners/audio-technica.svg" alt="Audio-Technica logo" loading="lazy" decoding="async"></span><span>ZKTeco</span>
+      <span>Ajax Systems</span><span>RGBlink</span><span>Lylnav</span><span title="Audac"><img src="assets/partners/audac.svg" alt="Audac logo" loading="lazy" decoding="async"></span>
+      <span>Digital Projection</span><span title="Symetrix"><img src="assets/partners/symetrix.svg" alt="Symetrix logo" loading="lazy" decoding="async"></span>
     </div>
     <p class="sc-note">Brand names belong to their respective owners. Listing indicates a supply /
     integration relationship, not endorsement by the brand owner.</p>
@@ -641,3 +641,27 @@ body .brand-logo-btn span,body .marine-btn span{color:#102a43!important;opacity:
 <script>(function(){function f(){var b=document.querySelector('.sc-brand,.brand-logo,header .brand');if(b&&!b.dataset.originalLogo){b.dataset.originalLogo='1';b.innerHTML='<img class="header-original-logo" alt="Smart Cloud" src="smartcloud-logo-darkbg-transparent.webp">'}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()})();</script>
 
 <!-- approved-assets-smart --><style>.approved-assets{max-width:1180px;margin:48px auto;padding:24px}.approved-assets .hero{width:100%;height:auto;border-radius:20px;display:block}.approved-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:16px}.approved-grid figure{margin:0;background:#fff;border-radius:16px;overflow:hidden}.approved-grid img{width:100%;height:180px;object-fit:cover;display:block}.approved-grid figcaption{padding:10px 12px;font:600 13px system-ui;color:#102a43}@media(max-width:700px){.approved-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.approved-grid img{height:120px}}</style>
+
+<style id="partner-contrast-placement-fix">
+/* Issue #10 partner contrast/placement (draft): neutral light backing for dark
+   authentic marks, one consistent tile size/scale across Marine + AV/automation.
+   No logo recolour, invert, redraw or filter. Approved exact assets only where
+   integrated; remaining slots keep current source pending approved masters. */
+body #partners .marine-btn,body .marine-brands .marine-btn,body #partners .chip,body .sc-wall>span{
+ background:#f2f5f7!important;background-image:none!important;border:1px solid #cfd9e0!important;
+ box-shadow:0 2px 8px rgba(0,0,0,.16)!important;color:#102a43!important;border-radius:14px!important;
+ display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ width:148px!important;height:92px!important;min-height:92px!important;padding:12px 14px!important;box-sizing:border-box!important;
+ font-size:13px!important;font-weight:700!important;text-align:center!important;vertical-align:top!important}
+body #partners .marine-btn img,body .marine-brands .marine-btn img,body #partners .chip img,body .sc-wall>span img{
+ width:auto!important;height:auto!important;max-width:118px!important;max-height:48px!important;
+ object-fit:contain!important;filter:none!important;-webkit-filter:none!important;transform:none!important;
+ background:transparent!important;opacity:1!important;mix-blend-mode:normal!important;display:block!important}
+body #partners .marine-btn img.partner-light,body .marine-brands .marine-btn img.partner-light{filter:none!important}
+body #partners .marine-btn:hover img,body .marine-brands .marine-btn:hover img{transform:none!important}
+@media(max-width:640px){
+ body #partners .marine-btn,body .marine-brands .marine-btn,body #partners .chip,body .sc-wall>span{
+  width:calc(33.333% - 10px)!important;min-width:96px!important;height:84px!important;min-height:84px!important;padding:10px 8px!important}
+ body #partners .marine-btn img,body .marine-brands .marine-btn img,body #partners .chip img,body .sc-wall>span img{
+  max-width:88px!important;max-height:42px!important}}
+</style>
