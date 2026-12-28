@@ -97,7 +97,7 @@ els.forEach(function(el,i){el.setAttribute('data-g02-key',KEYS[i]);el.setAttribu
 }catch(e){}applying=false;}
 function init(){apply();var about=document.getElementById('about');
 new MutationObserver(function(){apply();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
-if(about)new MutationObserver(function(){apply();}).observe(about,{childList:true,subtree:true,characterData:true});
+document.addEventListener('tt-langchange',apply);
 document.addEventListener('click',function(e){var t=(e.target.textContent||'').trim().toLowerCase();if(G02[t])setTimeout(apply,0);},true);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 window.addEventListener('load',apply);
