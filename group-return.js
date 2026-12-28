@@ -1,4 +1,4 @@
-/* Shared header actions v4 (issue #14, owner design approval 8124899075,
+/* Shared header actions v5 (issue #14, owner design approval 8124899075,
    Dot PARTIAL SOURCE PASS / HOLD 8125485416):
    - Compact language dropdown (globe + active code + chevron) inside the
      visible header next to the Group exit on company pages; same reserved
@@ -17,16 +17,17 @@
    - Dropdown: aria-haspopup/expanded/controls, role=menu/menuitemradio
      with aria-checked, Enter/Space, ArrowUp/Down, Home/End, Escape and
      outside-click close, focus return to the toggle, 44px targets,
-     RTL-safe logical placement, menu position:fixed so scrollable or
-     collapsed nav containers can never clip or hide it. */
+     RTL-safe logical placement, menu is a body-level fixed overlay, outside any filtered/
+     scrollable header ancestor (Dot v4 HOLD 8126662290), so backdrop-filter
+     containing blocks can never clip or drift it. */
 (function(){
- if(window.__groupHeaderV4)return; window.__groupHeaderV4=true;
+ if(window.__groupHeaderV5)return; window.__groupHeaderV5=true;
  var L={en:{label:'Group',title:'Back to group home',language:'Language'},
         ar:{label:'المجموعة',title:'العودة إلى صفحة المجموعة',language:'اللغة'},
         ru:{label:'Группа',title:'На главную страницу группы',language:'Язык'},
         zh:{label:'集团',title:'返回集团主页',language:'语言'}};
  var LANGS=[['en','English','EN'],['ar','العربية','AR'],['ru','Русский','RU'],['zh','中文','ZH']];
- var css=':root{--pin-ips:#7c5cff;--pin-ips-gradient:#7c3aed;--pin-ips-pin:#8b5cff;--pin-smartcloud:#38bdf8;--pin-smartcloud-pin:#00b7eb;--pin-turbotechnik:#f5c518}'
+ var css=':root{--pin-ips:#7c5cff;--pin-ips-gradient:#7c3aed;--pin-ips-pin:#8b5cff;--pin-smartcloud:#38bdf8;--pin-smartcloud-pin:#00b7eb;--pin-turbotechnik:#f5c518;--pin-ips-gradient:hsl(from var(--pin-ips) calc(h + 10.344) calc(s * 0.83256) calc(l * 0.8502));--pin-ips-pin:hsl(from var(--pin-ips) calc(h + 5.522) s l);--pin-smartcloud-pin:hsl(from var(--pin-smartcloud) calc(h - 5.161) calc(s * 1.0729) calc(l * 0.773))}'
  +'.group-header-actions{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;box-sizing:border-box}'
  +'.group-return{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:8px 14px;box-sizing:border-box;border-radius:999px;background:rgba(8,25,45,.92);color:#fff;border:1px solid rgba(125,211,252,.55);font:700 14px/1 Arial,sans-serif;text-decoration:none;white-space:nowrap}'
  +'.group-return svg{width:22px;height:22px;flex:0 0 auto} html[dir=rtl] .group-return svg{transform:scaleX(-1)}'
@@ -73,7 +74,7 @@
    actions.setAttribute('data-no-i18n','');
    if(route()!=='group-home'){
      var link=document.createElement('a');link.className='group-return';link.href='https://turbotechnikmt.com/';
-     link.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" aria-hidden="true" focusable="false"><path d="M13 3H4V21H13" stroke="currentColor"/><circle cx="7" cy="7" r="1.6" fill="var(--pin-smartcloud)" stroke="none"/><circle cx="7" cy="12" r="1.6" fill="var(--pin-turbotechnik)" stroke="none"/><circle cx="7" cy="17" r="1.6" fill="var(--pin-ips)" stroke="none"/><path d="M10 12H21M17 8L21 12L17 16" stroke="#38D5EA"/></svg><span class="group-return-label"></span>';
+     link.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1" aria-hidden="true" focusable="false"><path d="M13 3H4V21H13" stroke="currentColor"/><circle class="pin-dot pin-dot-smartcloud" cx="7" cy="7" r="1.6" fill="var(--pin-smartcloud)" stroke="none"/><circle class="pin-dot pin-dot-turbotechnik" cx="7" cy="12" r="1.6" fill="var(--pin-turbotechnik)" stroke="none"/><circle class="pin-dot pin-dot-ips" cx="7" cy="17" r="1.6" fill="var(--pin-ips)" stroke="none"/><path d="M10 12H21M17 8L21 12L17 16" stroke="#38D5EA"/></svg><span class="group-return-label"></span>';
      actions.appendChild(link);
    }
    var wrap=document.createElement('div');wrap.className='lang-menu';
@@ -98,7 +99,7 @@
      menu.appendChild(b);
      return b;
    });
-   wrap.appendChild(toggle);wrap.appendChild(menu);
+   wrap.appendChild(toggle);/* menu appended to body in place(): unfiltered overlay */
    actions.appendChild(wrap);
    bind();
  }
@@ -109,7 +110,7 @@
    var w=menu.offsetWidth||190;
    var left=Math.min(Math.max(8,r.right-w),Math.max(8,window.innerWidth-w-8));
    menu.style.left=left+'px';
-   menu.style.top=(r.bottom+8)+'px';
+   var mh=menu.offsetHeight||220;menu.style.top=Math.min(r.bottom+8,Math.max(8,window.innerHeight-mh-8))+'px';
  }
  function open(focusIndex){
    if(!toggle||!menu)return;
@@ -190,10 +191,10 @@
      });
    });
    document.addEventListener('click',function(e){
-     if(isOpen()&&actions&&!actions.contains(e.target))close(false);
+     if(isOpen()&&actions&&!actions.contains(e.target)&&!(menu&&menu.contains(e.target)))close(false);
    });
    document.addEventListener('focusin',function(e){
-     if(isOpen()&&actions&&!actions.contains(e.target))close(false);
+     if(isOpen()&&actions&&!actions.contains(e.target)&&!(menu&&menu.contains(e.target)))close(false);
    });
    window.addEventListener('resize',positionMenu);
    window.addEventListener('scroll',positionMenu,true);
@@ -218,6 +219,7 @@
    var a=anchor();if(!a)return false;
    if(!actions)build();
    if(actions.parentNode!==a)a.appendChild(actions);
+   if(menu&&document.body&&menu.parentNode!==document.body)document.body.appendChild(menu);
    removeLegacy();
    sync();
    return true;
@@ -227,5 +229,4 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',place);
  window.addEventListener('load',place);
  new MutationObserver(function(){sync();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
- if(document.body)new MutationObserver(function(){removeLegacy();}).observe(document.body,{childList:true});
 })();
