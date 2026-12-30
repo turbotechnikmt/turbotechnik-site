@@ -665,11 +665,17 @@ body #partners .marine-btn:hover img,body .marine-brands .marine-btn:hover img{t
   max-width:88px!important;max-height:42px!important}}
 </style>
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9b3dda415926482084772a0ee396b24e"}'></script><style id="sc-partner-logos-20261228">
+/* Dot 2026-12-30: one consolidated scoped wall rule. body-prefixed selectors
+   match the earlier partner-contrast block's specificity and, coming later,
+   win over its fixed 148px / calc(33.333% - 10px) tile widths, so tiles fill
+   their grid track equally at every viewport. Honeypot is clipped in place
+   (no -9999px offset), so it cannot expand RTL scrollWidth. */
 html,body{overflow-x:clip!important;max-width:100%}
 .sc,.sc-wrap{max-width:100%;box-sizing:border-box}
-.sc-wall{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:12px!important}
-.sc-wall>span{min-height:84px!important;padding:16px 18px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center;border-radius:14px!important;background:#f4f6f8!important}
-.sc-wall>span img{max-width:124px!important;max-height:52px!important;width:auto!important;height:auto!important;object-fit:contain!important;background:transparent!important;display:block}
+body .sc-wall{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important;gap:12px!important}
+body .sc-wall>span{width:100%!important;min-width:0!important;height:92px!important;min-height:92px!important;padding:16px 18px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center;border-radius:14px!important;background:#f4f6f8!important}
+body .sc-wall>span img{max-width:min(124px,100%)!important;max-height:52px!important;width:auto!important;height:auto!important;object-fit:contain!important;background:transparent!important;display:block}
+body .sc-hp{position:absolute!important;left:auto!important;right:auto!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;opacity:0!important;pointer-events:none!important}
 .sc-card,.sc-sec,.sc-hero>div{box-sizing:border-box;min-width:0}
-@media(max-width:640px){.sc-wall{grid-template-columns:repeat(2,minmax(0,1fr))!important}.sc-wall>span{min-height:76px!important;padding:14px!important}.sc-wall>span img{max-width:112px!important;max-height:46px!important}}
+@media(max-width:640px){body .sc-wall{grid-template-columns:repeat(2,minmax(0,1fr))!important}body .sc-wall>span{width:100%!important;min-width:0!important;height:84px!important;min-height:84px!important;padding:10px 8px!important}body .sc-wall>span img{max-width:min(112px,100%)!important;max-height:46px!important}}
 </style>
