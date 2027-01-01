@@ -61,6 +61,8 @@
 .ttx-btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:15px;padding:14px 24px;border-radius:999px;border:1px solid var(--ttx-cyan);color:#02131d;background:linear-gradient(90deg,var(--ttx-cyan),var(--ttx-teal));transition:filter .2s,transform .2s}
 .ttx-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
 .ttx-btn.ttx-ghost{background:transparent;color:var(--ttx-text);border-color:var(--ttx-line)}
+.ttx a.ttx-btn,.ttx button.ttx-btn{color:#02131d;font-weight:800} /* contrast fix: .ttx a cyan outranked .ttx-btn dark text on gradient */
+.ttx a.ttx-btn.ttx-ghost,.ttx button.ttx-btn.ttx-ghost{color:var(--ttx-text)}
 .ttx-btn.ttx-ghost:hover{border-color:var(--ttx-cyan)}
 .ttx-hero-card{background:linear-gradient(160deg,#08263acc,#03131dee);border:1px solid var(--ttx-line);border-radius:22px;padding:26px;box-shadow:0 24px 60px #0009,inset 0 0 44px #25e6ff10}
 .ttx-hero-card h2{font-size:20px;margin-bottom:6px}
