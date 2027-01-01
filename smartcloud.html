@@ -1,49 +1,25 @@
-<!--
-  SMART CLOUD — ready-to-integrate section fragment (NOT published)
-  =================================================================
-  Source audit: files/deploy/index.html (#view-saudi) +
-  files/ibrahim-smartcloud-requirements-from-whatsapp.md
-  Positioning (Ibrahim, verbatim): "Smart Automation & ELV Solutions,
-  Serving the Marine Sector" / specialized in smart automation, ELV
-  systems and technical supplies, serving marine, residential and
-  commercial sectors.
-  Rules honoured: no invented clients, projects, statistics or
-  certifications. Certifications and Partners are SEPARATE walls,
-  exactly as listed on the existing site. Clients are not listed.
-  Contact (Mohamed's card): شركة السحابة الذكية للاتصالات وتقنية المعلومات · Riyadh · +966 56 506 2570 · +966 59 485 6028 · info@smartcloudksa.com · https://smartcloudksa.com
-  Hours carried over from existing site: Sat–Thu 9:00–18:00.
-
-  INTEGRATION / CSS NOTES
-  - Paste the <style> block once in <head> (or merge into site CSS),
-    then paste the <section class="sc">…</section> where the Smart
-    Cloud view content goes. Every selector is scoped under .sc and
-    every class is sc-* prefixed, so it will not collide with the
-    existing .svc/.steps/.partners/.rfq styles.
-  - Palette matches the existing green station: bg #02070d,
-    teal accent #00ffb3, text #e8fbff, muted #93bcca. All tokens are
-    CSS variables on .sc — re-theme by overriding --sc-* only.
-  - Mobile-first: single column, tap targets >=44px, sticky anchor
-    nav scrolls horizontally on small screens; grids expand at
-    640px / 960px. No external images, fonts or JS required.
-  - Anchors: #sc-home #sc-about #sc-services #sc-sectors
-    #sc-process #sc-partners #sc-careers #sc-contact
-    (sc- prefix avoids clashing with group-page ids; rename freely).
-  - Hero heading is <h2> for embedding inside the group page; if this
-    becomes a standalone Smart Cloud page, promote it to <h1>.
-  - Logo: swap the text wordmark in .sc-brand for the existing
-    smartcloud-logo.webp when integrating (alt="Smart Cloud").
-  - Forms: enquiry + careers forms have NO backend wired and the HR
-    mailbox is deliberately NOT shown anywhere (per careers rule).
-    Wire both to the single configured endpoint (CAREERS_ENDPOINT
-    pattern in deploy/CAREERS-ARCHITECTURE.md) before publishing;
-    until then the direct phone/email CTAs are the working route.
-  - i18n: copy is English (Ibrahim's tagline language). For the
-    group site's ar/ru/zh switcher, add these strings to the I18N
-    dictionary; layout uses logical properties (inset-inline,
-    margin-inline) so RTL mirrors correctly.
-  - Motion: subtle pulse/hover only; fully disabled under
-    prefers-reduced-motion. Focus-visible outlines on all links.
--->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Cloud – automation &amp; ELV systems in Riyadh</title>
+<meta name="description" content="Riyadh-based systems integrator for intelligent automation, ELV, AV, ICT and security systems. Discuss your building or facility project with Smart Cloud.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://turbotechnikmt.com/smartcloud.html">
+<meta property="og:title" content="Smart Cloud – automation &amp; ELV systems in Riyadh">
+<meta property="og:description" content="Riyadh-based systems integrator for intelligent automation, ELV, AV, ICT and security systems. Discuss your building or facility project with Smart Cloud.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://turbotechnikmt.com/smartcloud.html">
+<meta property="og:image" content="https://turbotechnikmt.com/smartcloud-logo-darkbg-transparent.webp">
+<meta property="og:image:alt" content="Smart Cloud logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Smart Cloud – automation &amp; ELV systems in Riyadh">
+<meta name="twitter:description" content="Riyadh-based systems integrator for intelligent automation, ELV, AV, ICT and security systems. Discuss your building or facility project with Smart Cloud.">
+<meta name="twitter:image" content="https://turbotechnikmt.com/smartcloud-logo-darkbg-transparent.webp">
+<meta name="twitter:image:alt" content="Smart Cloud logo">
+</head>
+<body>
 <style>
 .sc{--sc-bg:#02070d;--sc-panel:#071521;--sc-panel2:#03131d;--sc-line:#00ffb34d;--sc-line-soft:#00ffb326;
 --sc-teal:#00ffb3;--sc-cyan:#25e6ff;--sc-text:#e8fbff;--sc-muted:#a9c9d4;--sc-radius:18px;
@@ -673,3 +649,5 @@ html,body{overflow-x:clip!important;max-width:100%}
 .sc-card,.sc-sec,.sc-hero>div{box-sizing:border-box;min-width:0}
 @media(max-width:640px){.sc-wall{grid-template-columns:repeat(2,minmax(0,1fr))!important}.sc-wall>span{min-height:76px!important;padding:14px!important}.sc-wall>span img{max-width:112px!important;max-height:46px!important}}
 </style>
+</body>
+</html>
